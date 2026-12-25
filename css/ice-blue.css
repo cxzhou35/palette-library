@@ -1,0 +1,16 @@
+:root {
+  --ice-blue-base: #F4F8FC;
+  --ice-blue-selected: #DCEAF6;
+  --ice-blue-display: #8EBADE;
+  --ice-blue-accent: #3F6FA6;
+  --ice-blue-strong: #2B5383;
+  --ice-blue-caption: #64748A;
+  --ice-blue-body: #4A5868;
+  --ice-blue-ink: #1D2733;
+  --ice-blue-negative: #B04A3C;
+  --ice-blue-chart-light: #A9C6E3;
+  --ice-blue-chart-gray: #8A97A8;
+  --ice-blue-border: #D3DFEB;
+  --ice-blue-panel: rgba(250, 252, 254, 0.8);
+  --ice-blue-sidebar: rgba(244, 248, 252, 0.72);
+}

@@ -1,0 +1,103 @@
+{
+  "id": "ice-blue",
+  "family": "Blue",
+  "origin": "SpatialPaw",
+  "name": "Ice Blue",
+  "source": "https://cvlab-kaist.github.io/SpatialPaw/",
+  "tags": [
+    "Cool",
+    "Muted",
+    "Research"
+  ],
+  "note": "Use Mist for selected rows and Lake for links. Set body text in blue-gray and headings in Ink. Reserve Terracotta for errors and declining metrics.",
+  "colors": [
+    {
+      "key": "base",
+      "name": "Snow",
+      "value": "#F4F8FC",
+      "role": "Page background without a photo"
+    },
+    {
+      "key": "selected",
+      "name": "Mist",
+      "value": "#DCEAF6",
+      "role": "Selected rows and highlights"
+    },
+    {
+      "key": "display",
+      "name": "Sky",
+      "value": "#8EBADE",
+      "role": "Wordmark and decorative accents"
+    },
+    {
+      "key": "accent",
+      "name": "Lake",
+      "value": "#3F6FA6",
+      "role": "Links and key chart series"
+    },
+    {
+      "key": "strong",
+      "name": "Deep Blue",
+      "value": "#2B5383",
+      "role": "Hover states and key figures"
+    },
+    {
+      "key": "caption",
+      "name": "Slate",
+      "value": "#64748A",
+      "role": "Captions and secondary text"
+    },
+    {
+      "key": "body",
+      "name": "Blue Gray",
+      "value": "#4A5868",
+      "role": "Body copy and descriptions"
+    },
+    {
+      "key": "ink",
+      "name": "Ink",
+      "value": "#1D2733",
+      "role": "Headings and key text"
+    }
+  ],
+  "extras": [
+    {
+      "key": "negative",
+      "name": "Terracotta",
+      "value": "#B04A3C",
+      "role": "Errors and declines"
+    },
+    {
+      "key": "chart-light",
+      "name": "Frost",
+      "value": "#A9C6E3",
+      "role": "Comparison series"
+    },
+    {
+      "key": "chart-gray",
+      "name": "Steel",
+      "value": "#8A97A8",
+      "role": "Baseline series"
+    },
+    {
+      "key": "border",
+      "name": "Glacier",
+      "value": "#D3DFEB",
+      "role": "Borders"
+    },
+    {
+      "key": "panel",
+      "name": "Cool White",
+      "value": "#FAFCFE",
+      "alpha": 0.8,
+      "role": "Panels"
+    },
+    {
+      "key": "sidebar",
+      "name": "Snow",
+      "value": "#F4F8FC",
+      "alpha": 0.72,
+      "role": "Sidebar"
+    }
+  ]
+}

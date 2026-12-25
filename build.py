@@ -1,0 +1,131 @@
+"""Build the offline palette library and GitHub preview with Python 3."""
+import argparse
+import json
+import re
+from html import escape
+from pathlib import Path
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parent
+ID = re.compile(r"[a-z][a-z0-9-]{0,60}")
+HEX = re.compile(r"#[0-9a-fA-F]{6}")
+
+
+def folder_name(label):
+    if not re.fullmatch(r"[A-Za-z0-9]+(?:[ -][A-Za-z0-9]+)*", label):
+        raise ValueError(f"Use English family and theme names: {label!r}")
+    return label.lower().replace(" ", "-")
+
+
+def load_card(path):
+    card = json.loads(path.read_text(encoding="utf-8"))
+    if card["id"] != path.stem or not ID.fullmatch(card["id"]):
+        raise ValueError(f"{path}: id must match the filename")
+    if path.parent != ROOT / "palettes" / folder_name(card["family"]) / folder_name(card["name"]):
+        raise ValueError(f"{path}: folder names must match family and theme")
+    if not card["name"].strip() or not 1 <= len(card["colors"]) <= 100:
+        raise ValueError(f"{path}: provide a name and 1–100 colors")
+    if len(card.get("extras", [])) > 100:
+        raise ValueError(f"{path}: too many extras")
+    if card.get("source"):
+        url = urlparse(card["source"])
+        if url.scheme not in ("https", "http") or not url.netloc:
+            raise ValueError(f"{path}: invalid source")
+    keys = set()
+    for c in card["colors"] + card.get("extras", []):
+        if not ID.fullmatch(c["key"]) or c["key"] in keys:
+            raise ValueError(f"{path}: invalid or repeated color key")
+        keys.add(c["key"])
+        if not HEX.fullmatch(c["value"]) or not 0 <= c.get("alpha", 1) <= 1:
+            raise ValueError(f"{path}: invalid color or opacity")
+    return card
+
+
+def css_value(c):
+    if "alpha" not in c:
+        return c["value"]
+    r, g, b = bytes.fromhex(c["value"][1:])
+    return f'rgba({r}, {g}, {b}, {c["alpha"]})'
+
+
+def preview(colors):
+    width = 1120
+    rows = (len(colors) + 7) // 8
+    height = rows * 160
+    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}">',
+             '<rect width="100%" height="100%" fill="white"/>']
+    for i, c in enumerate(colors):
+        row, col = divmod(i, 8)
+        step = width / min(8, len(colors) - row * 8)
+        x, y = col * step, row * 160
+        parts.append(f'<rect x="{x}" y="{y}" width="{step}" height="110" fill="{c["value"]}" fill-opacity="{c.get("alpha",1)}"/>')
+        parts.append(f'<text x="{x+step/2}" y="{y+140}" text-anchor="middle" fill="#1D2733" font-family="monospace" font-size="19">{escape(c["value"])}</text>')
+    return "\n".join(parts + ["</svg>", ""])
+
+
+def generate():
+    cards = [load_card(path) for path in sorted((ROOT / "palettes").rglob("*.json"))]
+    if not cards:
+        raise ValueError("No palette found")
+    if len({p["id"] for p in cards}) != len(cards):
+        raise ValueError("Use a distinct id for each palette")
+    template = (ROOT / "src/template.html").read_text(encoding="utf-8")
+    if template.count("__PALETTES__") != 1:
+        raise ValueError("Template is missing its unique data placeholder")
+    data = json.dumps(cards, ensure_ascii=False).replace("<", r"\u003c")
+    yield "index.html", template.replace("__PALETTES__", data)
+    readme = ["# Palette Library", "", "Browse by color family and theme. Each theme can include variants from several sources.", ""]
+    previous_family = previous_theme = None
+    for card in cards:
+        slug = card["id"]
+        family, name = card["family"], card["name"]
+        folder = f"palettes/{folder_name(family)}/{folder_name(name)}"
+        if family != previous_family:
+            readme += [f"## {family}", ""]
+            previous_family, previous_theme = family, None
+        if name != previous_theme:
+            readme += [f"### {name}", ""]
+            previous_theme = name
+        colors = card["colors"] + card.get("extras", [])
+        declarations = [f'  --{slug}-{c["key"]}: {css_value(c)};' for c in colors]
+        yield f"css/{slug}.css", "\n".join([":root {", *declarations, "}", ""])
+        yield f"swatches/{slug}.svg", preview(card["colors"])
+        links = [f"[JSON]({folder}/{slug}.json)", f"[CSS](css/{slug}.css)", f"[SVG](swatches/{slug}.svg)"]
+        if card.get("source"):
+            origin = card.get("origin") or "Reference"
+            links.append(f'From [{origin}]({card["source"]})')
+        readme += [f"![{name}](swatches/{slug}.svg)", "",
+                   card.get("note", ""), "", " · ".join(links), ""]
+        readme += ["<details>", "<summary>Color values and uses</summary>", "", "| Color | Value | Use |", "| --- | --- | --- |"]
+        for c in colors:
+            readme.append(f'| {c["name"]} | `{css_value(c)}` | {c.get("role", "")} |')
+        readme += ["", "</details>", ""]
+    readme += [
+        "## Explore the library", "",
+        "Browse swatches here or download [index.html](index.html) and open it in a browser. "
+        "The offline view supports search, color copying, contrast checks, and JSON export. "
+        "Saving in the browser downloads a copy. To update GitHub, commit the palette data and generated files.", "",
+        "## Add a palette", "",
+        "1. Use [Ice Blue](palettes/blue/ice-blue/ice-blue.json) as a template. Write labels, tags, and usage notes in English.",
+        "2. Store the file under `palettes/<family>/<theme>/<id>.json`. Use lowercase names with hyphens for paths. "
+        "Choose a unique ID and match the filename to it.",
+        "3. Keep variants together under the same family and theme. Record the project in `origin` and its URL in `source`.",
+        "4. Run `python3 build.py`, then `python3 build.py --check`. Commit the JSON together with the updated README, CSS, SVG, and HTML.", "",
+    ]
+    yield "README.md", "\n".join(readme)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="Verify without writing files")
+    args = parser.parse_args()
+    files = dict(generate())
+    for filename, content in files.items():
+        target = ROOT / filename
+        if args.check:
+            if not target.is_file() or target.read_text(encoding="utf-8") != content:
+                raise SystemExit(f"Run python3 build.py to refresh {filename}")
+        else:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(content, encoding="utf-8")
+    print("Checked" if args.check else "Generated", ", ".join(files))
