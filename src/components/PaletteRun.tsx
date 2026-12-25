@@ -59,12 +59,15 @@ function Stone({
         )}
         {unfold < 1 && (
           <g transform={`scale(${1 - unfold})`}>
-            <rect
-              x="-8"
-              y="-6.5"
-              height="13"
-              width="16"
-              rx="6"
+            <path
+              d="M-2-9a2 2 0 1 1 4 0M-3-7H3"
+              stroke="#AE752D"
+              strokeWidth="1.3"
+              fill="none"
+            />
+            <rect x="-2.5" y="-9" width="5" height="3" rx=".7" fill="#E7AD49" />
+            <circle
+              r="7.25"
               fill={color}
               stroke="#1C344F"
               strokeOpacity=".21"
@@ -104,10 +107,33 @@ function Scene({ width, time }: { width: number; time: number }) {
   const stepCount = Math.ceil((end - start) / 39);
   return (
     <svg
-      viewBox={"0 0 " + width + " 72"}
+      viewBox={"0 -3 " + width + " 72"}
       aria-hidden="true"
       opacity={clamp(Math.min(time, cycle - time) / fade)}
     >
+      <g fill="#91AEC8" className="motion-reduce:hidden">
+        {Array.from({ length: Math.ceil(width / 35) }, (_, i) => {
+          const x = i * 35 + 15 + 8 * Math.sin(time * 1.8 + i);
+          const y = ((i * 47 + time * (10 + (i % 4) * 3)) % 72) - 6;
+          return (
+            <g
+              key={i}
+              transform={translate(x, y)}
+              opacity={0.7 * clamp(Math.min(y, 60 - y) / 12)}
+            >
+              {i % 4 === 1 ? (
+                <path
+                  fill="none"
+                  stroke="#91AEC8"
+                  d="M0-3V3M-2.6-1.5L2.6 1.5M-2.6 1.5L2.6-1.5"
+                />
+              ) : (
+                <circle r={i % 2 ? 1.6 : 1.1} />
+              )}
+            </g>
+          );
+        })}
+      </g>
       {Array.from({ length: stepCount }, (_, i) => {
         const x = start + ((i + 0.5) * (end - start)) / stepCount;
         const age = catX - x;

@@ -238,9 +238,58 @@ function drawPose(
         "Z",
     );
   }
-  return [...paths].map(([color, d]) => (
-    <path key={color} d={d} fill={colors[color]} />
-  ));
+  // Cache the accessories with the pose so the trim follows the head pixel for pixel.
+  const swing = Math.round(2 * Math.sin(stride) * (1 - sit));
+  const pom = Math.round(Math.sin(2 * stride - 0.6) * (1 - sit) - nod * 0.2);
+  return (
+    <>
+      {[...paths].map(([color, d]) => (
+        <path key={color} d={d} fill={colors[color]} />
+      ))}
+      <g transform={`translate(${hx} ${hy})`}>
+        <g transform={`rotate(${nod * 3} 6 2)`} strokeLinejoin="round">
+          <path
+            fill="#D5363D"
+            stroke="#882334"
+            d="M-7 1V-1H-6V-2H-4V-3H-2V-4H4V-3H6V-2H8V0H9V2H-1V0H-4V1Z"
+          />
+          <path fill="#FF7361" d="M-3-2H-1V-3H3V-2H0V-1H-3Z" />
+          <path fill="#A51D32" d="M-6 1V-1H-3V0H-1V2H-3V1Z" />
+          <path
+            fill="#FFFCF2"
+            stroke="#9E7263"
+            d="M-2 2H0V1H4V0H9V1H10V3H5V4H-2Z"
+          />
+          <path fill="#E7D3C6" d="M-1 3H5V2H9V3H5V4H-1Z" />
+          <path
+            fill={colors.w}
+            stroke={colors.o}
+            d="M-1 5V0H0V-2H2V0H3V2H4V5"
+          />
+          <path fill={colors.p} d="M0 4V1H1V2H2V3H3V5H0Z" />
+          <g transform={`translate(-7 ${2 + pom})`}>
+            <path
+              fill="#FFF9EC"
+              stroke="#9E7263"
+              d="M-1-2H1V-1H2V1H1V2H-1V1H-2V-1H-1Z"
+            />
+            <path fill="#E7D3C6" d="M-1 1H1V2H-1Z" />
+          </g>
+        </g>
+        <path d="M-2 9H0V11H2V12H6V14H1V13H-1V12H-2Z" fill="#217259" />
+        <path d="M-1 13H2V15H-1V16H-4V14H-1Z" fill="#D5363D" />
+        <g transform={`translate(5 13) rotate(${swing * 12 - nod * 2})`}>
+          <path
+            fill="#FFBD3D"
+            stroke="#925322"
+            d="M-1 0H1V1H2V4H1V5H-1V4H-2V1H-1Z"
+          />
+          <path fill="#FFF4B9" d="M-1 1H1V2H-1Z" />
+          <path fill="#8E4821" d="M-1 3H1V4H-1Z" />
+        </g>
+      </g>
+    </>
+  );
 }
 
 const frames = new Map<string, ReturnType<typeof drawPose>>();
