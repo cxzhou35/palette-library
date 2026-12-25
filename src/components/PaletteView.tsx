@@ -23,7 +23,14 @@ export function PaletteView({ palette: p, variants, select, copy }: Props) {
   const reduced = useReducedMotion();
   const [dragging, setDragging] = useState<Color | null>(null);
   function startDrag(e: DragEvent, color: Color) {
-    e.dataTransfer.setData("text/plain", value(color));
+    const paint = value(color);
+    const chip = document.createElement("div");
+    chip.className = "drag-chip";
+    chip.style.color = paint;
+    document.body.append(chip);
+    e.dataTransfer.setDragImage(chip, 6, 36);
+    requestAnimationFrame(() => chip.remove());
+    e.dataTransfer.setData("text/plain", paint);
     e.dataTransfer.effectAllowed = "copy";
     setDragging(color);
   }
