@@ -1,6 +1,7 @@
 """Build the React app, offline library, palette assets and README."""
 import argparse
 import subprocess
+import unicodedata
 from base64 import b64encode
 import json
 import re
@@ -14,18 +15,25 @@ HEX = re.compile(r"#[0-9a-fA-F]{6}")
 
 
 def folder_name(label):
-    if not re.fullmatch(r"[A-Za-z0-9]+(?:[ -][A-Za-z0-9]+)*", label):
-        raise ValueError(f"Use English family and theme names: {label!r}")
-    return label.lower().replace(" ", "-")
+    plain = "".join(c for c in unicodedata.normalize("NFD", label) if not unicodedata.combining(c))
+    if not re.fullmatch(r"[A-Za-z0-9]+(?:[ -][A-Za-z0-9]+)*", plain):
+        raise ValueError(f"Use letters, numbers, spaces or hyphens in palette and variant names: {label!r}")
+    return plain.lower().replace(" ", "-")
+
+
+def card_path(card):
+    name = folder_name(card["name"])
+    variant = folder_name(card.get("subtitle") or card["name"])
+    return ROOT / "palettes" / name / f"{variant}.json"
 
 
 def load_card(path, card=None):
     if card is None:
         card = json.loads(path.read_text(encoding="utf-8"))
-    if card["id"] != path.stem or not ID.fullmatch(card["id"]):
-        raise ValueError(f"{path}: id must match the filename")
-    if path.parent != ROOT / "palettes" / folder_name(card["family"]) / folder_name(card["name"]):
-        raise ValueError(f"{path}: folder names must match family and theme")
+    if not ID.fullmatch(card["id"]):
+        raise ValueError(f"{path}: invalid palette ID")
+    if path != card_path(card):
+        raise ValueError(f"{path}: expected {card_path(card)} for this palette and variant")
     if not card["name"].strip() or not 1 <= len(card["colors"]) <= 100:
         raise ValueError(f"{path}: provide a name and 1–100 colors")
     if len(card.get("extras", [])) > 100:
@@ -106,35 +114,34 @@ def generate():
         "Codex can select [`collect-palette`](.agents/skills/collect-palette/) automatically. "
         "To invoke it explicitly, try the following.", "",
         "> $collect-palette Add the colors from this image to my library.", "",
-        "The skill checks the reference, groups colors by family and theme, skips exact duplicates, and builds the site. "
+        "The skill checks the reference, organizes palettes by name and variant, skips exact duplicates, and builds the site. "
         "With write access it pushes the changes to `main` and verifies both published sites. "
         "An analysis-only request keeps the repository unchanged.", "",
         "For use outside this checkout, install the [skill folder](.agents/skills/collect-palette/) "
         "under `~/.agents/skills/collect-palette/` and start a new Codex session. "
         "The optional image sampler uses Pillow. Keep private source material out of the public library.", "",
     ]
-    previous_family = previous_theme = None
+    previous_name = None
     for card in cards:
         slug = card["id"]
-        family, name = card["family"], card["name"]
-        folder = f"palettes/{folder_name(family)}/{folder_name(name)}"
-        if family != previous_family:
-            readme += [f"## {family}", ""]
-            previous_family, previous_theme = family, None
-        if name != previous_theme:
-            readme += [f"### {name}", ""]
-            previous_theme = name
+        name = card["name"]
+        if name != previous_name:
+            readme += [f"## {name}", ""]
+            previous_name = name
+        title = card.get("subtitle") or name
+        if card.get("subtitle"):
+            readme += [f"### {title}", ""]
         colors = card["colors"] + card.get("extras", [])
         declarations = [f'  --{slug}-{c["key"]}: {css_value(c)};' for c in colors]
         yield f"css/{slug}.css", "\n".join([":root {", *declarations, "}", ""])
         yield f"swatches/{slug}.svg", preview(card["colors"])
-        links = [f"[JSON]({folder}/{slug}.json)", f"[CSS](css/{slug}.css)", f"[SVG](swatches/{slug}.svg)"]
+        links = [f"[JSON]({card_path(card).relative_to(ROOT).as_posix()})", f"[CSS](css/{slug}.css)", f"[SVG](swatches/{slug}.svg)"]
         if card.get("source"):
             origin = card.get("origin") or "Reference"
             links.append(f'From [{origin}]({card["source"]})')
         elif card.get("origin"):
             links.append(f'From {card["origin"]}')
-        readme += [f"![{name}](swatches/{slug}.svg)", "",
+        readme += [f"![{title}](swatches/{slug}.svg)", "",
                    card.get("note", ""), "", " · ".join(links), ""]
         readme += ["<details>", "<summary>Color values and uses</summary>", "", "| Color | Value | Use |", "| --- | --- | --- |"]
         for c in colors:
@@ -153,7 +160,7 @@ def generate():
         "## Tech stack", "",
         "| Layer | Tools | Purpose |",
         "| --- | --- | --- |",
-        "| Interface | React 19 and TypeScript | Browse themes, import palettes, copy colors and preview contrast. |",
+        "| Interface | React 19 and TypeScript | Browse palettes, import palettes, copy colors and preview contrast. |",
         "| Styles and icons | Tailwind CSS 4, CSS and Lucide React | Keep the layout responsive and controls accessible by keyboard. |",
         "| Animation | [Motion for React](https://motion.dev/docs/react) (formerly Framer Motion) | Animate the cat collecting colors, palette changes, swatch presses and copy feedback. Respect reduced motion settings. |",
         "| Build | Vite 8 and vite-plugin-singlefile | Bundle scripts, styles and the wordmark font for offline use. |",
@@ -174,10 +181,12 @@ def generate():
         "to [the Vercel production alias](https://palette-library-eta.vercel.app/). "
         "The homepage and the library deploy independently.", "",
         "## Add a palette manually", "",
-        "1. Use [Ice Blue](palettes/blue/ice-blue/ice-blue.json) as a template. Write labels, tags, and usage notes in English.",
-        "2. Store the file under `palettes/<family>/<theme>/<id>.json`. Use lowercase names with hyphens for paths. "
-        "Choose a unique ID and match the filename to it.",
-        "3. Keep variants together under the same family and theme. Record the project in `origin` and its URL in `source`.",
+        "1. Start with [Nord](palettes/nord/nord.json) or [Catppuccin Latte](palettes/catppuccin/latte.json). "
+        "Use the palette’s own name and English descriptions.",
+        "2. Store each palette in `palettes/<name>/<name>.json`. For a named variant, set `subtitle` "
+        "and use `palettes/<name>/<variant>.json`. Use lowercase ASCII paths with hyphens.",
+        "3. Keep each `id` unique and stable for CSS variables and exports. Include attribution in `origin`, "
+        "a public URL in `source` and searchable tags for style, lightness and source type.",
         "4. Run `npm run build`, then `npm run check`. Commit the JSON together with the updated README, CSS, SVG, and HTML.", "",
     ]
     readme += [

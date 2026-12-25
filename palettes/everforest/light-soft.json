@@ -1,20 +1,19 @@
 {
-  "id": "woodland-green-light-medium",
-  "family": "Green",
-  "name": "Woodland Green",
-  "origin": "Everforest Light Medium",
+  "id": "woodland-green-light-soft",
+  "name": "Everforest",
+  "origin": "Everforest Light Soft",
   "source": "https://github.com/sainnhe/everforest/blob/master/autoload/everforest.vim",
   "tags": [
     "Light",
-    "Medium",
-    "Earthy"
+    "Earthy",
+    "Editor Theme"
   ],
-  "note": "Keep long passages in Foreground. Use Green for functions and Blue for links.",
+  "note": "Separate the active line from the softer canvas with BG1. Use Yellow for types and Purple for numbers.",
   "colors": [
     {
       "key": "selected",
       "name": "Background",
-      "value": "#FDF6E3",
+      "value": "#F3EAD3",
       "role": "Editor background"
     },
     {
@@ -64,67 +63,67 @@
     {
       "key": "bg-dim",
       "name": "BG Dim",
-      "value": "#EFEBD4",
+      "value": "#E5DFC5",
       "role": "Dimmed panels / Selected menu item"
     },
     {
       "key": "bg1",
       "name": "BG1",
-      "value": "#F4F0D9",
+      "value": "#EAE4CA",
       "role": "Active line"
     },
     {
       "key": "bg3",
       "name": "BG3",
-      "value": "#E6E2CC",
+      "value": "#DDD8BE",
       "role": "Raised controls"
     },
     {
       "key": "bg4",
       "name": "BG4",
-      "value": "#E0DCC7",
+      "value": "#D8D3BA",
       "role": "Dividers"
     },
     {
       "key": "bg5",
       "name": "BG5",
-      "value": "#BDC3AF",
+      "value": "#B9C0AB",
       "role": "Inactive boundaries"
     },
     {
       "key": "bg-visual",
       "name": "BG Visual",
-      "value": "#EAEDC8",
+      "value": "#E1E4BD",
       "role": "Visual selection"
     },
     {
       "key": "bg-red",
       "name": "BG Red",
-      "value": "#FDE3DA",
+      "value": "#FADBD0",
       "role": "Error background"
     },
     {
       "key": "bg-yellow",
       "name": "BG Yellow",
-      "value": "#FAEDCD",
+      "value": "#F1E4C5",
       "role": "Warning background"
     },
     {
       "key": "bg-green",
       "name": "BG Green",
-      "value": "#F0F1D2",
+      "value": "#E5E6C5",
       "role": "Added lines"
     },
     {
       "key": "bg-blue",
       "name": "BG Blue",
-      "value": "#E9F0E9",
+      "value": "#E1E7DD",
       "role": "Information background"
     },
     {
       "key": "bg-purple",
       "name": "BG Purple",
-      "value": "#FAE8E2",
+      "value": "#F1DDD4",
       "role": "Hint background"
     },
     {
@@ -169,5 +168,6 @@
       "value": "#E66868",
       "role": "Alert status"
     }
-  ]
+  ],
+  "subtitle": "Light Soft"
 }

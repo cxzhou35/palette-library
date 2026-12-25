@@ -8,7 +8,6 @@ export interface Color {
 export interface Palette {
   id: string;
   name: string;
-  family: string;
   origin: string;
   subtitle: string;
   source: string;
@@ -19,6 +18,13 @@ export interface Palette {
 }
 const hex = /^#[0-9a-f]{6}$/i,
   slug = /^[a-z][a-z0-9-]{0,60}$/;
+// Earlier exports kept the palette name in the attribution field.
+const legacyNames = new Map([
+  ["Ice Blue", "SpatialPaw"],
+  ["Polar Blue", "Nord"],
+  ["Soft Pastels", "Catppuccin"],
+  ["Woodland Green", "Everforest"],
+]);
 function record(value: unknown): Record<string, unknown> {
   return typeof value === "object" && value !== null
     ? (value as Record<string, unknown>)
@@ -67,25 +73,46 @@ export function normalize(raw: unknown): Palette {
   if (source) source = new URL(source).href;
   if (p.extras && (!Array.isArray(p.extras) || p.extras.length > 100))
     throw Error("Check the supporting colors.");
-  const legacy =
-    (p.id === "spatialpaw" && p.name === "SpatialPaw" && !p.family) ||
-    (p.id === "ice-blue" && p.origin === "SpatialPaw" && p.family !== "Blue");
-  const canonical = (t: string) =>
-    t
-      .toLowerCase()
-      .replace(/[-\s]+/g, " ")
-      .replace(/\b[a-z]/g, (x) => x.toUpperCase());
-  const family = legacy ? "Blue" : canonical(txt(p.family)) || "Unsorted";
-  const name = legacy ? "Ice Blue" : p.name.trim();
-  const origin = legacy ? "SpatialPaw" : txt(p.origin);
+  let name = p.name.trim();
+  let subtitle = txt(p.subtitle);
+  let origin = txt(p.origin);
+  let tags = Array.isArray(p.tags) ? p.tags.map(txt).filter(Boolean) : [];
+  const oldName = legacyNames.get(name);
+  if (
+    oldName &&
+    (p.family || p.id === "ice-blue") &&
+    (origin === oldName || origin.startsWith(oldName + " "))
+  ) {
+    name = oldName;
+    subtitle ||= origin.slice(name.length).trim();
+    tags = tags.filter(
+      (tag) =>
+        ["Dark", "Light"].includes(tag) || !subtitle.split(" ").includes(tag),
+    );
+    const kind = name === "SpatialPaw" ? "Website" : "Editor Theme";
+    if (!tags.includes(kind)) tags.push(kind);
+  } else if (txt(p.family) && !tags.includes(txt(p.family))) {
+    tags.push(txt(p.family));
+  }
+  const legacy = p.id === "spatialpaw" && name === "SpatialPaw" && !p.family;
+  if (legacy) origin ||= name;
+  const fallback = [name, subtitle]
+    .filter(Boolean)
+    .join("-")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")
+    .slice(0, 61);
+  const id = txt(p.id) || fallback;
   return {
-    id: legacy ? "ice-blue" : slug.test(txt(p.id)) ? txt(p.id) : "palette",
-    family,
+    id: legacy ? "ice-blue" : slug.test(id) ? id : "palette",
     name,
     origin,
-    subtitle: legacy ? "" : txt(p.subtitle),
+    subtitle,
     source,
-    tags: Array.isArray(p.tags) ? p.tags.map(txt).filter(Boolean) : [],
+    tags,
     note: txt(p.note),
     colors: p.colors.map(color),
     extras: Array.isArray(p.extras) ? p.extras.map(color) : [],
@@ -116,8 +143,7 @@ export function merge(library: Palette[], raw: unknown[]) {
   let last: Palette | undefined;
   for (const p of batch) {
     const same = next.find(
-      (x) =>
-        x.family === p.family && x.name.toLowerCase() === p.name.toLowerCase(),
+      (x) => x.name.toLowerCase() === p.name.toLowerCase(),
     );
     if (same) p.name = same.name;
     if (
@@ -137,20 +163,24 @@ export function merge(library: Palette[], raw: unknown[]) {
   return { next, last };
 }
 
-export function groupThemes(library: Palette[]) {
-  const groups = new Map<string, Map<string, Palette[]>>();
+export function groupPalettes(library: Palette[]) {
+  const groups = new Map<string, Palette[]>();
   for (const p of library) {
-    const family = groups.get(p.family) ?? new Map<string, Palette[]>();
-    const variants = family.get(p.name) ?? [];
+    const variants = groups.get(p.name) ?? [];
     variants.push(p);
-    family.set(p.name, variants);
-    groups.set(p.family, family);
+    groups.set(p.name, variants);
   }
   return groups;
 }
+export function variantLabel(p: Palette, index: number) {
+  return (
+    p.subtitle ||
+    (p.origin !== p.name && p.origin) ||
+    `Variant ${number(index + 1)}`
+  );
+}
 export function matches(p: Palette, query: string) {
   return [
-    p.family,
     p.name,
     p.origin,
     p.source,

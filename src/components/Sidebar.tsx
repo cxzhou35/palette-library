@@ -1,31 +1,41 @@
-import { Search } from "lucide-react";
-import { matches, value, number, type Palette } from "../lib/palettes";
+import { useState } from "react";
+import { ChevronDown, Search } from "lucide-react";
+import {
+  matches,
+  value,
+  number,
+  variantLabel,
+  type Palette,
+} from "../lib/palettes";
 
 interface Props {
-  groups: Map<string, Map<string, Palette[]>>;
+  groups: Map<string, Palette[]>;
   current: Palette;
   select: (p: Palette) => void;
   query: string;
   search: (text: string) => void;
 }
 export function Sidebar({ groups, current, select, query, search }: Props) {
-  const count = [...groups.values()].reduce(
-    (sum, themes) => sum + themes.size,
-    0,
-  );
-  const sections = [...groups].flatMap(([family, themes]) => {
-    const entries = [...themes].flatMap(([name, variants]) => {
-      const results = variants.filter((p) => matches(p, query));
-      if (!results.length) return [];
-      const p = results.includes(current) ? current : results[0];
-      return (
+  const [collapsed, setCollapsed] = useState(false);
+  const entries = [...groups].flatMap(([name, variants]) => {
+    const results = variants.filter((p) => matches(p, query));
+    if (!results.length) return [];
+    const active = results.includes(current);
+    const p = active ? current : results[0];
+    const multiple = variants.length > 1;
+    const expanded = multiple && active && !collapsed;
+    return (
+      <div key={name} className="palette-group">
         <button
           className="entry"
-          key={name}
-          aria-current={p === current}
-          onClick={() => select(p)}
+          aria-current={active}
+          aria-expanded={multiple ? expanded : undefined}
+          onClick={() => {
+            setCollapsed(active && !collapsed);
+            select(p);
+          }}
         >
-          <div className="strip flex overflow-hidden">
+          <span className="strip flex overflow-hidden">
             {p.colors.map((c) => (
               <span
                 className="flex-1"
@@ -33,35 +43,39 @@ export function Sidebar({ groups, current, select, query, search }: Props) {
                 style={{ background: value(c) }}
               />
             ))}
-          </div>
-          <b>{name}</b>
-          <small>
-            {variants.length > 1
-              ? variants.length + " variants"
-              : p.colors.length +
-                (p.colors.length === 1 ? " color" : " colors")}
-          </small>
+          </span>
+          <span className="row spread">
+            <b>{name}</b>
+            {multiple && (
+              <small className="row">
+                {variants.length}
+                <ChevronDown className="ic" aria-hidden="true" />
+              </small>
+            )}
+          </span>
         </button>
-      );
-    });
-    return entries.length ? (
-      <div key={family} className="themes">
-        <h3 className="family row spread">
-          {family}
-          <small>{number(entries.length)}</small>
-        </h3>
-        {entries}
+        {expanded && (
+          <div className="variants">
+            {results.map((v) => (
+              <button
+                key={v.id}
+                aria-current={v === current}
+                onClick={() => select(v)}
+              >
+                {variantLabel(v, variants.indexOf(v))}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
-    ) : (
-      []
     );
   });
   return (
     <aside>
       <div className="row spread">
-        <h2>Themes</h2>
+        <h2>Palettes</h2>
         <span id="count" className="muted">
-          {number(count)}
+          {number(entries.length)}
         </span>
       </div>
       <label className="search">
@@ -72,12 +86,15 @@ export function Sidebar({ groups, current, select, query, search }: Props) {
           aria-label="Search palettes"
           id="query"
           value={query}
-          onChange={(e) => search(e.target.value)}
+          onChange={(e) => {
+            search(e.target.value);
+            setCollapsed(false);
+          }}
         />
       </label>
       <nav id="list" aria-label="Palette index">
-        {sections.length ? (
-          sections
+        {entries.length ? (
+          entries
         ) : (
           <div className="empty">No palettes found</div>
         )}

@@ -1,7 +1,14 @@
 import { useState, type CSSProperties } from "react";
 import { m, useReducedMotion } from "motion/react";
 import { ArrowUpRight, Copy, CodeXml, Upload } from "lucide-react";
-import { value, lum, number, css, type Palette } from "../lib/palettes";
+import {
+  value,
+  lum,
+  number,
+  css,
+  variantLabel,
+  type Palette,
+} from "../lib/palettes";
 import { download } from "../lib/files";
 import { Preview } from "./Preview";
 
@@ -33,20 +40,23 @@ export function PaletteView({ palette: p, variants, select, copy }: Props) {
             {variants.length > 1 && (
               <select
                 className="versions"
-                aria-label="Theme variants"
+                aria-label="Palette variants"
                 value={p.id}
                 onChange={(e) => select(variants[e.target.selectedIndex])}
               >
                 {variants.map((v, i) => (
                   <option key={v.id} value={v.id}>
-                    Variant {number(i + 1)}
+                    {variantLabel(v, i)}
                   </option>
                 ))}
               </select>
             )}
             {p.source ? (
               <a href={p.source} rel="noopener noreferrer" target="_blank">
-                {p.origin ? "From " + p.origin : "Source"}
+                {p.origin &&
+                p.origin !== [p.name, p.subtitle].filter(Boolean).join(" ")
+                  ? "From " + p.origin
+                  : "Source"}
                 <ArrowUpRight className="ic" />
               </a>
             ) : (

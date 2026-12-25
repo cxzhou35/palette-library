@@ -6,13 +6,13 @@ import { Sidebar } from "./components/Sidebar";
 import { PaletteRun } from "./components/PaletteRun";
 import { PaletteView } from "./components/PaletteView";
 import { Dialog, type Modal } from "./components/Dialog";
-import { groupThemes, merge, type Palette } from "./lib/palettes";
+import { groupPalettes, merge, type Palette } from "./lib/palettes";
 import { copyText, readFiles, save } from "./lib/files";
 
 const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]')!.href;
 export function App({ initial }: { initial: Palette[] }) {
   const [library, setLibrary] = useState(initial);
-  const groups = useMemo(() => groupThemes(library), [library]);
+  const groups = useMemo(() => groupPalettes(library), [library]);
   const [current, select] = useState(initial[0]);
   const [query, search] = useState("");
   const [dirty, setDirty] = useState(false);
@@ -134,7 +134,7 @@ export function App({ initial }: { initial: Palette[] }) {
         <PaletteView
           key={current.id}
           palette={current}
-          variants={groups.get(current.family)!.get(current.name)!}
+          variants={groups.get(current.name)!}
           select={select}
           copy={copy}
         />
@@ -142,7 +142,7 @@ export function App({ initial }: { initial: Palette[] }) {
       {modal && (
         <Dialog
           modal={modal}
-          families={[...groups.keys()]}
+          names={[...groups.keys()]}
           close={() => setModal(null)}
           add={add}
         />

@@ -7,24 +7,30 @@ import {
   matches,
   ratio,
   css,
-  groupThemes,
+  groupPalettes,
 } from "../src/lib/palettes.ts";
 
 const card = normalize(
-  JSON.parse(readFileSync("palettes/blue/ice-blue/ice-blue.json", "utf8")),
+  JSON.parse(readFileSync("palettes/spatialpaw/spatialpaw.json", "utf8")),
 );
-test("a family groups variants, preserving source and ignoring exact duplicates", () => {
+test("a palette name groups variants, preserving source and ignoring exact duplicates", () => {
   const { next, last } = merge(
     [card],
     [
       { ...card, id: "duplicate" },
-      { ...card, name: "ice blue", origin: "Another source" },
+      {
+        ...card,
+        name: "spatialpaw",
+        subtitle: "Dawn",
+        origin: "Another source",
+      },
     ],
   );
   assert.equal(next.length, 2);
   assert.equal(last.id, "ice-blue-2");
-  assert.deepEqual(groupThemes(next).get("Blue").get("Ice Blue"), next);
+  assert.deepEqual(groupPalettes(next).get("SpatialPaw"), next);
   assert.ok(matches(last, "Another SOURCE"));
+  assert.ok(matches(last, "dawn"));
   assert.ok(matches(card, card.extras[0].value));
 });
 test("a malformed batch leaves the library untouched", () => {
@@ -40,15 +46,35 @@ test("a malformed batch leaves the library untouched", () => {
     assert.deepEqual(existing, [card]);
   }
 });
-test("older SpatialPaw exports map back to Blue / Ice Blue", () => {
+test("older SpatialPaw exports keep their name and CSS identifier", () => {
   const old = normalize({
     id: "spatialpaw",
     name: "SpatialPaw",
     colors: ["#000000"],
   });
   assert.equal(old.id, "ice-blue");
-  assert.equal(old.family, "Blue");
-  assert.equal(old.name, "Ice Blue");
+  assert.equal(old.name, "SpatialPaw");
+  assert.ok(!("family" in old));
+});
+test("old family exports merge into named palettes without duplicating variants", () => {
+  const latte = normalize(
+    JSON.parse(readFileSync("palettes/catppuccin/latte.json", "utf8")),
+  );
+  const old = {
+    ...latte,
+    name: "Soft Pastels",
+    family: "Multicolor",
+    subtitle: "",
+    tags: ["Light", "Latte", "Pastel"],
+  };
+  assert.deepEqual(merge([latte], [old]).next, [latte]);
+  const other = normalize({
+    name: "Orchid",
+    family: "Purple",
+    colors: ["#aa00ff"],
+  });
+  assert.ok(matches(other, "purple"));
+  assert.equal(groupPalettes([latte, other]).size, 2);
 });
 test("contrast is symmetric and CSS includes transparent supporting colors", () => {
   const palette = normalize({
@@ -60,5 +86,5 @@ test("contrast is symmetric and CSS includes transparent supporting colors", () 
   assert.equal(ratio(black, white), 21);
   assert.equal(ratio(white, black), 21);
   assert.equal(ratio(black, black), 1);
-  assert.ok(css(palette).includes("--palette-veil: rgba(171, 205, 239, 0.5);"));
+  assert.ok(css(palette).includes("--ink-veil: rgba(171, 205, 239, 0.5);"));
 });

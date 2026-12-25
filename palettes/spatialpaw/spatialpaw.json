@@ -1,13 +1,13 @@
 {
   "id": "ice-blue",
-  "family": "Blue",
   "origin": "SpatialPaw",
-  "name": "Ice Blue",
+  "name": "SpatialPaw",
   "source": "https://cvlab-kaist.github.io/SpatialPaw/",
   "tags": [
     "Cool",
     "Muted",
-    "Research"
+    "Research",
+    "Website"
   ],
   "note": "Use Mist for selected rows and Lake for links. Set body text in blue-gray and headings in Ink. Reserve Terracotta for errors and declining metrics.",
   "colors": [

@@ -1,13 +1,12 @@
 {
   "id": "soft-pastels-frappe",
-  "family": "Multicolor",
-  "name": "Soft Pastels",
+  "name": "Catppuccin",
   "origin": "Catppuccin Frappé",
   "source": "https://catppuccin.com/palette/",
   "tags": [
     "Dark",
-    "Frappé",
-    "Pastel"
+    "Pastel",
+    "Editor Theme"
   ],
   "note": "Pair Text with the muted blue-gray Base. Give selected rows a Surface 2 fill and use Lavender for focus.",
   "colors": [
@@ -169,5 +168,6 @@
       "value": "#232634",
       "role": "Outer frame"
     }
-  ]
+  ],
+  "subtitle": "Frappé"
 }

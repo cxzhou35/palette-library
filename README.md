@@ -12,321 +12,19 @@ Open this repository in Codex and send a public URL, screenshot, or image with a
 
 > $collect-palette Add the colors from this image to my library.
 
-The skill checks the reference, groups colors by family and theme, skips exact duplicates, and builds the site. With write access it pushes the changes to `main` and verifies both published sites. An analysis-only request keeps the repository unchanged.
+The skill checks the reference, organizes palettes by name and variant, skips exact duplicates, and builds the site. With write access it pushes the changes to `main` and verifies both published sites. An analysis-only request keeps the repository unchanged.
 
 For use outside this checkout, install the [skill folder](.agents/skills/collect-palette/) under `~/.agents/skills/collect-palette/` and start a new Codex session. The optional image sampler uses Pillow. Keep private source material out of the public library.
 
-## Blue
+## Catppuccin
 
-### Ice Blue
+### Frappé
 
-![Ice Blue](swatches/ice-blue.svg)
-
-Use Mist for selected rows and Lake for links. Set body text in blue-gray and headings in Ink. Reserve Terracotta for errors and declining metrics.
-
-[JSON](palettes/blue/ice-blue/ice-blue.json) · [CSS](css/ice-blue.css) · [SVG](swatches/ice-blue.svg) · From [SpatialPaw](https://cvlab-kaist.github.io/SpatialPaw/)
-
-<details>
-<summary>Color values and uses</summary>
-
-| Color | Value | Use |
-| --- | --- | --- |
-| Snow | `#F4F8FC` | Page background without a photo |
-| Mist | `#DCEAF6` | Selected rows and highlights |
-| Sky | `#8EBADE` | Wordmark and decorative accents |
-| Lake | `#3F6FA6` | Links and key chart series |
-| Deep Blue | `#2B5383` | Hover states and key figures |
-| Slate | `#64748A` | Captions and secondary text |
-| Blue Gray | `#4A5868` | Body copy and descriptions |
-| Ink | `#1D2733` | Headings and key text |
-| Terracotta | `#B04A3C` | Errors and declines |
-| Frost | `#A9C6E3` | Comparison series |
-| Steel | `#8A97A8` | Baseline series |
-| Glacier | `#D3DFEB` | Borders |
-| Cool White | `rgba(250, 252, 254, 0.8)` | Panels |
-| Snow | `rgba(244, 248, 252, 0.72)` | Sidebar |
-
-</details>
-
-### Polar Blue
-
-![Polar Blue](swatches/polar-blue.svg)
-
-Set Nord 4 on Nord 0 and use Nord 8 for links. Save the warmer Aurora accents for feedback and warnings.
-
-[JSON](palettes/blue/polar-blue/polar-blue.json) · [CSS](css/polar-blue.css) · [SVG](swatches/polar-blue.svg) · From [Nord](https://www.nordtheme.com/docs/colors-and-palettes)
-
-<details>
-<summary>Color values and uses</summary>
-
-| Color | Value | Use |
-| --- | --- | --- |
-| Nord 0 | `#2E3440` | Polar Night · Editor background |
-| Nord 1 | `#3B4252` | Polar Night · Raised panels |
-| Nord 3 | `#4C566A` | Polar Night · Dividers |
-| Nord 4 | `#D8DEE9` | Snow Storm · Body text |
-| Nord 7 | `#8FBCBB` | Frost · Secondary accents |
-| Nord 8 | `#88C0D0` | Frost · Links and focus |
-| Nord 9 | `#81A1C1` | Frost · Keywords |
-| Nord 10 | `#5E81AC` | Frost · Functions |
-| Nord 2 | `#434C5E` | Polar Night · Selection |
-| Nord 5 | `#E5E9F0` | Snow Storm · Secondary headings |
-| Nord 6 | `#ECEFF4` | Snow Storm · Headings |
-| Nord 11 | `#BF616A` | Aurora · Errors |
-| Nord 12 | `#D08770` | Aurora · Advanced warnings |
-| Nord 13 | `#EBCB8B` | Aurora · Warnings |
-| Nord 14 | `#A3BE8C` | Aurora · Success states |
-| Nord 15 | `#B48EAD` | Aurora · Numbers |
-
-</details>
-
-## Green
-
-### Woodland Green
-
-![Woodland Green](swatches/woodland-green-dark-hard.svg)
-
-Use the high-contrast canvas for dense code. Mark functions in Green and strings in Aqua.
-
-[JSON](palettes/green/woodland-green/woodland-green-dark-hard.json) · [CSS](css/woodland-green-dark-hard.css) · [SVG](swatches/woodland-green-dark-hard.svg) · From [Everforest Dark Hard](https://github.com/sainnhe/everforest/blob/master/autoload/everforest.vim)
-
-<details>
-<summary>Color values and uses</summary>
-
-| Color | Value | Use |
-| --- | --- | --- |
-| Background | `#272E33` | Editor background |
-| Foreground | `#D3C6AA` | Body text / Neutral status |
-| Green | `#A7C080` | Functions / Normal status |
-| Aqua | `#83C092` | Strings |
-| Blue | `#7FBBB3` | Links |
-| Purple | `#D699B6` | Numbers |
-| Orange | `#E69875` | Operators |
-| Red | `#E67E80` | Errors / Alert status |
-| BG Dim | `#1E2326` | Dimmed panels |
-| BG1 | `#2E383C` | Active line |
-| BG2 | `#374145` | Selected menu item |
-| BG3 | `#414B50` | Raised controls |
-| BG4 | `#495156` | Dividers |
-| BG5 | `#4F5B58` | Inactive boundaries |
-| BG Visual | `#4C3743` | Visual selection |
-| BG Red | `#493B40` | Error background |
-| BG Yellow | `#45443C` | Warning background |
-| BG Green | `#3C4841` | Added lines |
-| BG Blue | `#384B55` | Information background |
-| BG Purple | `#463F48` | Hint background |
-| Yellow | `#DBBC7F` | Types |
-| Grey0 | `#7A8478` | Line numbers |
-| Grey1 | `#859289` | Comments |
-| Grey2 | `#9DA9A0` | Secondary labels |
-
-</details>
-
-![Woodland Green](swatches/woodland-green-dark-medium.svg)
-
-Keep long passages in Foreground. Use Green for functions and Blue for links.
-
-[JSON](palettes/green/woodland-green/woodland-green-dark-medium.json) · [CSS](css/woodland-green-dark-medium.css) · [SVG](swatches/woodland-green-dark-medium.svg) · From [Everforest Dark Medium](https://github.com/sainnhe/everforest/blob/master/autoload/everforest.vim)
-
-<details>
-<summary>Color values and uses</summary>
-
-| Color | Value | Use |
-| --- | --- | --- |
-| Background | `#2D353B` | Editor background |
-| Foreground | `#D3C6AA` | Body text / Neutral status |
-| Green | `#A7C080` | Functions / Normal status |
-| Aqua | `#83C092` | Strings |
-| Blue | `#7FBBB3` | Links |
-| Purple | `#D699B6` | Numbers |
-| Orange | `#E69875` | Operators |
-| Red | `#E67E80` | Errors / Alert status |
-| BG Dim | `#232A2E` | Dimmed panels |
-| BG1 | `#343F44` | Active line |
-| BG2 | `#3D484D` | Selected menu item |
-| BG3 | `#475258` | Raised controls |
-| BG4 | `#4F585E` | Dividers |
-| BG5 | `#56635F` | Inactive boundaries |
-| BG Visual | `#543A48` | Visual selection |
-| BG Red | `#514045` | Error background |
-| BG Yellow | `#4D4C43` | Warning background |
-| BG Green | `#425047` | Added lines |
-| BG Blue | `#3A515D` | Information background |
-| BG Purple | `#4A444E` | Hint background |
-| Yellow | `#DBBC7F` | Types |
-| Grey0 | `#7A8478` | Line numbers |
-| Grey1 | `#859289` | Comments |
-| Grey2 | `#9DA9A0` | Secondary labels |
-
-</details>
-
-![Woodland Green](swatches/woodland-green-dark-soft.svg)
-
-Separate the active line from the softer canvas with BG1. Use Yellow for types and Purple for numbers.
-
-[JSON](palettes/green/woodland-green/woodland-green-dark-soft.json) · [CSS](css/woodland-green-dark-soft.css) · [SVG](swatches/woodland-green-dark-soft.svg) · From [Everforest Dark Soft](https://github.com/sainnhe/everforest/blob/master/autoload/everforest.vim)
-
-<details>
-<summary>Color values and uses</summary>
-
-| Color | Value | Use |
-| --- | --- | --- |
-| Background | `#333C43` | Editor background |
-| Foreground | `#D3C6AA` | Body text / Neutral status |
-| Green | `#A7C080` | Functions / Normal status |
-| Aqua | `#83C092` | Strings |
-| Blue | `#7FBBB3` | Links |
-| Purple | `#D699B6` | Numbers |
-| Orange | `#E69875` | Operators |
-| Red | `#E67E80` | Errors / Alert status |
-| BG Dim | `#293136` | Dimmed panels |
-| BG1 | `#3A464C` | Active line |
-| BG2 | `#434F55` | Selected menu item |
-| BG3 | `#4D5960` | Raised controls |
-| BG4 | `#555F66` | Dividers |
-| BG5 | `#5D6B66` | Inactive boundaries |
-| BG Visual | `#5C3F4F` | Visual selection |
-| BG Red | `#59464C` | Error background |
-| BG Yellow | `#55544A` | Warning background |
-| BG Green | `#48584E` | Added lines |
-| BG Blue | `#3F5865` | Information background |
-| BG Purple | `#4E4953` | Hint background |
-| Yellow | `#DBBC7F` | Types |
-| Grey0 | `#7A8478` | Line numbers |
-| Grey1 | `#859289` | Comments |
-| Grey2 | `#9DA9A0` | Secondary labels |
-
-</details>
-
-![Woodland Green](swatches/woodland-green-light-hard.svg)
-
-Use the high-contrast canvas for dense code. Mark functions in Green and strings in Aqua.
-
-[JSON](palettes/green/woodland-green/woodland-green-light-hard.json) · [CSS](css/woodland-green-light-hard.css) · [SVG](swatches/woodland-green-light-hard.svg) · From [Everforest Light Hard](https://github.com/sainnhe/everforest/blob/master/autoload/everforest.vim)
-
-<details>
-<summary>Color values and uses</summary>
-
-| Color | Value | Use |
-| --- | --- | --- |
-| Background | `#FFFBEF` | Editor background |
-| Foreground | `#5C6A72` | Body text |
-| Green | `#8DA101` | Functions |
-| Aqua | `#35A77C` | Strings |
-| Blue | `#3A94C5` | Links |
-| Purple | `#DF69BA` | Numbers |
-| Orange | `#F57D26` | Operators |
-| Red | `#F85552` | Errors |
-| BG Dim | `#F2EFDF` | Dimmed panels / Selected menu item |
-| BG1 | `#F8F5E4` | Active line |
-| BG3 | `#EDEADA` | Raised controls |
-| BG4 | `#E8E5D5` | Dividers |
-| BG5 | `#BEC5B2` | Inactive boundaries |
-| BG Visual | `#F0F2D4` | Visual selection |
-| BG Red | `#FFE7DE` | Error background |
-| BG Yellow | `#FEF2D5` | Warning background |
-| BG Green | `#F3F5D9` | Added lines |
-| BG Blue | `#ECF5ED` | Information background |
-| BG Purple | `#FCECED` | Hint background |
-| Yellow | `#DFA000` | Types |
-| Grey0 | `#A6B0A0` | Line numbers |
-| Grey1 | `#939F91` | Comments |
-| Grey2 | `#829181` | Secondary labels |
-| Status 1 | `#93B259` | Normal status |
-| Status 2 | `#708089` | Neutral status |
-| Status 3 | `#E66868` | Alert status |
-
-</details>
-
-![Woodland Green](swatches/woodland-green-light-medium.svg)
-
-Keep long passages in Foreground. Use Green for functions and Blue for links.
-
-[JSON](palettes/green/woodland-green/woodland-green-light-medium.json) · [CSS](css/woodland-green-light-medium.css) · [SVG](swatches/woodland-green-light-medium.svg) · From [Everforest Light Medium](https://github.com/sainnhe/everforest/blob/master/autoload/everforest.vim)
-
-<details>
-<summary>Color values and uses</summary>
-
-| Color | Value | Use |
-| --- | --- | --- |
-| Background | `#FDF6E3` | Editor background |
-| Foreground | `#5C6A72` | Body text |
-| Green | `#8DA101` | Functions |
-| Aqua | `#35A77C` | Strings |
-| Blue | `#3A94C5` | Links |
-| Purple | `#DF69BA` | Numbers |
-| Orange | `#F57D26` | Operators |
-| Red | `#F85552` | Errors |
-| BG Dim | `#EFEBD4` | Dimmed panels / Selected menu item |
-| BG1 | `#F4F0D9` | Active line |
-| BG3 | `#E6E2CC` | Raised controls |
-| BG4 | `#E0DCC7` | Dividers |
-| BG5 | `#BDC3AF` | Inactive boundaries |
-| BG Visual | `#EAEDC8` | Visual selection |
-| BG Red | `#FDE3DA` | Error background |
-| BG Yellow | `#FAEDCD` | Warning background |
-| BG Green | `#F0F1D2` | Added lines |
-| BG Blue | `#E9F0E9` | Information background |
-| BG Purple | `#FAE8E2` | Hint background |
-| Yellow | `#DFA000` | Types |
-| Grey0 | `#A6B0A0` | Line numbers |
-| Grey1 | `#939F91` | Comments |
-| Grey2 | `#829181` | Secondary labels |
-| Status 1 | `#93B259` | Normal status |
-| Status 2 | `#708089` | Neutral status |
-| Status 3 | `#E66868` | Alert status |
-
-</details>
-
-![Woodland Green](swatches/woodland-green-light-soft.svg)
-
-Separate the active line from the softer canvas with BG1. Use Yellow for types and Purple for numbers.
-
-[JSON](palettes/green/woodland-green/woodland-green-light-soft.json) · [CSS](css/woodland-green-light-soft.css) · [SVG](swatches/woodland-green-light-soft.svg) · From [Everforest Light Soft](https://github.com/sainnhe/everforest/blob/master/autoload/everforest.vim)
-
-<details>
-<summary>Color values and uses</summary>
-
-| Color | Value | Use |
-| --- | --- | --- |
-| Background | `#F3EAD3` | Editor background |
-| Foreground | `#5C6A72` | Body text |
-| Green | `#8DA101` | Functions |
-| Aqua | `#35A77C` | Strings |
-| Blue | `#3A94C5` | Links |
-| Purple | `#DF69BA` | Numbers |
-| Orange | `#F57D26` | Operators |
-| Red | `#F85552` | Errors |
-| BG Dim | `#E5DFC5` | Dimmed panels / Selected menu item |
-| BG1 | `#EAE4CA` | Active line |
-| BG3 | `#DDD8BE` | Raised controls |
-| BG4 | `#D8D3BA` | Dividers |
-| BG5 | `#B9C0AB` | Inactive boundaries |
-| BG Visual | `#E1E4BD` | Visual selection |
-| BG Red | `#FADBD0` | Error background |
-| BG Yellow | `#F1E4C5` | Warning background |
-| BG Green | `#E5E6C5` | Added lines |
-| BG Blue | `#E1E7DD` | Information background |
-| BG Purple | `#F1DDD4` | Hint background |
-| Yellow | `#DFA000` | Types |
-| Grey0 | `#A6B0A0` | Line numbers |
-| Grey1 | `#939F91` | Comments |
-| Grey2 | `#829181` | Secondary labels |
-| Status 1 | `#93B259` | Normal status |
-| Status 2 | `#708089` | Neutral status |
-| Status 3 | `#E66868` | Alert status |
-
-</details>
-
-## Multicolor
-
-### Soft Pastels
-
-![Soft Pastels](swatches/soft-pastels-frappe.svg)
+![Frappé](swatches/soft-pastels-frappe.svg)
 
 Pair Text with the muted blue-gray Base. Give selected rows a Surface 2 fill and use Lavender for focus.
 
-[JSON](palettes/multicolor/soft-pastels/soft-pastels-frappe.json) · [CSS](css/soft-pastels-frappe.css) · [SVG](swatches/soft-pastels-frappe.svg) · From [Catppuccin Frappé](https://catppuccin.com/palette/)
+[JSON](palettes/catppuccin/frappe.json) · [CSS](css/soft-pastels-frappe.css) · [SVG](swatches/soft-pastels-frappe.svg) · From [Catppuccin Frappé](https://catppuccin.com/palette/)
 
 <details>
 <summary>Color values and uses</summary>
@@ -362,11 +60,13 @@ Pair Text with the muted blue-gray Base. Give selected rows a Surface 2 fill and
 
 </details>
 
-![Soft Pastels](swatches/soft-pastels-latte.svg)
+### Latte
+
+![Latte](swatches/soft-pastels-latte.svg)
 
 Set Text on Base for a light canvas. Use Blue for links and Mauve for keywords.
 
-[JSON](palettes/multicolor/soft-pastels/soft-pastels-latte.json) · [CSS](css/soft-pastels-latte.css) · [SVG](swatches/soft-pastels-latte.svg) · From [Catppuccin Latte](https://catppuccin.com/palette/)
+[JSON](palettes/catppuccin/latte.json) · [CSS](css/soft-pastels-latte.css) · [SVG](swatches/soft-pastels-latte.svg) · From [Catppuccin Latte](https://catppuccin.com/palette/)
 
 <details>
 <summary>Color values and uses</summary>
@@ -402,11 +102,13 @@ Set Text on Base for a light canvas. Use Blue for links and Mauve for keywords.
 
 </details>
 
-![Soft Pastels](swatches/soft-pastels-macchiato.svg)
+### Macchiato
+
+![Macchiato](swatches/soft-pastels-macchiato.svg)
 
 Use Mantle for the sidebar and Base for the editor. Keep Peach for numbers and Green for strings.
 
-[JSON](palettes/multicolor/soft-pastels/soft-pastels-macchiato.json) · [CSS](css/soft-pastels-macchiato.css) · [SVG](swatches/soft-pastels-macchiato.svg) · From [Catppuccin Macchiato](https://catppuccin.com/palette/)
+[JSON](palettes/catppuccin/macchiato.json) · [CSS](css/soft-pastels-macchiato.css) · [SVG](swatches/soft-pastels-macchiato.svg) · From [Catppuccin Macchiato](https://catppuccin.com/palette/)
 
 <details>
 <summary>Color values and uses</summary>
@@ -442,11 +144,13 @@ Use Mantle for the sidebar and Base for the editor. Keep Peach for numbers and G
 
 </details>
 
-![Soft Pastels](swatches/soft-pastels-mocha.svg)
+### Mocha
+
+![Mocha](swatches/soft-pastels-mocha.svg)
 
 Frame the dark Base with Crust. Use Rosewater for the cursor and Blue for functions.
 
-[JSON](palettes/multicolor/soft-pastels/soft-pastels-mocha.json) · [CSS](css/soft-pastels-mocha.css) · [SVG](swatches/soft-pastels-mocha.svg) · From [Catppuccin Mocha](https://catppuccin.com/palette/)
+[JSON](palettes/catppuccin/mocha.json) · [CSS](css/soft-pastels-mocha.css) · [SVG](swatches/soft-pastels-mocha.svg) · From [Catppuccin Mocha](https://catppuccin.com/palette/)
 
 <details>
 <summary>Color values and uses</summary>
@@ -482,6 +186,316 @@ Frame the dark Base with Crust. Use Rosewater for the cursor and Blue for functi
 
 </details>
 
+## Everforest
+
+### Dark Hard
+
+![Dark Hard](swatches/woodland-green-dark-hard.svg)
+
+Use the high-contrast canvas for dense code. Mark functions in Green and strings in Aqua.
+
+[JSON](palettes/everforest/dark-hard.json) · [CSS](css/woodland-green-dark-hard.css) · [SVG](swatches/woodland-green-dark-hard.svg) · From [Everforest Dark Hard](https://github.com/sainnhe/everforest/blob/master/autoload/everforest.vim)
+
+<details>
+<summary>Color values and uses</summary>
+
+| Color | Value | Use |
+| --- | --- | --- |
+| Background | `#272E33` | Editor background |
+| Foreground | `#D3C6AA` | Body text / Neutral status |
+| Green | `#A7C080` | Functions / Normal status |
+| Aqua | `#83C092` | Strings |
+| Blue | `#7FBBB3` | Links |
+| Purple | `#D699B6` | Numbers |
+| Orange | `#E69875` | Operators |
+| Red | `#E67E80` | Errors / Alert status |
+| BG Dim | `#1E2326` | Dimmed panels |
+| BG1 | `#2E383C` | Active line |
+| BG2 | `#374145` | Selected menu item |
+| BG3 | `#414B50` | Raised controls |
+| BG4 | `#495156` | Dividers |
+| BG5 | `#4F5B58` | Inactive boundaries |
+| BG Visual | `#4C3743` | Visual selection |
+| BG Red | `#493B40` | Error background |
+| BG Yellow | `#45443C` | Warning background |
+| BG Green | `#3C4841` | Added lines |
+| BG Blue | `#384B55` | Information background |
+| BG Purple | `#463F48` | Hint background |
+| Yellow | `#DBBC7F` | Types |
+| Grey0 | `#7A8478` | Line numbers |
+| Grey1 | `#859289` | Comments |
+| Grey2 | `#9DA9A0` | Secondary labels |
+
+</details>
+
+### Dark Medium
+
+![Dark Medium](swatches/woodland-green-dark-medium.svg)
+
+Keep long passages in Foreground. Use Green for functions and Blue for links.
+
+[JSON](palettes/everforest/dark-medium.json) · [CSS](css/woodland-green-dark-medium.css) · [SVG](swatches/woodland-green-dark-medium.svg) · From [Everforest Dark Medium](https://github.com/sainnhe/everforest/blob/master/autoload/everforest.vim)
+
+<details>
+<summary>Color values and uses</summary>
+
+| Color | Value | Use |
+| --- | --- | --- |
+| Background | `#2D353B` | Editor background |
+| Foreground | `#D3C6AA` | Body text / Neutral status |
+| Green | `#A7C080` | Functions / Normal status |
+| Aqua | `#83C092` | Strings |
+| Blue | `#7FBBB3` | Links |
+| Purple | `#D699B6` | Numbers |
+| Orange | `#E69875` | Operators |
+| Red | `#E67E80` | Errors / Alert status |
+| BG Dim | `#232A2E` | Dimmed panels |
+| BG1 | `#343F44` | Active line |
+| BG2 | `#3D484D` | Selected menu item |
+| BG3 | `#475258` | Raised controls |
+| BG4 | `#4F585E` | Dividers |
+| BG5 | `#56635F` | Inactive boundaries |
+| BG Visual | `#543A48` | Visual selection |
+| BG Red | `#514045` | Error background |
+| BG Yellow | `#4D4C43` | Warning background |
+| BG Green | `#425047` | Added lines |
+| BG Blue | `#3A515D` | Information background |
+| BG Purple | `#4A444E` | Hint background |
+| Yellow | `#DBBC7F` | Types |
+| Grey0 | `#7A8478` | Line numbers |
+| Grey1 | `#859289` | Comments |
+| Grey2 | `#9DA9A0` | Secondary labels |
+
+</details>
+
+### Dark Soft
+
+![Dark Soft](swatches/woodland-green-dark-soft.svg)
+
+Separate the active line from the softer canvas with BG1. Use Yellow for types and Purple for numbers.
+
+[JSON](palettes/everforest/dark-soft.json) · [CSS](css/woodland-green-dark-soft.css) · [SVG](swatches/woodland-green-dark-soft.svg) · From [Everforest Dark Soft](https://github.com/sainnhe/everforest/blob/master/autoload/everforest.vim)
+
+<details>
+<summary>Color values and uses</summary>
+
+| Color | Value | Use |
+| --- | --- | --- |
+| Background | `#333C43` | Editor background |
+| Foreground | `#D3C6AA` | Body text / Neutral status |
+| Green | `#A7C080` | Functions / Normal status |
+| Aqua | `#83C092` | Strings |
+| Blue | `#7FBBB3` | Links |
+| Purple | `#D699B6` | Numbers |
+| Orange | `#E69875` | Operators |
+| Red | `#E67E80` | Errors / Alert status |
+| BG Dim | `#293136` | Dimmed panels |
+| BG1 | `#3A464C` | Active line |
+| BG2 | `#434F55` | Selected menu item |
+| BG3 | `#4D5960` | Raised controls |
+| BG4 | `#555F66` | Dividers |
+| BG5 | `#5D6B66` | Inactive boundaries |
+| BG Visual | `#5C3F4F` | Visual selection |
+| BG Red | `#59464C` | Error background |
+| BG Yellow | `#55544A` | Warning background |
+| BG Green | `#48584E` | Added lines |
+| BG Blue | `#3F5865` | Information background |
+| BG Purple | `#4E4953` | Hint background |
+| Yellow | `#DBBC7F` | Types |
+| Grey0 | `#7A8478` | Line numbers |
+| Grey1 | `#859289` | Comments |
+| Grey2 | `#9DA9A0` | Secondary labels |
+
+</details>
+
+### Light Hard
+
+![Light Hard](swatches/woodland-green-light-hard.svg)
+
+Use the high-contrast canvas for dense code. Mark functions in Green and strings in Aqua.
+
+[JSON](palettes/everforest/light-hard.json) · [CSS](css/woodland-green-light-hard.css) · [SVG](swatches/woodland-green-light-hard.svg) · From [Everforest Light Hard](https://github.com/sainnhe/everforest/blob/master/autoload/everforest.vim)
+
+<details>
+<summary>Color values and uses</summary>
+
+| Color | Value | Use |
+| --- | --- | --- |
+| Background | `#FFFBEF` | Editor background |
+| Foreground | `#5C6A72` | Body text |
+| Green | `#8DA101` | Functions |
+| Aqua | `#35A77C` | Strings |
+| Blue | `#3A94C5` | Links |
+| Purple | `#DF69BA` | Numbers |
+| Orange | `#F57D26` | Operators |
+| Red | `#F85552` | Errors |
+| BG Dim | `#F2EFDF` | Dimmed panels / Selected menu item |
+| BG1 | `#F8F5E4` | Active line |
+| BG3 | `#EDEADA` | Raised controls |
+| BG4 | `#E8E5D5` | Dividers |
+| BG5 | `#BEC5B2` | Inactive boundaries |
+| BG Visual | `#F0F2D4` | Visual selection |
+| BG Red | `#FFE7DE` | Error background |
+| BG Yellow | `#FEF2D5` | Warning background |
+| BG Green | `#F3F5D9` | Added lines |
+| BG Blue | `#ECF5ED` | Information background |
+| BG Purple | `#FCECED` | Hint background |
+| Yellow | `#DFA000` | Types |
+| Grey0 | `#A6B0A0` | Line numbers |
+| Grey1 | `#939F91` | Comments |
+| Grey2 | `#829181` | Secondary labels |
+| Status 1 | `#93B259` | Normal status |
+| Status 2 | `#708089` | Neutral status |
+| Status 3 | `#E66868` | Alert status |
+
+</details>
+
+### Light Medium
+
+![Light Medium](swatches/woodland-green-light-medium.svg)
+
+Keep long passages in Foreground. Use Green for functions and Blue for links.
+
+[JSON](palettes/everforest/light-medium.json) · [CSS](css/woodland-green-light-medium.css) · [SVG](swatches/woodland-green-light-medium.svg) · From [Everforest Light Medium](https://github.com/sainnhe/everforest/blob/master/autoload/everforest.vim)
+
+<details>
+<summary>Color values and uses</summary>
+
+| Color | Value | Use |
+| --- | --- | --- |
+| Background | `#FDF6E3` | Editor background |
+| Foreground | `#5C6A72` | Body text |
+| Green | `#8DA101` | Functions |
+| Aqua | `#35A77C` | Strings |
+| Blue | `#3A94C5` | Links |
+| Purple | `#DF69BA` | Numbers |
+| Orange | `#F57D26` | Operators |
+| Red | `#F85552` | Errors |
+| BG Dim | `#EFEBD4` | Dimmed panels / Selected menu item |
+| BG1 | `#F4F0D9` | Active line |
+| BG3 | `#E6E2CC` | Raised controls |
+| BG4 | `#E0DCC7` | Dividers |
+| BG5 | `#BDC3AF` | Inactive boundaries |
+| BG Visual | `#EAEDC8` | Visual selection |
+| BG Red | `#FDE3DA` | Error background |
+| BG Yellow | `#FAEDCD` | Warning background |
+| BG Green | `#F0F1D2` | Added lines |
+| BG Blue | `#E9F0E9` | Information background |
+| BG Purple | `#FAE8E2` | Hint background |
+| Yellow | `#DFA000` | Types |
+| Grey0 | `#A6B0A0` | Line numbers |
+| Grey1 | `#939F91` | Comments |
+| Grey2 | `#829181` | Secondary labels |
+| Status 1 | `#93B259` | Normal status |
+| Status 2 | `#708089` | Neutral status |
+| Status 3 | `#E66868` | Alert status |
+
+</details>
+
+### Light Soft
+
+![Light Soft](swatches/woodland-green-light-soft.svg)
+
+Separate the active line from the softer canvas with BG1. Use Yellow for types and Purple for numbers.
+
+[JSON](palettes/everforest/light-soft.json) · [CSS](css/woodland-green-light-soft.css) · [SVG](swatches/woodland-green-light-soft.svg) · From [Everforest Light Soft](https://github.com/sainnhe/everforest/blob/master/autoload/everforest.vim)
+
+<details>
+<summary>Color values and uses</summary>
+
+| Color | Value | Use |
+| --- | --- | --- |
+| Background | `#F3EAD3` | Editor background |
+| Foreground | `#5C6A72` | Body text |
+| Green | `#8DA101` | Functions |
+| Aqua | `#35A77C` | Strings |
+| Blue | `#3A94C5` | Links |
+| Purple | `#DF69BA` | Numbers |
+| Orange | `#F57D26` | Operators |
+| Red | `#F85552` | Errors |
+| BG Dim | `#E5DFC5` | Dimmed panels / Selected menu item |
+| BG1 | `#EAE4CA` | Active line |
+| BG3 | `#DDD8BE` | Raised controls |
+| BG4 | `#D8D3BA` | Dividers |
+| BG5 | `#B9C0AB` | Inactive boundaries |
+| BG Visual | `#E1E4BD` | Visual selection |
+| BG Red | `#FADBD0` | Error background |
+| BG Yellow | `#F1E4C5` | Warning background |
+| BG Green | `#E5E6C5` | Added lines |
+| BG Blue | `#E1E7DD` | Information background |
+| BG Purple | `#F1DDD4` | Hint background |
+| Yellow | `#DFA000` | Types |
+| Grey0 | `#A6B0A0` | Line numbers |
+| Grey1 | `#939F91` | Comments |
+| Grey2 | `#829181` | Secondary labels |
+| Status 1 | `#93B259` | Normal status |
+| Status 2 | `#708089` | Neutral status |
+| Status 3 | `#E66868` | Alert status |
+
+</details>
+
+## Nord
+
+![Nord](swatches/polar-blue.svg)
+
+Set Nord 4 on Nord 0 and use Nord 8 for links. Save the warmer Aurora accents for feedback and warnings.
+
+[JSON](palettes/nord/nord.json) · [CSS](css/polar-blue.css) · [SVG](swatches/polar-blue.svg) · From [Nord](https://www.nordtheme.com/docs/colors-and-palettes)
+
+<details>
+<summary>Color values and uses</summary>
+
+| Color | Value | Use |
+| --- | --- | --- |
+| Nord 0 | `#2E3440` | Polar Night · Editor background |
+| Nord 1 | `#3B4252` | Polar Night · Raised panels |
+| Nord 3 | `#4C566A` | Polar Night · Dividers |
+| Nord 4 | `#D8DEE9` | Snow Storm · Body text |
+| Nord 7 | `#8FBCBB` | Frost · Secondary accents |
+| Nord 8 | `#88C0D0` | Frost · Links and focus |
+| Nord 9 | `#81A1C1` | Frost · Keywords |
+| Nord 10 | `#5E81AC` | Frost · Functions |
+| Nord 2 | `#434C5E` | Polar Night · Selection |
+| Nord 5 | `#E5E9F0` | Snow Storm · Secondary headings |
+| Nord 6 | `#ECEFF4` | Snow Storm · Headings |
+| Nord 11 | `#BF616A` | Aurora · Errors |
+| Nord 12 | `#D08770` | Aurora · Advanced warnings |
+| Nord 13 | `#EBCB8B` | Aurora · Warnings |
+| Nord 14 | `#A3BE8C` | Aurora · Success states |
+| Nord 15 | `#B48EAD` | Aurora · Numbers |
+
+</details>
+
+## SpatialPaw
+
+![SpatialPaw](swatches/ice-blue.svg)
+
+Use Mist for selected rows and Lake for links. Set body text in blue-gray and headings in Ink. Reserve Terracotta for errors and declining metrics.
+
+[JSON](palettes/spatialpaw/spatialpaw.json) · [CSS](css/ice-blue.css) · [SVG](swatches/ice-blue.svg) · From [SpatialPaw](https://cvlab-kaist.github.io/SpatialPaw/)
+
+<details>
+<summary>Color values and uses</summary>
+
+| Color | Value | Use |
+| --- | --- | --- |
+| Snow | `#F4F8FC` | Page background without a photo |
+| Mist | `#DCEAF6` | Selected rows and highlights |
+| Sky | `#8EBADE` | Wordmark and decorative accents |
+| Lake | `#3F6FA6` | Links and key chart series |
+| Deep Blue | `#2B5383` | Hover states and key figures |
+| Slate | `#64748A` | Captions and secondary text |
+| Blue Gray | `#4A5868` | Body copy and descriptions |
+| Ink | `#1D2733` | Headings and key text |
+| Terracotta | `#B04A3C` | Errors and declines |
+| Frost | `#A9C6E3` | Comparison series |
+| Steel | `#8A97A8` | Baseline series |
+| Glacier | `#D3DFEB` | Borders |
+| Cool White | `rgba(250, 252, 254, 0.8)` | Panels |
+| Snow | `rgba(244, 248, 252, 0.72)` | Sidebar |
+
+</details>
+
 ## Explore the library
 
 Open [Palette Library on GitHub Pages](https://cxzhou35.github.io/palette-library/) or download [index.html](index.html) and open it in a browser. The offline view supports search, color copying, contrast checks, and JSON export. Saving in the browser downloads a copy. To update GitHub, commit the palette data and generated files.
@@ -494,7 +508,7 @@ The 拾色 wordmark uses two glyphs from [LXGW WenKai Medium 1.530](https://gith
 
 | Layer | Tools | Purpose |
 | --- | --- | --- |
-| Interface | React 19 and TypeScript | Browse themes, import palettes, copy colors and preview contrast. |
+| Interface | React 19 and TypeScript | Browse palettes, import palettes, copy colors and preview contrast. |
 | Styles and icons | Tailwind CSS 4, CSS and Lucide React | Keep the layout responsive and controls accessible by keyboard. |
 | Animation | [Motion for React](https://motion.dev/docs/react) (formerly Framer Motion) | Animate the cat collecting colors, palette changes, swatch presses and copy feedback. Respect reduced motion settings. |
 | Build | Vite 8 and vite-plugin-singlefile | Bundle scripts, styles and the wordmark font for offline use. |
@@ -519,9 +533,9 @@ The standalone Vercel project `palette-library` publishes `docs/` from GitHub. A
 
 ## Add a palette manually
 
-1. Use [Ice Blue](palettes/blue/ice-blue/ice-blue.json) as a template. Write labels, tags, and usage notes in English.
-2. Store the file under `palettes/<family>/<theme>/<id>.json`. Use lowercase names with hyphens for paths. Choose a unique ID and match the filename to it.
-3. Keep variants together under the same family and theme. Record the project in `origin` and its URL in `source`.
+1. Start with [Nord](palettes/nord/nord.json) or [Catppuccin Latte](palettes/catppuccin/latte.json). Use the palette’s own name and English descriptions.
+2. Store each palette in `palettes/<name>/<name>.json`. For a named variant, set `subtitle` and use `palettes/<name>/<variant>.json`. Use lowercase ASCII paths with hyphens.
+3. Keep each `id` unique and stable for CSS variables and exports. Include attribution in `origin`, a public URL in `source` and searchable tags for style, lightness and source type.
 4. Run `npm run build`, then `npm run check`. Commit the JSON together with the updated README, CSS, SVG, and HTML.
 
 ## License and attribution

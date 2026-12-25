@@ -1,13 +1,12 @@
 {
   "id": "soft-pastels-macchiato",
-  "family": "Multicolor",
-  "name": "Soft Pastels",
+  "name": "Catppuccin",
   "origin": "Catppuccin Macchiato",
   "source": "https://catppuccin.com/palette/",
   "tags": [
     "Dark",
-    "Macchiato",
-    "Pastel"
+    "Pastel",
+    "Editor Theme"
   ],
   "note": "Use Mantle for the sidebar and Base for the editor. Keep Peach for numbers and Green for strings.",
   "colors": [
@@ -169,5 +168,6 @@
       "value": "#181926",
       "role": "Outer frame"
     }
-  ]
+  ],
+  "subtitle": "Macchiato"
 }

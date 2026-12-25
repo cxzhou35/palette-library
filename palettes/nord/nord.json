@@ -1,13 +1,13 @@
 {
   "id": "polar-blue",
-  "family": "Blue",
-  "name": "Polar Blue",
+  "name": "Nord",
   "origin": "Nord",
   "source": "https://www.nordtheme.com/docs/colors-and-palettes",
   "tags": [
     "Cool",
     "Dark",
-    "Arctic"
+    "Arctic",
+    "Editor Theme"
   ],
   "note": "Set Nord 4 on Nord 0 and use Nord 8 for links. Save the warmer Aurora accents for feedback and warnings.",
   "colors": [

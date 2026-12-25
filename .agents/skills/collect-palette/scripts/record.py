@@ -13,14 +13,14 @@ def signature(card):
 
 def record(draft, write):
     root = Path.cwd()
-    if not (root / "palettes/blue/ice-blue/ice-blue.json").is_file():
+    if not (root / "palettes/spatialpaw/spatialpaw.json").is_file():
         raise ValueError("Run from the Palette Library repository root.")
     builder = runpy.run_path(str(root / "build.py"))
     slug = builder["folder_name"]
     validate = builder["load_card"]
     cards = {path: validate(path) for path in (root / "palettes").rglob("*.json")}
     card = json.loads(draft.read_text(encoding="utf-8"))
-    allowed = {"id", "name", "family", "origin", "source", "tags", "note", "colors", "extras"}
+    allowed = {"id", "name", "subtitle", "origin", "source", "tags", "note", "colors", "extras"}
     if set(card) - allowed:
         raise ValueError("Remove unrecognized metadata before publishing.")
     if card.get("source"):
@@ -34,31 +34,22 @@ def record(draft, write):
             raise ValueError("Describe each swatch and its role.")
         color["value"] = color["value"].upper()
 
-    family, theme = slug(card["family"]), slug(card["name"])
+    name = slug(card["name"])
     for old in cards.values():
-        if slug(old["family"]) == family:
-            card["family"] = old["family"]
-            if slug(old["name"]) == theme:
-                card["name"] = old["name"]
-    ids = {c["id"] for c in cards.values()}
-    if "id" not in card:
-        ident = theme
-        index = 1
-        while ident in ids:
-            index += 1
-            ident = f"{theme}-{index}"
-        card["id"] = ident
-    key = card["id"]
-    if not builder["ID"].fullmatch(key):
-        raise ValueError("Invalid palette ID.")
-    path = root / "palettes" / family / theme / f"{key}.json"
+        if slug(old["name"]) == name:
+            card["name"] = old["name"]
+            break
+    path = builder["card_path"](card)
+    card.setdefault("id", f"{name}-{path.stem}" if card.get("subtitle") else name)
     validate(path, card)
     for existing, old in cards.items():
         if signature(old) == signature(card):
             print("Already collected:", existing.relative_to(root))
             return
-    if key in ids or path.exists():
-        raise ValueError("ID already in use. Omit id to generate a new variant.")
+    if path in cards or path.exists():
+        raise ValueError("Name already in use. Supply a distinct variant in subtitle.")
+    if any(c["id"] == card["id"] for c in cards.values()):
+        raise ValueError("ID already in use. Choose another ID.")
     if write:
         path.parent.mkdir(parents=True, exist_ok=True)
         with path.open("x", encoding="utf-8") as out:

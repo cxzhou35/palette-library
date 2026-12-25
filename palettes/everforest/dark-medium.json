@@ -1,13 +1,12 @@
 {
   "id": "woodland-green-dark-medium",
-  "family": "Green",
-  "name": "Woodland Green",
+  "name": "Everforest",
   "origin": "Everforest Dark Medium",
   "source": "https://github.com/sainnhe/everforest/blob/master/autoload/everforest.vim",
   "tags": [
     "Dark",
-    "Medium",
-    "Earthy"
+    "Earthy",
+    "Editor Theme"
   ],
   "note": "Keep long passages in Foreground. Use Green for functions and Blue for links.",
   "colors": [
@@ -157,5 +156,6 @@
       "value": "#9DA9A0",
       "role": "Secondary labels"
     }
-  ]
+  ],
+  "subtitle": "Dark Medium"
 }

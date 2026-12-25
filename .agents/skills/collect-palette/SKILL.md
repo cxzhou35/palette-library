@@ -1,7 +1,7 @@
 ---
 name: collect-palette
 description: >-
-  Collect, classify, and publish a color palette from a URL, website, screenshot,
+  Collect, name, and publish a color palette from a URL, website, screenshot,
   image, or swatches to cxzhou35/palette-library. Use for requests in any language
   to add colors to the library, including follow-up requests referring to an
   earlier source. Analysis, previews, or a bare link alone do not request publication.
@@ -20,16 +20,16 @@ Honor any preview-only, private, or alternate-destination instructions. Never pu
 - **Image.** Inspect the image and identify its composition. For swatches, sample the interiors away from edges and text. For photos or screenshots, use representative regions and cluster similar colors. The optional helper `python3 "$SKILL/scripts/sample.py" image.png` uses Pillow locally to suggest candidates. Review small accents that pixel counts can miss. Label image samples as estimates, use a generic origin such as "Image reference", and omit the URL for uploads. Never infer transparency from a flattened screenshot.
 - If the reference cannot be read, request a usable image or link. Avoid inventing colors. Describe observed roles or suggested uses faithfully. Use the user's language in chat and English for library data.
 
-## Classify and record
+## Name and record
 
 1. Work in a clean checkout of `cxzhou35/palette-library` on the current `origin/main`. Check the remote and working tree. If necessary use a fresh clone or separate worktree and preserve unrelated changes. Set `SKILL="$PWD/.agents/skills/collect-palette"` in the repository root. Use the latest repository scripts.
-2. Inspect existing families and themes under `palettes/`. Select the defining accent or dominant chromatic group. Large white or gray backgrounds may be incidental. Use Neutral for achromatic schemes and Multicolor for genuinely balanced hues. Choose a short theme describing hue and mood. Reuse matching labels exactly. Different sources under one theme are variants. Only use project names for attribution.
-3. Draft a JSON object **outside the checkout** based on `palettes/blue/ice-blue/ice-blue.json`. Set `family`, `name` (theme), `origin`, optional public `source`, `tags`, and a short actionable `note`. Include core `colors` in a useful reading order and optional `extras` for special roles. Each swatch needs a unique lowercase hyphenated `key`, English `name`, six-digit `value` including #, a `role`, and optional numeric `alpha` from 0 to 1. Use only colors justified by the reference. The helper derives a unique ID when omitted.
+2. Use the palette’s own name (for example, Catppuccin or Nord). Reuse an existing name exactly for variants of that palette. For an unnamed reference, use the project name or a concise descriptive title. Keep unrelated palettes separate even when they share colors. Use searchable tags for style, lightness, hue and source type.
+3. Draft a JSON object **outside the checkout** based on `palettes/nord/nord.json` or `palettes/catppuccin/latte.json`. Set `name`, optional `subtitle` for a variant (for example, Latte), `origin`, optional public `source`, `tags`, and a short actionable `note`. Omit `family`. The helper derives the filename from the variant or palette name and a stable CSS and export ID when omitted. Use a distinct variant name for each edition. Include core `colors` in a useful reading order and optional `extras` for special roles. Each swatch needs a unique lowercase hyphenated `key`, English `name`, six-digit `value` including #, a `role`, and optional numeric `alpha` from 0 to 1. Use only colors justified by the reference.
 4. From the root, run `python3 "$SKILL/scripts/record.py" "$DRAFT"` with DRAFT set to the draft path. Check its suggested path and any duplicates. For an existing identical palette, return its link and skip publication. For a new palette run the same command with `--write`, then run `npm ci` on a fresh checkout using Node.js 22.13 or newer, followed by `npm run build`, `npm test` and `npm run check`. The builder regenerates README, CSS, SVG, offline HTML and the shared Vercel and Pages site in `docs/`. Preserve the skill documentation and wordmark by editing the sources only.
 
 ## Sync and verify
 
-- Review the generated preview and the changed files. Verify the new family, theme, id, HEX and opacity in the embedded JSON. Check that unrelated colors and the offline version remain intact. Stage only the new JSON, corresponding CSS and SVG, README.md, index.html and docs/index.html. Check the staged diff for accidental private material.
+- Review the generated preview and the changed files. Verify the palette name, variant, ID, HEX and opacity in the embedded JSON. Check that unrelated colors and the offline version remain intact. Stage only the new JSON, corresponding CSS and SVG, README.md, index.html and docs/index.html. Check the staged diff for accidental private material.
 - For a collection request with write access, commit in English and push to `origin main`. Never force push. If the remote advanced, rebuild on the latest clean main and recheck duplicates. If a branch rule blocks the push, follow the repository's review workflow and clearly report that publication is pending.
 - Confirm the commit on GitHub. Check Vercel and GitHub Pages deployments for that SHA. Fetch both https://zicx.top/palette-library and https://cxzhou35.github.io/palette-library/. On each site, verify the new palette in the embedded data or compare the served HTML with the committed docs/index.html. Allow for deployment and caching. If the build fails, inspect the failing run before retrying. If verification remains blocked, distinguish pushed from live.
-- Return the family, theme, color count, source quality (exact or sampled), and links to the saved JSON and verified page. Explain any blocker and preserve the generated files if publishing is unavailable.
+- Return the palette name, variants, color count, source quality (exact or sampled), and links to the saved JSON and verified page. Explain any blocker and preserve the generated files if publishing is unavailable.

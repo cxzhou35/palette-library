@@ -1,13 +1,12 @@
 {
   "id": "soft-pastels-latte",
-  "family": "Multicolor",
-  "name": "Soft Pastels",
+  "name": "Catppuccin",
   "origin": "Catppuccin Latte",
   "source": "https://catppuccin.com/palette/",
   "tags": [
     "Light",
-    "Latte",
-    "Pastel"
+    "Pastel",
+    "Editor Theme"
   ],
   "note": "Set Text on Base for a light canvas. Use Blue for links and Mauve for keywords.",
   "colors": [
@@ -169,5 +168,6 @@
       "value": "#DCE0E8",
       "role": "Outer frame"
     }
-  ]
+  ],
+  "subtitle": "Latte"
 }

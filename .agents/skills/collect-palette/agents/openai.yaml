@@ -1,6 +1,6 @@
 interface:
   display_name: "Collect Palette"
   short_description: "Collect and publish website and image palettes"
-  default_prompt: "Use $collect-palette to collect this palette, group it by color family and theme, and publish it to the library."
+  default_prompt: "Use $collect-palette to collect this palette, use its name and optional variant, and publish it to the library."
 policy:
   allow_implicit_invocation: true

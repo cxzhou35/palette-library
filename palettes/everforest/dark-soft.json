@@ -1,20 +1,19 @@
 {
-  "id": "woodland-green-dark-hard",
-  "family": "Green",
-  "name": "Woodland Green",
-  "origin": "Everforest Dark Hard",
+  "id": "woodland-green-dark-soft",
+  "name": "Everforest",
+  "origin": "Everforest Dark Soft",
   "source": "https://github.com/sainnhe/everforest/blob/master/autoload/everforest.vim",
   "tags": [
     "Dark",
-    "Hard",
-    "Earthy"
+    "Earthy",
+    "Editor Theme"
   ],
-  "note": "Use the high-contrast canvas for dense code. Mark functions in Green and strings in Aqua.",
+  "note": "Separate the active line from the softer canvas with BG1. Use Yellow for types and Purple for numbers.",
   "colors": [
     {
       "key": "selected",
       "name": "Background",
-      "value": "#272E33",
+      "value": "#333C43",
       "role": "Editor background"
     },
     {
@@ -64,73 +63,73 @@
     {
       "key": "bg-dim",
       "name": "BG Dim",
-      "value": "#1E2326",
+      "value": "#293136",
       "role": "Dimmed panels"
     },
     {
       "key": "bg1",
       "name": "BG1",
-      "value": "#2E383C",
+      "value": "#3A464C",
       "role": "Active line"
     },
     {
       "key": "bg2",
       "name": "BG2",
-      "value": "#374145",
+      "value": "#434F55",
       "role": "Selected menu item"
     },
     {
       "key": "bg3",
       "name": "BG3",
-      "value": "#414B50",
+      "value": "#4D5960",
       "role": "Raised controls"
     },
     {
       "key": "bg4",
       "name": "BG4",
-      "value": "#495156",
+      "value": "#555F66",
       "role": "Dividers"
     },
     {
       "key": "bg5",
       "name": "BG5",
-      "value": "#4F5B58",
+      "value": "#5D6B66",
       "role": "Inactive boundaries"
     },
     {
       "key": "bg-visual",
       "name": "BG Visual",
-      "value": "#4C3743",
+      "value": "#5C3F4F",
       "role": "Visual selection"
     },
     {
       "key": "bg-red",
       "name": "BG Red",
-      "value": "#493B40",
+      "value": "#59464C",
       "role": "Error background"
     },
     {
       "key": "bg-yellow",
       "name": "BG Yellow",
-      "value": "#45443C",
+      "value": "#55544A",
       "role": "Warning background"
     },
     {
       "key": "bg-green",
       "name": "BG Green",
-      "value": "#3C4841",
+      "value": "#48584E",
       "role": "Added lines"
     },
     {
       "key": "bg-blue",
       "name": "BG Blue",
-      "value": "#384B55",
+      "value": "#3F5865",
       "role": "Information background"
     },
     {
       "key": "bg-purple",
       "name": "BG Purple",
-      "value": "#463F48",
+      "value": "#4E4953",
       "role": "Hint background"
     },
     {
@@ -157,5 +156,6 @@
       "value": "#9DA9A0",
       "role": "Secondary labels"
     }
-  ]
+  ],
+  "subtitle": "Dark Soft"
 }

@@ -233,8 +233,36 @@ textarea:focus {
   font-size: 15px;
 }
 .entry small {
+  gap: 4px;
+}
+.entry[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.variants {
+  margin: 0 0 14px 14px;
+  padding-left: 10px;
+  border-left: 1px solid #d1dee9;
+}
+.variants button {
   display: block;
-  margin-top: 1px;
+  width: 100%;
+  text-align: left;
+  padding: 6px 10px;
+  border-radius: 7px;
+  font-size: 14px;
+  color: var(--dim);
+  overflow-wrap: anywhere;
+}
+.variants button:hover {
+  background: #eaf1f8;
+}
+.variants button[aria-current="true"] {
+  font-weight: 650;
+  color: var(--blue);
+  background: #e2edf8;
+}
+.versions {
+  display: none;
 }
 .empty {
   font-size: 14px;
@@ -599,8 +627,21 @@ dialog .tools {
     gap: 8px;
     margin-top: 12px;
   }
+  .palette-group {
+    flex: none;
+    max-width: 100%;
+  }
+  .variants,
+  h1:has(+ .meta .versions) span {
+    display: none;
+  }
+  .versions {
+    display: block;
+    flex: none;
+    width: auto;
+    max-width: 100%;
+  }
   .entry {
-    min-width: 142px;
     width: auto;
     margin: 0;
     display: flex;
@@ -609,6 +650,7 @@ dialog .tools {
     padding: 9px;
   }
   .entry .strip {
+    flex: none;
     width: 54px;
     height: 19px;
     margin: 0;
@@ -681,38 +723,6 @@ dialog .tools {
   }
   .extra code {
     font-size: 12px;
-  }
-}
-.family {
-  font-size: 14px;
-  margin: 22px 0 10px;
-  color: #4a5868;
-  font-weight: 600;
-}
-.family small {
-  font-weight: 400;
-}
-.themes {
-  min-width: 0;
-}
-.versions {
-  flex: none;
-  width: auto;
-  max-width: 240px;
-}
-@media (max-width: 760px) {
-  .themes {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex: none;
-  }
-  .family {
-    margin: 0;
-    white-space: nowrap;
-  }
-  .family small {
-    display: none;
   }
 }
 .swatch b {

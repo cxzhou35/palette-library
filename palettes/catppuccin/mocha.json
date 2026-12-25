@@ -1,13 +1,12 @@
 {
   "id": "soft-pastels-mocha",
-  "family": "Multicolor",
-  "name": "Soft Pastels",
+  "name": "Catppuccin",
   "origin": "Catppuccin Mocha",
   "source": "https://catppuccin.com/palette/",
   "tags": [
     "Dark",
-    "Mocha",
-    "Pastel"
+    "Pastel",
+    "Editor Theme"
   ],
   "note": "Frame the dark Base with Crust. Use Rosewater for the cursor and Blue for functions.",
   "colors": [
@@ -169,5 +168,6 @@
       "value": "#11111B",
       "role": "Outer frame"
     }
-  ]
+  ],
+  "subtitle": "Mocha"
 }

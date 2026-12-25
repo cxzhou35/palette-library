@@ -1,13 +1,12 @@
 {
   "id": "woodland-green-light-hard",
-  "family": "Green",
-  "name": "Woodland Green",
+  "name": "Everforest",
   "origin": "Everforest Light Hard",
   "source": "https://github.com/sainnhe/everforest/blob/master/autoload/everforest.vim",
   "tags": [
     "Light",
-    "Hard",
-    "Earthy"
+    "Earthy",
+    "Editor Theme"
   ],
   "note": "Use the high-contrast canvas for dense code. Mark functions in Green and strings in Aqua.",
   "colors": [
@@ -169,5 +168,6 @@
       "value": "#E66868",
       "role": "Alert status"
     }
-  ]
+  ],
+  "subtitle": "Light Hard"
 }

@@ -6,30 +6,17 @@ export type Modal =
   | { kind: "error"; text: string; title: string };
 interface Props {
   modal: Modal;
-  families: string[];
+  names: string[];
   close: () => void;
   add: (raw: unknown[]) => void;
 }
-export function Dialog({ modal, families, close, add }: Props) {
+export function Dialog({ modal, names, close, add }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [error, setError] = useState(modal.kind === "error" ? modal.text : "");
   useEffect(() => {
     dialog.current!.showModal();
     dialog.current!.querySelector<HTMLTextAreaElement>("#manual")?.select();
   }, []);
-  const options = new Set([
-    ...families,
-    "Blue",
-    "Green",
-    "Purple",
-    "Red",
-    "Orange",
-    "Yellow",
-    "Pink",
-    "Brown",
-    "Neutral",
-    "Multicolor",
-  ]);
   function submit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     if (modal.kind === "add") {
@@ -45,14 +32,13 @@ export function Dialog({ modal, families, close, add }: Props) {
           };
         });
       try {
-        if (!field("family")) throw Error("Enter a color family.");
         add([
           {
-            family: field("family"),
+            subtitle: field("subtitle"),
             name: field("name"),
             origin: field("origin"),
             source: field("url"),
-            tags: field("tags").split(/[,，、\s]+/),
+            tags: field("tags").split(/[,，、]+/),
             colors,
           },
         ]);
@@ -72,28 +58,23 @@ export function Dialog({ modal, families, close, add }: Props) {
             <p>Enter one hex value per line. Color names are optional.</p>
             <div id="fields">
               <label>
-                Color family
+                Palette name
                 <input
-                  id="family"
-                  name="family"
-                  list="families"
-                  placeholder="e.g. Blue"
+                  id="name"
+                  name="name"
+                  list="names"
+                  placeholder="e.g. Catppuccin"
                   required
                 />
               </label>
-              <datalist id="families">
-                {[...options].map((x) => (
+              <datalist id="names">
+                {names.map((x) => (
                   <option key={x} value={x} />
                 ))}
               </datalist>
               <label>
-                Theme
-                <input
-                  id="name"
-                  name="name"
-                  placeholder="e.g. Ice Blue"
-                  required
-                />
+                Variant (optional)
+                <input id="subtitle" name="subtitle" placeholder="e.g. Latte" />
               </label>
               <label>
                 Colors and names
