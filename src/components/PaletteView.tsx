@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from "react";
+import { useState, type CSSProperties, type DragEvent } from "react";
 import { m, useReducedMotion } from "motion/react";
 import { ArrowUpRight, Copy, CodeXml, Upload } from "lucide-react";
 import {
@@ -8,6 +8,7 @@ import {
   css,
   variantLabel,
   type Palette,
+  type Color,
 } from "../lib/palettes";
 import { download } from "../lib/files";
 import { Preview } from "./Preview";
@@ -21,10 +22,17 @@ interface Props {
 export function PaletteView({ palette: p, variants, select, copy }: Props) {
   const reduced = useReducedMotion();
   const [hint, setHint] = useState("");
+  const [dragging, setDragging] = useState<Color | null>(null);
+  function startDrag(e: DragEvent, color: Color) {
+    e.dataTransfer.setData("text/plain", value(color));
+    e.dataTransfer.effectAllowed = "copy";
+    setDragging(color);
+  }
   const n = p.colors.length;
   const columns = Math.ceil(n / Math.ceil(n / 8));
   return (
     <m.main
+      onDragEndCapture={() => setDragging(null)}
       initial={reduced ? false : { opacity: 0, y: 5 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.18, ease: "easeOut" }}
@@ -86,13 +94,15 @@ export function PaletteView({ palette: p, variants, select, copy }: Props) {
           </button>
         </div>
       </div>
-      <Preview palette={p} />
+      <Preview palette={p} dragging={dragging} />
       <section className="colors">
         <div className="row spread">
           <h2>
             Core colors <small>{number(n)}</small>
           </h2>
-          <span id="help">{hint || "Click a color to copy"}</span>
+          <span id="help">
+            {hint || "Click to copy · Drag to Text or Background"}
+          </span>
         </div>
         <div
           id="swatches"
@@ -114,6 +124,8 @@ export function PaletteView({ palette: p, variants, select, copy }: Props) {
                 }}
                 whileTap={reduced ? undefined : { scale: 0.97 }}
                 transition={{ duration: 0.12 }}
+                draggable
+                onDragStartCapture={(e) => startDrag(e, c)}
                 onClick={() => copy(value(c))}
                 onMouseEnter={show}
                 onFocus={show}
@@ -143,6 +155,8 @@ export function PaletteView({ palette: p, variants, select, copy }: Props) {
                 key={c.key}
                 className="extra"
                 title={"Copy " + value(c)}
+                draggable
+                onDragStartCapture={(e) => startDrag(e, c)}
                 onClick={() => copy(value(c))}
               >
                 <i style={{ background: value(c) }} />

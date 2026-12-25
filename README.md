@@ -894,11 +894,11 @@ Set the editor on slate blue and use the deeper sidebar shade to separate naviga
 
 ## Explore the library
 
-Open [Palette Library on GitHub Pages](https://cxzhou35.github.io/palette-library/) or download [index.html](index.html) and open it in a browser. The offline view supports search, color copying, color previews, and JSON export. Saving in the browser downloads a copy. To update GitHub, commit the palette data and generated files.
+Open [Palette Library on GitHub Pages](https://cxzhou35.github.io/palette-library/) or download [index.html](index.html) and open it in a browser. Choose a swatch under Text or Background, or drag a color onto either control. Click a color in the library to copy it. The offline view also supports search and JSON export. Saving in the browser downloads a copy. To update GitHub, commit the palette data and generated files.
 
 GitHub Pages serves `main` → `/docs`. The page includes the palette values, previews and sources. Only place material intended for public viewing in the published page.
 
-The 拾色 wordmark uses two glyphs from [LXGW WenKai Medium 1.530](https://github.com/lxgw/LxgwWenKai/releases/tag/v1.530) under the [SIL Open Font License](src/fonts/OFL.txt). The English interface uses [Nunito](https://github.com/google/fonts/tree/main/ofl/nunito) under the [SIL Open Font License](src/fonts/nunito-OFL.txt).
+The 拾色 wordmark uses two glyphs from [Zhi Mang Xing](https://github.com/google/fonts/tree/main/ofl/zhimangxing) under the [SIL Open Font License](src/fonts/OFL.txt). The English interface uses [Nunito](https://github.com/google/fonts/tree/main/ofl/nunito) under the [SIL Open Font License](src/fonts/nunito-OFL.txt).
 
 ## Tech stack
 
@@ -938,6 +938,6 @@ The standalone Vercel project `palette-library` publishes `docs/` from GitHub. A
 
 The [MIT License](LICENSE) covers all original work in this repository. You may use, modify, and redistribute it, including commercially, under the terms of that license.
 
-Third-party materials retain their own licenses. The [LXGW WenKai font](src/fonts/OFL.txt) is licensed under the SIL Open Font License. The GitHub mark comes from [Octicons](https://github.com/primer/octicons) and its MIT notice is embedded in the HTML.
+Third-party materials retain their own licenses. The [Zhi Mang Xing font](src/fonts/OFL.txt) is licensed under the SIL Open Font License. The GitHub mark comes from [Octicons](https://github.com/primer/octicons) and its MIT notice is embedded in the HTML.
 
 If you have a concern about attribution or permission to use your work, please [open an issue](https://github.com/cxzhou35/palette-library/issues) with a link to the item and the original source so I can review it.
