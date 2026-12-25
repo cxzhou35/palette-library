@@ -21,7 +21,6 @@ interface Props {
 }
 export function PaletteView({ palette: p, variants, select, copy }: Props) {
   const reduced = useReducedMotion();
-  const [hint, setHint] = useState("");
   const [dragging, setDragging] = useState<Color | null>(null);
   function startDrag(e: DragEvent, color: Color) {
     e.dataTransfer.setData("text/plain", value(color));
@@ -38,40 +37,25 @@ export function PaletteView({ palette: p, variants, select, copy }: Props) {
       transition={{ duration: 0.18, ease: "easeOut" }}
     >
       <div className="row spread top">
-        <div>
+        <div className="row palette-name">
           <h1 id="title">
             {p.name}
             {p.subtitle && <span>{p.subtitle}</span>}
           </h1>
-          <div className="row meta" id="meta">
-            {!!p.tags.length && <span>{p.tags.join(" · ")}</span>}
-            {variants.length > 1 && (
-              <select
-                className="versions"
-                aria-label="Palette variants"
-                value={p.id}
-                onChange={(e) => select(variants[e.target.selectedIndex])}
-              >
-                {variants.map((v, i) => (
-                  <option key={v.id} value={v.id}>
-                    {variantLabel(v, i)}
-                  </option>
-                ))}
-              </select>
-            )}
-            {p.source ? (
-              <a href={p.source} rel="noopener noreferrer" target="_blank">
-                {p.origin &&
-                p.origin !== p.name &&
-                p.origin !== p.name + " " + p.subtitle
-                  ? "From " + p.origin
-                  : "Source"}
-                <ArrowUpRight className="ic" />
-              </a>
-            ) : (
-              p.origin && <span>From {p.origin}</span>
-            )}
-          </div>
+          {variants.length > 1 && (
+            <select
+              className="versions"
+              aria-label="Palette variants"
+              value={p.id}
+              onChange={(e) => select(variants[e.target.selectedIndex])}
+            >
+              {variants.map((v, i) => (
+                <option key={v.id} value={v.id}>
+                  {variantLabel(v, i)}
+                </option>
+              ))}
+            </select>
+          )}
         </div>
         <div className="tools">
           <button className="btn" id="css" onClick={() => copy(css(p))}>
@@ -94,54 +78,58 @@ export function PaletteView({ palette: p, variants, select, copy }: Props) {
           </button>
         </div>
       </div>
-      <Preview palette={p} dragging={dragging} />
+      <Preview palette={p} dragging={dragging}>
+        <div className="row meta" id="meta">
+          {!!p.tags.length && <span>{p.tags.join(" · ")}</span>}
+          {p.source ? (
+            <a href={p.source} rel="noopener noreferrer" target="_blank">
+              {p.origin &&
+              p.origin !== p.name &&
+              p.origin !== p.name + " " + p.subtitle
+                ? "From " + p.origin
+                : "Source"}
+              <ArrowUpRight className="ic" />
+            </a>
+          ) : (
+            p.origin && <span>From {p.origin}</span>
+          )}
+        </div>
+      </Preview>
       <section className="colors">
         <div className="row spread">
           <h2>
             Core colors <small>{number(n)}</small>
           </h2>
-          <span id="help">
-            {hint || "Click to copy · Drag to Text or Background"}
-          </span>
+          <span id="help">Click to copy or drag to Text or Background</span>
         </div>
         <div
           id="swatches"
           className="swatches"
           style={{ "--num": columns } as CSSProperties}
         >
-          {p.colors.map((c, i) => {
-            const title = c.role || c.name;
-            const show = () => setHint(title + " · Click to copy");
-            const reset = () => setHint("");
-            return (
-              <m.button
-                key={c.key}
-                className="swatch"
-                title={title}
-                style={{
-                  background: value(c),
-                  color: lum(c) > 0.185 ? "#101b27" : "#fff",
-                }}
-                whileTap={reduced ? undefined : { scale: 0.97 }}
-                transition={{ duration: 0.12 }}
-                draggable
-                onDragStartCapture={(e) => startDrag(e, c)}
-                onClick={() => copy(value(c))}
-                onMouseEnter={show}
-                onFocus={show}
-                onBlur={reset}
-                onMouseLeave={reset}
-              >
-                <span className="mono">{number(i + 1)}</span>
-                <Copy className="ic" />
-                <b>{c.name}</b>
-                <code>
-                  {c.value}
-                  {c.alpha != null && " · " + Math.round(c.alpha * 100) + "%"}
-                </code>
-              </m.button>
-            );
-          })}
+          {p.colors.map((c, i) => (
+            <m.button
+              key={c.key}
+              className="swatch"
+              style={{
+                background: value(c),
+                color: lum(c) > 0.185 ? "#101b27" : "#fff",
+              }}
+              whileTap={reduced ? undefined : { scale: 0.97 }}
+              transition={{ duration: 0.12 }}
+              draggable
+              onDragStartCapture={(e) => startDrag(e, c)}
+              onClick={() => copy(value(c))}
+            >
+              <span className="mono">{number(i + 1)}</span>
+              <Copy className="ic" />
+              <b>{c.name}</b>
+              <code>
+                {c.value}
+                {c.alpha != null && " · " + Math.round(c.alpha * 100) + "%"}
+              </code>
+            </m.button>
+          ))}
         </div>
       </section>
       {p.extras.length > 0 && (

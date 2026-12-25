@@ -299,6 +299,9 @@ h1 span {
   margin-left: 15px;
   display: inline-block;
 }
+.palette-name {
+  flex-wrap: wrap;
+}
 .top {
   align-items: flex-start;
   flex-wrap: wrap;
@@ -306,7 +309,6 @@ h1 span {
 .meta {
   font-size: 14px;
   color: var(--dim);
-  margin-top: 13px;
   gap: 16px;
   flex-wrap: wrap;
 }
@@ -381,9 +383,15 @@ h1 span {
   text-align: right;
 }
 .preview {
-  margin-top: 24px;
+  container-type: inline-size;
+  margin-top: 14px;
+}
+.preview-head {
+  flex-wrap: wrap;
+  gap: 12px;
 }
 .example {
+  margin-top: 14px;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -420,9 +428,8 @@ h1 span {
 .selectors {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
   gap: 6px;
-  margin-top: 12px;
+  margin-left: auto;
 }
 .color-field {
   display: flex;
@@ -673,7 +680,7 @@ dialog .tools {
     max-width: 100%;
   }
   .variants,
-  h1:has(+ .meta .versions) span {
+  h1:has(+ .versions) span {
     display: none;
   }
   .versions {
@@ -707,11 +714,6 @@ dialog .tools {
   }
   .top .tools {
     margin-top: 4px;
-  }
-  .meta {
-    font-size: 13px;
-    gap: 10px;
-    margin-top: 8px;
   }
   .swatches {
     margin-top: 10px;
@@ -760,9 +762,6 @@ dialog .tools {
     align-self: flex-end;
     margin-right: -20px;
   }
-  .btn {
-    padding: 8px 9px;
-  }
   .top {
     display: block;
   }
@@ -797,11 +796,19 @@ dialog .tools {
   white-space: nowrap;
 }
 @media (max-width: 960px) {
+  .top .btn {
+    padding: 8px 9px;
+    font-size: 13px;
+  }
   .extra {
     gap: 8px;
   }
 }
-@media (max-width: 490px) {
+@container (max-width: 660px) {
+  .meta {
+    font-size: 13px;
+    gap: 10px;
+  }
   .selectors {
     gap: 0;
   }
@@ -833,10 +840,22 @@ dialog .tools {
     font-size: 13px;
   }
 }
-@media (max-width: 370px) {
+@container (width < 325px) or (470px <= width < 560px) {
+  .meta {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .color-field {
+    padding-inline: 4px;
+  }
   .color-field .ic {
     display: none;
   }
+  .selectors button:not(.color-field) {
+    width: 36px;
+  }
+}
+@media (max-width: 370px) {
   .swatch code {
     font-size: 10px;
   }

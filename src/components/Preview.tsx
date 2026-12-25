@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowLeftRight, Check, ChevronDown, RotateCcw } from "lucide-react";
 import { lum, value, type Palette, type Color } from "../lib/palettes";
 import { Pattern } from "./Pattern";
@@ -11,7 +11,9 @@ type Target = keyof typeof labels;
 export function Preview({
   palette,
   dragging,
+  children,
 }: {
+  children: ReactNode;
   palette: Palette;
   dragging: Color | null;
 }) {
@@ -92,19 +94,16 @@ export function Preview({
     );
   }
   return (
-    <section ref={preview} className="preview" aria-label="Palette preview">
-      <div
-        className="example"
-        id="demo"
-        style={{ backgroundColor: value(bg), color: value(fg) }}
-      >
-        <Pattern palette={palette} background={value(bg)} />
-      </div>
-      <div
-        onKeyDown={(e) => {
-          if (e.key === "Escape") close();
-        }}
-      >
+    <section
+      ref={preview}
+      className="preview"
+      aria-label="Palette preview"
+      onKeyDown={(e) => {
+        if (e.key === "Escape") close();
+      }}
+    >
+      <div className="row preview-head">
+        {children}
         <div className={dragging ? "selectors dragging" : "selectors"}>
           {field("fg", fg)}
           <button
@@ -131,35 +130,42 @@ export function Preview({
             <RotateCcw className="ic" />
           </button>
         </div>
-        {open && (
-          <div
-            key={open}
-            className="color-panel"
-            role="group"
-            aria-label={labels[open] + " colors"}
-          >
-            {colors.map((c, i) => {
-              const selected = c === (open === "fg" ? fg : bg);
-              const label = c.name + " · " + value(c);
-              return (
-                <button
-                  key={i}
-                  title={label}
-                  aria-label={label}
-                  aria-pressed={selected}
-                  autoFocus={selected}
-                  style={{
-                    background: value(c),
-                    color: lum(c) > 0.185 ? "#101b27" : "#fff",
-                  }}
-                  onClick={() => choose(open, c)}
-                >
-                  {selected && <Check className="ic" />}
-                </button>
-              );
-            })}
-          </div>
-        )}
+      </div>
+      {open && (
+        <div
+          key={open}
+          className="color-panel"
+          role="group"
+          aria-label={labels[open] + " colors"}
+        >
+          {colors.map((c, i) => {
+            const selected = c === (open === "fg" ? fg : bg);
+            const label = c.name + " · " + value(c);
+            return (
+              <button
+                key={i}
+                title={label}
+                aria-label={label}
+                aria-pressed={selected}
+                autoFocus={selected}
+                style={{
+                  background: value(c),
+                  color: lum(c) > 0.185 ? "#101b27" : "#fff",
+                }}
+                onClick={() => choose(open, c)}
+              >
+                {selected && <Check className="ic" />}
+              </button>
+            );
+          })}
+        </div>
+      )}
+      <div
+        className="example"
+        id="demo"
+        style={{ backgroundColor: value(bg), color: value(fg) }}
+      >
+        <Pattern palette={palette} background={value(bg)} />
       </div>
     </section>
   );
