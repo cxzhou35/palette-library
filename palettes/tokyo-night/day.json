@@ -1,0 +1,251 @@
+{
+  "name": "Tokyo Night",
+  "subtitle": "Day",
+  "origin": "Tokyo Night",
+  "source": "https://github.com/folke/tokyonight.nvim/blob/main/extras/lua/tokyonight_day.lua",
+  "tags": [
+    "Light",
+    "Bright",
+    "Editor Theme"
+  ],
+  "note": "Pair the light canvas with deep blue text. Use green for strings and magenta for keywords.",
+  "colors": [
+    {
+      "key": "selected",
+      "name": "Background",
+      "value": "#E1E2E7",
+      "role": "Editor background"
+    },
+    {
+      "key": "strong",
+      "name": "Foreground",
+      "value": "#3760BF",
+      "role": "Body text"
+    },
+    {
+      "key": "accent",
+      "name": "Blue",
+      "value": "#2E7DE9",
+      "role": "Functions and links"
+    },
+    {
+      "key": "cyan",
+      "name": "Cyan",
+      "value": "#007197",
+      "role": "Operators"
+    },
+    {
+      "key": "display",
+      "name": "Magenta",
+      "value": "#9854F1",
+      "role": "Keywords"
+    },
+    {
+      "key": "green",
+      "name": "Green",
+      "value": "#587539",
+      "role": "Strings"
+    },
+    {
+      "key": "orange",
+      "name": "Orange",
+      "value": "#B15C00",
+      "role": "Numbers"
+    },
+    {
+      "key": "red",
+      "name": "Red",
+      "value": "#F52A65",
+      "role": "Deleted text"
+    }
+  ],
+  "extras": [
+    {
+      "key": "bg-dark",
+      "name": "Dark panel",
+      "value": "#D0D5E3",
+      "role": "Sidebars and popups"
+    },
+    {
+      "key": "bg-dark1",
+      "name": "Inset",
+      "value": "#C1C9DF",
+      "role": "Inset panels"
+    },
+    {
+      "key": "bg-highlight",
+      "name": "Highlight",
+      "value": "#C4C8DA",
+      "role": "Current line"
+    },
+    {
+      "key": "blue0",
+      "name": "Blue 0",
+      "value": "#7890DD",
+      "role": "Search results"
+    },
+    {
+      "key": "blue1",
+      "name": "Blue 1",
+      "value": "#188092",
+      "role": "Active borders"
+    },
+    {
+      "key": "blue2",
+      "name": "Blue 2",
+      "value": "#07879D",
+      "role": "Information"
+    },
+    {
+      "key": "blue5",
+      "name": "Blue 5",
+      "value": "#006A83",
+      "role": "Punctuation"
+    },
+    {
+      "key": "blue6",
+      "name": "Blue 6",
+      "value": "#2E5857",
+      "role": "Secondary highlights"
+    },
+    {
+      "key": "blue7",
+      "name": "Blue 7",
+      "value": "#92A6D5",
+      "role": "Changed text"
+    },
+    {
+      "key": "comment",
+      "name": "Comment",
+      "value": "#848CB5",
+      "role": "Comments"
+    },
+    {
+      "key": "dark3",
+      "name": "Dark 3",
+      "value": "#8990B3",
+      "role": "Ignored files"
+    },
+    {
+      "key": "dark5",
+      "name": "Dark 5",
+      "value": "#68709A",
+      "role": "Secondary labels"
+    },
+    {
+      "key": "fg-dark",
+      "name": "Dim text",
+      "value": "#6172B0",
+      "role": "Sidebar text"
+    },
+    {
+      "key": "fg-gutter",
+      "name": "Gutter",
+      "value": "#A8AECB",
+      "role": "Line numbers"
+    },
+    {
+      "key": "green1",
+      "name": "Green 1",
+      "value": "#387068",
+      "role": "Success messages"
+    },
+    {
+      "key": "green2",
+      "name": "Green 2",
+      "value": "#38919F",
+      "role": "Added text"
+    },
+    {
+      "key": "magenta2",
+      "name": "Magenta 2",
+      "value": "#D20065",
+      "role": "High-priority accents"
+    },
+    {
+      "key": "purple",
+      "name": "Purple",
+      "value": "#7847BD",
+      "role": "Secondary syntax"
+    },
+    {
+      "key": "red1",
+      "name": "Red 1",
+      "value": "#C64343",
+      "role": "Errors"
+    },
+    {
+      "key": "teal",
+      "name": "Teal",
+      "value": "#118C74",
+      "role": "Hints"
+    },
+    {
+      "key": "terminal-black",
+      "name": "Terminal Black",
+      "value": "#A1A6C5",
+      "role": "Bright black in terminals"
+    },
+    {
+      "key": "yellow",
+      "name": "Yellow",
+      "value": "#8C6C3E",
+      "role": "Warnings"
+    },
+    {
+      "key": "git-add",
+      "name": "Git Add",
+      "value": "#4197A4",
+      "role": "Added lines"
+    },
+    {
+      "key": "git-change",
+      "name": "Git Change",
+      "value": "#506D9C",
+      "role": "Changed lines"
+    },
+    {
+      "key": "git-delete",
+      "name": "Git Delete",
+      "value": "#C47981",
+      "role": "Removed lines"
+    },
+    {
+      "key": "bg-visual",
+      "name": "Selection",
+      "value": "#B7C1E3",
+      "role": "Selection"
+    },
+    {
+      "key": "border",
+      "name": "Border",
+      "value": "#B4B5B9",
+      "role": "Window borders"
+    },
+    {
+      "key": "border-highlight",
+      "name": "Border Highlight",
+      "value": "#4094A3",
+      "role": "Focused window borders"
+    },
+    {
+      "key": "diff-add",
+      "name": "Diff Add",
+      "value": "#B7CED5",
+      "role": "Addition background"
+    },
+    {
+      "key": "diff-change",
+      "name": "Diff Change",
+      "value": "#D5D9E4",
+      "role": "Change background"
+    },
+    {
+      "key": "diff-delete",
+      "name": "Diff Delete",
+      "value": "#DABABE",
+      "role": "Deletion background"
+    }
+  ],
+  "id": "tokyo-night-day"
+}

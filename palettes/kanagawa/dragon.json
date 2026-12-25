@@ -1,0 +1,293 @@
+{
+  "name": "Kanagawa",
+  "subtitle": "Dragon",
+  "origin": "Kanagawa",
+  "source": "https://github.com/rebelot/kanagawa.nvim/blob/master/lua/kanagawa/colors.lua",
+  "tags": [
+    "Dark",
+    "Earthy",
+    "Editor Theme"
+  ],
+  "note": "Use Dragon White on Dragon Black 3. Save Dragon Orange for constants and Dragon Pink for numbers.",
+  "colors": [
+    {
+      "key": "selected",
+      "name": "Dragon Black 3",
+      "value": "#181616",
+      "role": "Editor background"
+    },
+    {
+      "key": "strong",
+      "name": "Dragon White",
+      "value": "#C5C9C5",
+      "role": "Body text"
+    },
+    {
+      "key": "accent",
+      "name": "Dragon Blue 2",
+      "value": "#8BA4B0",
+      "role": "Functions"
+    },
+    {
+      "key": "display",
+      "name": "Dragon Violet",
+      "value": "#8992A7",
+      "role": "Keywords"
+    },
+    {
+      "key": "dragon-aqua",
+      "name": "Dragon Aqua",
+      "value": "#8EA4A2",
+      "role": "Types"
+    },
+    {
+      "key": "dragon-green-2",
+      "name": "Dragon Green 2",
+      "value": "#8A9A7B",
+      "role": "Strings"
+    },
+    {
+      "key": "dragon-yellow",
+      "name": "Dragon Yellow",
+      "value": "#C4B28A",
+      "role": "Identifiers"
+    },
+    {
+      "key": "dragon-pink",
+      "name": "Dragon Pink",
+      "value": "#A292A3",
+      "role": "Numbers"
+    }
+  ],
+  "extras": [
+    {
+      "key": "old-white",
+      "name": "Old White",
+      "value": "#C8C093",
+      "role": "Secondary text"
+    },
+    {
+      "key": "wave-blue-1",
+      "name": "Wave Blue 1",
+      "value": "#223249",
+      "role": "Reversed text"
+    },
+    {
+      "key": "dragon-black-1",
+      "name": "Dragon Black 1",
+      "value": "#12120F",
+      "role": "Dimmed background"
+    },
+    {
+      "key": "dragon-black-4",
+      "name": "Dragon Black 4",
+      "value": "#282727",
+      "role": "Line number background"
+    },
+    {
+      "key": "dragon-black-0",
+      "name": "Dragon Black 0",
+      "value": "#0D0C0C",
+      "role": "Floating panels"
+    },
+    {
+      "key": "dragon-black-2",
+      "name": "Dragon Black 2",
+      "value": "#1D1C19",
+      "role": "Inset panels"
+    },
+    {
+      "key": "dragon-black-5",
+      "name": "Dragon Black 5",
+      "value": "#393836",
+      "role": "Current line"
+    },
+    {
+      "key": "dragon-gray-3",
+      "name": "Dragon Gray 3",
+      "value": "#7A8382",
+      "role": "Special keys"
+    },
+    {
+      "key": "dragon-black-6",
+      "name": "Dragon Black 6",
+      "value": "#625E5A",
+      "role": "Whitespace"
+    },
+    {
+      "key": "wave-blue-2",
+      "name": "Wave Blue 2",
+      "value": "#2D4F67",
+      "role": "Search results"
+    },
+    {
+      "key": "fuji-white",
+      "name": "Fuji White",
+      "value": "#DCD7BA",
+      "role": "Menu text"
+    },
+    {
+      "key": "sumi-ink-6",
+      "name": "Sumi Ink 6",
+      "value": "#54546D",
+      "role": "Floating window borders"
+    },
+    {
+      "key": "dragon-orange",
+      "name": "Dragon Orange",
+      "value": "#B6927B",
+      "role": "Constants"
+    },
+    {
+      "key": "dragon-gray",
+      "name": "Dragon Gray",
+      "value": "#A6A69C",
+      "role": "Parameters"
+    },
+    {
+      "key": "dragon-red",
+      "name": "Dragon Red",
+      "value": "#C4746E",
+      "role": "Operators"
+    },
+    {
+      "key": "katana-gray",
+      "name": "Katana Gray",
+      "value": "#717C7C",
+      "role": "Deprecated code"
+    },
+    {
+      "key": "dragon-gray-2",
+      "name": "Dragon Gray 2",
+      "value": "#9E9B93",
+      "role": "Punctuation"
+    },
+    {
+      "key": "dragon-ash",
+      "name": "Dragon Ash",
+      "value": "#737C73",
+      "role": "Comments"
+    },
+    {
+      "key": "dragon-teal",
+      "name": "Dragon Teal",
+      "value": "#949FB5",
+      "role": "Special characters"
+    },
+    {
+      "key": "samurai-red",
+      "name": "Samurai Red",
+      "value": "#E82424",
+      "role": "Errors"
+    },
+    {
+      "key": "spring-green",
+      "name": "Spring Green",
+      "value": "#98BB6C",
+      "role": "Success messages"
+    },
+    {
+      "key": "ronin-yellow",
+      "name": "Ronin Yellow",
+      "value": "#FF9E3B",
+      "role": "Warnings"
+    },
+    {
+      "key": "dragon-blue",
+      "name": "Dragon Blue",
+      "value": "#658594",
+      "role": "Information"
+    },
+    {
+      "key": "wave-aqua-1",
+      "name": "Wave Aqua 1",
+      "value": "#6A9589",
+      "role": "Hints"
+    },
+    {
+      "key": "winter-green",
+      "name": "Winter Green",
+      "value": "#2B3328",
+      "role": "Addition background"
+    },
+    {
+      "key": "winter-red",
+      "name": "Winter Red",
+      "value": "#43242B",
+      "role": "Deletion background"
+    },
+    {
+      "key": "winter-blue",
+      "name": "Winter Blue",
+      "value": "#252535",
+      "role": "Change background"
+    },
+    {
+      "key": "winter-yellow",
+      "name": "Winter Yellow",
+      "value": "#49443C",
+      "role": "Changed text"
+    },
+    {
+      "key": "autumn-green",
+      "name": "Autumn Green",
+      "value": "#76946A",
+      "role": "Added lines"
+    },
+    {
+      "key": "autumn-red",
+      "name": "Autumn Red",
+      "value": "#C34043",
+      "role": "Removed lines"
+    },
+    {
+      "key": "autumn-yellow",
+      "name": "Autumn Yellow",
+      "value": "#DCA561",
+      "role": "Changed lines"
+    },
+    {
+      "key": "wave-red",
+      "name": "Wave Red",
+      "value": "#E46876",
+      "role": "Terminal accent"
+    },
+    {
+      "key": "dragon-green",
+      "name": "Dragon Green",
+      "value": "#87A987",
+      "role": "Terminal accent"
+    },
+    {
+      "key": "carp-yellow",
+      "name": "Carp Yellow",
+      "value": "#E6C384",
+      "role": "Terminal accent"
+    },
+    {
+      "key": "spring-blue",
+      "name": "Spring Blue",
+      "value": "#7FB4CA",
+      "role": "Terminal accent"
+    },
+    {
+      "key": "spring-violet-1",
+      "name": "Spring Violet 1",
+      "value": "#938AA9",
+      "role": "Terminal accent"
+    },
+    {
+      "key": "wave-aqua-2",
+      "name": "Wave Aqua 2",
+      "value": "#7AA89F",
+      "role": "Terminal accent"
+    },
+    {
+      "key": "dragon-orange-2",
+      "name": "Dragon Orange 2",
+      "value": "#B98D7B",
+      "role": "Terminal accent"
+    }
+  ],
+  "id": "kanagawa-dragon"
+}

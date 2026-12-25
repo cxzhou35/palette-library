@@ -1,0 +1,263 @@
+{
+  "name": "Kanagawa",
+  "subtitle": "Lotus",
+  "origin": "Kanagawa",
+  "source": "https://github.com/rebelot/kanagawa.nvim/blob/master/lua/kanagawa/colors.lua",
+  "tags": [
+    "Light",
+    "Warm",
+    "Editor Theme"
+  ],
+  "note": "Pair Lotus Ink 1 with Lotus White 3. Use Lotus Blue 4 for functions and Lotus Violet 4 for keywords.",
+  "colors": [
+    {
+      "key": "selected",
+      "name": "Lotus White 3",
+      "value": "#F2ECBC",
+      "role": "Editor background"
+    },
+    {
+      "key": "strong",
+      "name": "Lotus Ink 1",
+      "value": "#545464",
+      "role": "Body text"
+    },
+    {
+      "key": "accent",
+      "name": "Lotus Blue 4",
+      "value": "#4D699B",
+      "role": "Functions"
+    },
+    {
+      "key": "display",
+      "name": "Lotus Violet 4",
+      "value": "#624C83",
+      "role": "Keywords"
+    },
+    {
+      "key": "lotus-aqua",
+      "name": "Lotus Aqua",
+      "value": "#597B75",
+      "role": "Types"
+    },
+    {
+      "key": "lotus-green",
+      "name": "Lotus Green",
+      "value": "#6F894E",
+      "role": "Strings"
+    },
+    {
+      "key": "lotus-yellow",
+      "name": "Lotus Yellow",
+      "value": "#77713F",
+      "role": "Identifiers"
+    },
+    {
+      "key": "lotus-pink",
+      "name": "Lotus Pink",
+      "value": "#B35B79",
+      "role": "Numbers"
+    }
+  ],
+  "extras": [
+    {
+      "key": "lotus-ink-2",
+      "name": "Lotus Ink 2",
+      "value": "#43436C",
+      "role": "Secondary text"
+    },
+    {
+      "key": "lotus-gray",
+      "name": "Lotus Gray",
+      "value": "#DCD7BA",
+      "role": "Reversed text"
+    },
+    {
+      "key": "lotus-white-1",
+      "name": "Lotus White 1",
+      "value": "#DCD5AC",
+      "role": "Dimmed background"
+    },
+    {
+      "key": "lotus-white-4",
+      "name": "Lotus White 4",
+      "value": "#E7DBA0",
+      "role": "Line number background"
+    },
+    {
+      "key": "lotus-white-0",
+      "name": "Lotus White 0",
+      "value": "#D5CEA3",
+      "role": "Floating panels"
+    },
+    {
+      "key": "lotus-white-2",
+      "name": "Lotus White 2",
+      "value": "#E5DDB0",
+      "role": "Inset panels"
+    },
+    {
+      "key": "lotus-white-5",
+      "name": "Lotus White 5",
+      "value": "#E4D794",
+      "role": "Current line"
+    },
+    {
+      "key": "lotus-violet-1",
+      "name": "Lotus Violet 1",
+      "value": "#A09CAC",
+      "role": "Line numbers"
+    },
+    {
+      "key": "lotus-violet-2",
+      "name": "Lotus Violet 2",
+      "value": "#766B90",
+      "role": "Special keys"
+    },
+    {
+      "key": "lotus-violet-3",
+      "name": "Lotus Violet 3",
+      "value": "#C9CBD1",
+      "role": "Selection"
+    },
+    {
+      "key": "lotus-blue-2",
+      "name": "Lotus Blue 2",
+      "value": "#B5CBD2",
+      "role": "Search results"
+    },
+    {
+      "key": "lotus-blue-1",
+      "name": "Lotus Blue 1",
+      "value": "#C7D7E0",
+      "role": "Menu background"
+    },
+    {
+      "key": "lotus-blue-3",
+      "name": "Lotus Blue 3",
+      "value": "#9FB5C9",
+      "role": "Selected menu item"
+    },
+    {
+      "key": "lotus-gray-2",
+      "name": "Lotus Gray 2",
+      "value": "#716E61",
+      "role": "Floating window borders"
+    },
+    {
+      "key": "lotus-orange",
+      "name": "Lotus Orange",
+      "value": "#CC6D00",
+      "role": "Constants"
+    },
+    {
+      "key": "lotus-blue-5",
+      "name": "Lotus Blue 5",
+      "value": "#5D57A3",
+      "role": "Parameters"
+    },
+    {
+      "key": "lotus-yellow-2",
+      "name": "Lotus Yellow 2",
+      "value": "#836F4A",
+      "role": "Operators"
+    },
+    {
+      "key": "lotus-red",
+      "name": "Lotus Red",
+      "value": "#C84053",
+      "role": "Preprocessor directives"
+    },
+    {
+      "key": "lotus-gray-3",
+      "name": "Lotus Gray 3",
+      "value": "#8A8980",
+      "role": "Deprecated code"
+    },
+    {
+      "key": "lotus-teal-1",
+      "name": "Lotus Teal 1",
+      "value": "#4E8CA2",
+      "role": "Punctuation"
+    },
+    {
+      "key": "lotus-teal-2",
+      "name": "Lotus Teal 2",
+      "value": "#6693BF",
+      "role": "Special characters"
+    },
+    {
+      "key": "lotus-green-2",
+      "name": "Lotus Green 2",
+      "value": "#6E915F",
+      "role": "Added lines"
+    },
+    {
+      "key": "lotus-red-2",
+      "name": "Lotus Red 2",
+      "value": "#D7474B",
+      "role": "Removed lines"
+    },
+    {
+      "key": "lotus-yellow-3",
+      "name": "Lotus Yellow 3",
+      "value": "#DE9800",
+      "role": "Changed lines"
+    },
+    {
+      "key": "lotus-green-3",
+      "name": "Lotus Green 3",
+      "value": "#B7D0AE",
+      "role": "Addition background"
+    },
+    {
+      "key": "lotus-red-4",
+      "name": "Lotus Red 4",
+      "value": "#D9A594",
+      "role": "Deletion background"
+    },
+    {
+      "key": "lotus-cyan",
+      "name": "Lotus Cyan",
+      "value": "#D7E3D8",
+      "role": "Change background"
+    },
+    {
+      "key": "lotus-yellow-4",
+      "name": "Lotus Yellow 4",
+      "value": "#F9D791",
+      "role": "Changed text"
+    },
+    {
+      "key": "lotus-red-3",
+      "name": "Lotus Red 3",
+      "value": "#E82424",
+      "role": "Errors"
+    },
+    {
+      "key": "lotus-orange-2",
+      "name": "Lotus Orange 2",
+      "value": "#E98A00",
+      "role": "Warnings"
+    },
+    {
+      "key": "lotus-teal-3",
+      "name": "Lotus Teal 3",
+      "value": "#5A7785",
+      "role": "Information"
+    },
+    {
+      "key": "lotus-aqua-2",
+      "name": "Lotus Aqua 2",
+      "value": "#5E857A",
+      "role": "Hints"
+    },
+    {
+      "key": "sumi-ink-3",
+      "name": "Sumi Ink 3",
+      "value": "#1F1F28",
+      "role": "Terminal accent"
+    }
+  ],
+  "id": "kanagawa-lotus"
+}

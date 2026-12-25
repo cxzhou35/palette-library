@@ -434,6 +434,181 @@ Separate the active line from the softer canvas with BG1. Use Yellow for types a
 
 </details>
 
+## Kanagawa
+
+### Dragon
+
+![Dragon](swatches/kanagawa-dragon.svg)
+
+Use Dragon White on Dragon Black 3. Save Dragon Orange for constants and Dragon Pink for numbers.
+
+[JSON](palettes/kanagawa/dragon.json) · [CSS](css/kanagawa-dragon.css) · [SVG](swatches/kanagawa-dragon.svg) · From [Kanagawa](https://github.com/rebelot/kanagawa.nvim/blob/master/lua/kanagawa/colors.lua)
+
+<details>
+<summary>Color values and uses</summary>
+
+| Color | Value | Use |
+| --- | --- | --- |
+| Dragon Black 3 | `#181616` | Editor background |
+| Dragon White | `#C5C9C5` | Body text |
+| Dragon Blue 2 | `#8BA4B0` | Functions |
+| Dragon Violet | `#8992A7` | Keywords |
+| Dragon Aqua | `#8EA4A2` | Types |
+| Dragon Green 2 | `#8A9A7B` | Strings |
+| Dragon Yellow | `#C4B28A` | Identifiers |
+| Dragon Pink | `#A292A3` | Numbers |
+| Old White | `#C8C093` | Secondary text |
+| Wave Blue 1 | `#223249` | Reversed text |
+| Dragon Black 1 | `#12120F` | Dimmed background |
+| Dragon Black 4 | `#282727` | Line number background |
+| Dragon Black 0 | `#0D0C0C` | Floating panels |
+| Dragon Black 2 | `#1D1C19` | Inset panels |
+| Dragon Black 5 | `#393836` | Current line |
+| Dragon Gray 3 | `#7A8382` | Special keys |
+| Dragon Black 6 | `#625E5A` | Whitespace |
+| Wave Blue 2 | `#2D4F67` | Search results |
+| Fuji White | `#DCD7BA` | Menu text |
+| Sumi Ink 6 | `#54546D` | Floating window borders |
+| Dragon Orange | `#B6927B` | Constants |
+| Dragon Gray | `#A6A69C` | Parameters |
+| Dragon Red | `#C4746E` | Operators |
+| Katana Gray | `#717C7C` | Deprecated code |
+| Dragon Gray 2 | `#9E9B93` | Punctuation |
+| Dragon Ash | `#737C73` | Comments |
+| Dragon Teal | `#949FB5` | Special characters |
+| Samurai Red | `#E82424` | Errors |
+| Spring Green | `#98BB6C` | Success messages |
+| Ronin Yellow | `#FF9E3B` | Warnings |
+| Dragon Blue | `#658594` | Information |
+| Wave Aqua 1 | `#6A9589` | Hints |
+| Winter Green | `#2B3328` | Addition background |
+| Winter Red | `#43242B` | Deletion background |
+| Winter Blue | `#252535` | Change background |
+| Winter Yellow | `#49443C` | Changed text |
+| Autumn Green | `#76946A` | Added lines |
+| Autumn Red | `#C34043` | Removed lines |
+| Autumn Yellow | `#DCA561` | Changed lines |
+| Wave Red | `#E46876` | Terminal accent |
+| Dragon Green | `#87A987` | Terminal accent |
+| Carp Yellow | `#E6C384` | Terminal accent |
+| Spring Blue | `#7FB4CA` | Terminal accent |
+| Spring Violet 1 | `#938AA9` | Terminal accent |
+| Wave Aqua 2 | `#7AA89F` | Terminal accent |
+| Dragon Orange 2 | `#B98D7B` | Terminal accent |
+
+</details>
+
+### Lotus
+
+![Lotus](swatches/kanagawa-lotus.svg)
+
+Pair Lotus Ink 1 with Lotus White 3. Use Lotus Blue 4 for functions and Lotus Violet 4 for keywords.
+
+[JSON](palettes/kanagawa/lotus.json) · [CSS](css/kanagawa-lotus.css) · [SVG](swatches/kanagawa-lotus.svg) · From [Kanagawa](https://github.com/rebelot/kanagawa.nvim/blob/master/lua/kanagawa/colors.lua)
+
+<details>
+<summary>Color values and uses</summary>
+
+| Color | Value | Use |
+| --- | --- | --- |
+| Lotus White 3 | `#F2ECBC` | Editor background |
+| Lotus Ink 1 | `#545464` | Body text |
+| Lotus Blue 4 | `#4D699B` | Functions |
+| Lotus Violet 4 | `#624C83` | Keywords |
+| Lotus Aqua | `#597B75` | Types |
+| Lotus Green | `#6F894E` | Strings |
+| Lotus Yellow | `#77713F` | Identifiers |
+| Lotus Pink | `#B35B79` | Numbers |
+| Lotus Ink 2 | `#43436C` | Secondary text |
+| Lotus Gray | `#DCD7BA` | Reversed text |
+| Lotus White 1 | `#DCD5AC` | Dimmed background |
+| Lotus White 4 | `#E7DBA0` | Line number background |
+| Lotus White 0 | `#D5CEA3` | Floating panels |
+| Lotus White 2 | `#E5DDB0` | Inset panels |
+| Lotus White 5 | `#E4D794` | Current line |
+| Lotus Violet 1 | `#A09CAC` | Line numbers |
+| Lotus Violet 2 | `#766B90` | Special keys |
+| Lotus Violet 3 | `#C9CBD1` | Selection |
+| Lotus Blue 2 | `#B5CBD2` | Search results |
+| Lotus Blue 1 | `#C7D7E0` | Menu background |
+| Lotus Blue 3 | `#9FB5C9` | Selected menu item |
+| Lotus Gray 2 | `#716E61` | Floating window borders |
+| Lotus Orange | `#CC6D00` | Constants |
+| Lotus Blue 5 | `#5D57A3` | Parameters |
+| Lotus Yellow 2 | `#836F4A` | Operators |
+| Lotus Red | `#C84053` | Preprocessor directives |
+| Lotus Gray 3 | `#8A8980` | Deprecated code |
+| Lotus Teal 1 | `#4E8CA2` | Punctuation |
+| Lotus Teal 2 | `#6693BF` | Special characters |
+| Lotus Green 2 | `#6E915F` | Added lines |
+| Lotus Red 2 | `#D7474B` | Removed lines |
+| Lotus Yellow 3 | `#DE9800` | Changed lines |
+| Lotus Green 3 | `#B7D0AE` | Addition background |
+| Lotus Red 4 | `#D9A594` | Deletion background |
+| Lotus Cyan | `#D7E3D8` | Change background |
+| Lotus Yellow 4 | `#F9D791` | Changed text |
+| Lotus Red 3 | `#E82424` | Errors |
+| Lotus Orange 2 | `#E98A00` | Warnings |
+| Lotus Teal 3 | `#5A7785` | Information |
+| Lotus Aqua 2 | `#5E857A` | Hints |
+| Sumi Ink 3 | `#1F1F28` | Terminal accent |
+
+</details>
+
+### Wave
+
+![Wave](swatches/kanagawa-wave.svg)
+
+Set Fuji White on Sumi Ink 3. Use Crystal Blue for functions and Spring Green for strings.
+
+[JSON](palettes/kanagawa/wave.json) · [CSS](css/kanagawa-wave.css) · [SVG](swatches/kanagawa-wave.svg) · From [Kanagawa](https://github.com/rebelot/kanagawa.nvim/blob/master/lua/kanagawa/colors.lua)
+
+<details>
+<summary>Color values and uses</summary>
+
+| Color | Value | Use |
+| --- | --- | --- |
+| Sumi Ink 3 | `#1F1F28` | Editor background |
+| Fuji White | `#DCD7BA` | Body text |
+| Crystal Blue | `#7E9CD8` | Functions |
+| Oni Violet | `#957FB8` | Keywords |
+| Wave Aqua 2 | `#7AA89F` | Types |
+| Spring Green | `#98BB6C` | Strings |
+| Carp Yellow | `#E6C384` | Identifiers |
+| Sakura Pink | `#D27E99` | Numbers |
+| Old White | `#C8C093` | Secondary text |
+| Wave Blue 1 | `#223249` | Reversed text |
+| Sumi Ink 1 | `#181820` | Dimmed background |
+| Sumi Ink 4 | `#2A2A37` | Line number background |
+| Sumi Ink 0 | `#16161D` | Floating panels |
+| Sumi Ink 2 | `#1A1A22` | Inset panels |
+| Sumi Ink 5 | `#363646` | Current line |
+| Spring Violet 1 | `#938AA9` | Special keys |
+| Sumi Ink 6 | `#54546D` | Line numbers |
+| Wave Blue 2 | `#2D4F67` | Search results |
+| Surimi Orange | `#FFA066` | Constants |
+| Oni Violet 2 | `#B8B4D0` | Parameters |
+| Boat Yellow 2 | `#C0A36E` | Operators |
+| Wave Red | `#E46876` | Preprocessor directives |
+| Katana Gray | `#717C7C` | Deprecated code |
+| Fuji Gray | `#727169` | Comments |
+| Spring Violet 2 | `#9CABCA` | Punctuation |
+| Spring Blue | `#7FB4CA` | Special characters |
+| Peach Red | `#FF5D62` | Special symbols |
+| Autumn Green | `#76946A` | Added lines |
+| Autumn Red | `#C34043` | Removed lines |
+| Autumn Yellow | `#DCA561` | Changed lines |
+| Winter Green | `#2B3328` | Addition background |
+| Winter Red | `#43242B` | Deletion background |
+| Winter Blue | `#252535` | Change background |
+| Winter Yellow | `#49443C` | Changed text |
+| Samurai Red | `#E82424` | Errors |
+| Ronin Yellow | `#FF9E3B` | Warnings |
+| Dragon Blue | `#658594` | Information |
+| Wave Aqua 1 | `#6A9589` | Hints |
+
+</details>
+
 ## Nord
 
 ![Nord](swatches/polar-blue.svg)
@@ -493,6 +668,227 @@ Use Mist for selected rows and Lake for links. Set body text in blue-gray and he
 | Glacier | `#D3DFEB` | Borders |
 | Cool White | `rgba(250, 252, 254, 0.8)` | Panels |
 | Snow | `rgba(244, 248, 252, 0.72)` | Sidebar |
+
+</details>
+
+## Tokyo Night
+
+### Day
+
+![Day](swatches/tokyo-night-day.svg)
+
+Pair the light canvas with deep blue text. Use green for strings and magenta for keywords.
+
+[JSON](palettes/tokyo-night/day.json) · [CSS](css/tokyo-night-day.css) · [SVG](swatches/tokyo-night-day.svg) · From [Tokyo Night](https://github.com/folke/tokyonight.nvim/blob/main/extras/lua/tokyonight_day.lua)
+
+<details>
+<summary>Color values and uses</summary>
+
+| Color | Value | Use |
+| --- | --- | --- |
+| Background | `#E1E2E7` | Editor background |
+| Foreground | `#3760BF` | Body text |
+| Blue | `#2E7DE9` | Functions and links |
+| Cyan | `#007197` | Operators |
+| Magenta | `#9854F1` | Keywords |
+| Green | `#587539` | Strings |
+| Orange | `#B15C00` | Numbers |
+| Red | `#F52A65` | Deleted text |
+| Dark panel | `#D0D5E3` | Sidebars and popups |
+| Inset | `#C1C9DF` | Inset panels |
+| Highlight | `#C4C8DA` | Current line |
+| Blue 0 | `#7890DD` | Search results |
+| Blue 1 | `#188092` | Active borders |
+| Blue 2 | `#07879D` | Information |
+| Blue 5 | `#006A83` | Punctuation |
+| Blue 6 | `#2E5857` | Secondary highlights |
+| Blue 7 | `#92A6D5` | Changed text |
+| Comment | `#848CB5` | Comments |
+| Dark 3 | `#8990B3` | Ignored files |
+| Dark 5 | `#68709A` | Secondary labels |
+| Dim text | `#6172B0` | Sidebar text |
+| Gutter | `#A8AECB` | Line numbers |
+| Green 1 | `#387068` | Success messages |
+| Green 2 | `#38919F` | Added text |
+| Magenta 2 | `#D20065` | High-priority accents |
+| Purple | `#7847BD` | Secondary syntax |
+| Red 1 | `#C64343` | Errors |
+| Teal | `#118C74` | Hints |
+| Terminal Black | `#A1A6C5` | Bright black in terminals |
+| Yellow | `#8C6C3E` | Warnings |
+| Git Add | `#4197A4` | Added lines |
+| Git Change | `#506D9C` | Changed lines |
+| Git Delete | `#C47981` | Removed lines |
+| Selection | `#B7C1E3` | Selection |
+| Border | `#B4B5B9` | Window borders |
+| Border Highlight | `#4094A3` | Focused window borders |
+| Diff Add | `#B7CED5` | Addition background |
+| Diff Change | `#D5D9E4` | Change background |
+| Diff Delete | `#DABABE` | Deletion background |
+
+</details>
+
+### Moon
+
+![Moon](swatches/tokyo-night-moon.svg)
+
+Use blue for links and pale green for strings. Keep the vivid pink accent for the active item.
+
+[JSON](palettes/tokyo-night/moon.json) · [CSS](css/tokyo-night-moon.css) · [SVG](swatches/tokyo-night-moon.svg) · From [Tokyo Night](https://github.com/folke/tokyonight.nvim/blob/main/extras/lua/tokyonight_moon.lua)
+
+<details>
+<summary>Color values and uses</summary>
+
+| Color | Value | Use |
+| --- | --- | --- |
+| Background | `#222436` | Editor background |
+| Foreground | `#C8D3F5` | Body text |
+| Blue | `#82AAFF` | Functions and links |
+| Cyan | `#86E1FC` | Operators |
+| Magenta | `#C099FF` | Keywords |
+| Green | `#C3E88D` | Strings |
+| Orange | `#FF966C` | Numbers |
+| Red | `#FF757F` | Deleted text |
+| Dark panel | `#1E2030` | Sidebars and popups |
+| Inset | `#191B29` | Inset panels |
+| Highlight | `#2F334D` | Current line |
+| Blue 0 | `#3E68D7` | Search results |
+| Blue 1 | `#65BCFF` | Active borders |
+| Blue 2 | `#0DB9D7` | Information |
+| Blue 5 | `#89DDFF` | Punctuation |
+| Blue 6 | `#B4F9F8` | Secondary highlights |
+| Blue 7 | `#394B70` | Changed text |
+| Comment | `#636DA6` | Comments |
+| Dark 3 | `#545C7E` | Ignored files |
+| Dark 5 | `#737AA2` | Secondary labels |
+| Dim text | `#828BB8` | Sidebar text |
+| Gutter | `#3B4261` | Line numbers |
+| Green 1 | `#4FD6BE` | Success messages |
+| Green 2 | `#41A6B5` | Added text |
+| Magenta 2 | `#FF007C` | High-priority accents |
+| Purple | `#FCA7EA` | Secondary syntax |
+| Red 1 | `#C53B53` | Errors |
+| Terminal Black | `#444A73` | Bright black in terminals |
+| Yellow | `#FFC777` | Warnings |
+| Git Add | `#B8DB87` | Added lines |
+| Git Change | `#7CA1F2` | Changed lines |
+| Git Delete | `#E26A75` | Removed lines |
+| Selection | `#2D3F76` | Selection |
+| Border | `#1B1D2B` | Window borders |
+| Border Highlight | `#589ED7` | Focused window borders |
+| Diff Add | `#2A4556` | Addition background |
+| Diff Change | `#252A3F` | Change background |
+| Diff Delete | `#4B2A3D` | Deletion background |
+
+</details>
+
+### Night
+
+![Night](swatches/tokyo-night-night.svg)
+
+Use the dark navy background for code. Keep functions blue and reserve orange for numbers.
+
+[JSON](palettes/tokyo-night/night.json) · [CSS](css/tokyo-night-night.css) · [SVG](swatches/tokyo-night-night.svg) · From [Tokyo Night](https://github.com/folke/tokyonight.nvim/blob/main/extras/lua/tokyonight_night.lua)
+
+<details>
+<summary>Color values and uses</summary>
+
+| Color | Value | Use |
+| --- | --- | --- |
+| Background | `#1A1B26` | Editor background |
+| Foreground | `#C0CAF5` | Body text |
+| Blue | `#7AA2F7` | Functions and links |
+| Cyan | `#7DCFFF` | Operators |
+| Magenta | `#BB9AF7` | Keywords |
+| Green | `#9ECE6A` | Strings |
+| Orange | `#FF9E64` | Numbers |
+| Red | `#F7768E` | Deleted text |
+| Dark panel | `#16161E` | Sidebars and popups |
+| Inset | `#0C0E14` | Inset panels |
+| Highlight | `#292E42` | Current line |
+| Blue 0 | `#3D59A1` | Search results |
+| Blue 1 | `#2AC3DE` | Active borders |
+| Blue 2 | `#0DB9D7` | Information |
+| Blue 5 | `#89DDFF` | Punctuation |
+| Blue 6 | `#B4F9F8` | Secondary highlights |
+| Blue 7 | `#394B70` | Changed text |
+| Comment | `#565F89` | Comments |
+| Dark 3 | `#545C7E` | Ignored files |
+| Dark 5 | `#737AA2` | Secondary labels |
+| Dim text | `#A9B1D6` | Sidebar text |
+| Gutter | `#3B4261` | Line numbers |
+| Green 1 | `#73DACA` | Success messages |
+| Green 2 | `#41A6B5` | Added text |
+| Magenta 2 | `#FF007C` | High-priority accents |
+| Purple | `#9D7CD8` | Secondary syntax |
+| Red 1 | `#DB4B4B` | Errors |
+| Teal | `#1ABC9C` | Hints |
+| Terminal Black | `#414868` | Bright black in terminals |
+| Yellow | `#E0AF68` | Warnings |
+| Git Add | `#449DAB` | Added lines |
+| Git Change | `#6183BB` | Changed lines |
+| Git Delete | `#914C54` | Removed lines |
+| Selection | `#283457` | Selection |
+| Border | `#15161E` | Window borders |
+| Border Highlight | `#27A1B9` | Focused window borders |
+| Diff Add | `#243E4A` | Addition background |
+| Diff Change | `#1F2231` | Change background |
+| Diff Delete | `#4A272F` | Deletion background |
+
+</details>
+
+### Storm
+
+![Storm](swatches/tokyo-night-storm.svg)
+
+Set the editor on slate blue and use the deeper sidebar shade to separate navigation.
+
+[JSON](palettes/tokyo-night/storm.json) · [CSS](css/tokyo-night-storm.css) · [SVG](swatches/tokyo-night-storm.svg) · From [Tokyo Night](https://github.com/folke/tokyonight.nvim/blob/main/extras/lua/tokyonight_storm.lua)
+
+<details>
+<summary>Color values and uses</summary>
+
+| Color | Value | Use |
+| --- | --- | --- |
+| Background | `#24283B` | Editor background |
+| Foreground | `#C0CAF5` | Body text |
+| Blue | `#7AA2F7` | Functions and links |
+| Cyan | `#7DCFFF` | Operators |
+| Magenta | `#BB9AF7` | Keywords |
+| Green | `#9ECE6A` | Strings |
+| Orange | `#FF9E64` | Numbers |
+| Red | `#F7768E` | Deleted text |
+| Dark panel | `#1F2335` | Sidebars and popups |
+| Inset | `#1B1E2D` | Inset panels |
+| Highlight | `#292E42` | Current line |
+| Blue 0 | `#3D59A1` | Search results |
+| Blue 1 | `#2AC3DE` | Active borders |
+| Blue 2 | `#0DB9D7` | Information |
+| Blue 5 | `#89DDFF` | Punctuation |
+| Blue 6 | `#B4F9F8` | Secondary highlights |
+| Blue 7 | `#394B70` | Changed text |
+| Comment | `#565F89` | Comments |
+| Dark 3 | `#545C7E` | Ignored files |
+| Dark 5 | `#737AA2` | Secondary labels |
+| Dim text | `#A9B1D6` | Sidebar text |
+| Gutter | `#3B4261` | Line numbers |
+| Green 1 | `#73DACA` | Success messages |
+| Green 2 | `#41A6B5` | Added text |
+| Magenta 2 | `#FF007C` | High-priority accents |
+| Purple | `#9D7CD8` | Secondary syntax |
+| Red 1 | `#DB4B4B` | Errors |
+| Teal | `#1ABC9C` | Hints |
+| Terminal Black | `#414868` | Bright black in terminals |
+| Yellow | `#E0AF68` | Warnings |
+| Git Add | `#449DAB` | Added lines |
+| Git Change | `#6183BB` | Changed lines |
+| Git Delete | `#914C54` | Removed lines |
+| Selection | `#2E3C64` | Selection |
+| Border | `#1D202F` | Window borders |
+| Border Highlight | `#29A4BD` | Focused window borders |
+| Diff Add | `#2B485A` | Addition background |
+| Diff Change | `#272D43` | Change background |
+| Diff Delete | `#52313F` | Deletion background |
 
 </details>
 
