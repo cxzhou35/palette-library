@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import {
   arrival,
   cycle,
+  unpackAt,
+  sweepAt,
   home,
   journey,
   stonePose,
@@ -40,8 +42,24 @@ test("The satchel empties only after all pickups, and the colors fan out on one 
     arrival.map((_, i) => stonePose(bag, i)),
     [null, null, null],
   );
-  const start = journey(640, home + 0.6);
-  assert.ok(start.unpack[0] > 0 && !start.unpack[1] && !start.unpack[2]);
+  for (const [index, at] of unpackAt.entries()) {
+    for (let step = 0; step <= 75; step++) {
+      const scene = journey(640, at + 0.23 + step / 100);
+      const pebble = stonePose(scene, index);
+      assert.equal(scene.action.index, index);
+      assert.equal(scene.reach, 1);
+      assert.ok(
+        Math.hypot(pebble.x - scene.catX - scene.pawX, pebble.y - scene.pawY) <
+          7,
+      );
+      assert.ok(pebble.y >= scene.pocketY - 7 - 1e-9);
+      assert.equal(pebble.unfold, 0);
+    }
+  }
+  const row = journey(640, sweepAt);
+  const stones = arrival.map((_, i) => stonePose(row, i));
+  assert.ok(stones.every((c) => c.y === 54 && c.unfold === 0));
+  assert.equal(new Set(stones.map((c) => c.x)).size, 3);
   const end = journey(640, cycle - 0.5);
   assert.deepEqual(end.packed, [0, 0, 0]);
   const fan = arrival.map((_, i) => stonePose(end, i));

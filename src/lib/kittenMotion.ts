@@ -17,7 +17,65 @@ export const arrival = walks
       start + walks.slice(0, i + 1).reduce((a, b) => a + b, 0) + pause * i,
   );
 export const home = arrival[2] + pause + walks[3];
-export const cycle = home + 3.12;
+// Unpack the last stone first, leaving room for the next one closer to the cat.
+const takeTime = 1.2;
+export const unpackAt = arrival.map((_, i) => home + 0.42 + (2 - i) * takeTime);
+export const sweepAt = unpackAt[0] + takeTime + 0.16;
+export const cycle = sweepAt + 2.35;
+const pin = 39;
+const ground = 54;
+const slots = [21, 33, 45];
+
+function ending(time: number) {
+  const index = unpackAt.findIndex((at) => time >= at && time < at + takeTime);
+  const t = index < 0 ? -1 : time - unpackAt[index];
+  const dip = ramp(t, 0, 0.2);
+  const pull = ramp(t, 0.23, 0.46);
+  const carry = ramp(t, 0.45, 0.86);
+  const slide = ramp(t, 0.86, 1.03);
+  const letGo = ramp(t, 1.03, takeTime);
+  const sweep = ramp(time, sweepAt + 0.16, sweepAt + 0.62);
+  const fan = ramp(time, sweepAt + 0.52, sweepAt + 1.04);
+  const press =
+    ramp(time, sweepAt, sweepAt + 0.16) -
+    ramp(time, sweepAt + 0.83, sweepAt + 1.12);
+  const reach = dip - letGo + press;
+  const lean = (carry - letGo) * ((index + 1) / 3) + sweep * press;
+  return {
+    index,
+    dip,
+    pull,
+    carry,
+    slide,
+    letGo,
+    sweep,
+    fan,
+    press,
+    reach,
+    lean,
+  };
+}
+
+// Use a single hand position for the sprite and its load. The wrist clears the
+// mouth first, then lowers to the floor. Only the last push is horizontal.
+function handPose(
+  action: ReturnType<typeof ending>,
+  pocketX: number,
+  pocketY: number,
+  shift: number,
+) {
+  const { index, pull, carry, slide, sweep, press } = action;
+  if (index < 0) {
+    return { x: mix(slots[0], pin, sweep) - shift - 5, y: 52 - 3 * press };
+  }
+  const x = mix(pocketX, mix(slots[0], slots[index], slide) - shift, carry);
+  const y = mix(pocketY + 8 - 15 * pull, ground, ramp(carry, 0.24, 1));
+  return {
+    x: x + mix(4, -6, carry),
+    y: y + mix(-4, 3, pull) - 4 * carry,
+    stone: { x, y },
+  };
+}
 const reachX = 27;
 
 export function journey(width: number, time: number) {
@@ -37,7 +95,9 @@ export function journey(width: number, time: number) {
     travel += fraction * step;
     turns += step * Math.max(1, Math.round((fraction * distance) / 66));
   });
-  const catX = startX + travel * distance;
+  const action = ending(time);
+  const shift = action.lean * 6;
+  const catX = startX + travel * distance + shift;
   const phase = turns * 2 * Math.PI;
   const active = arrival.findIndex(
     (at) => time >= at - 0.12 && time < at + pause,
@@ -49,9 +109,12 @@ export function journey(width: number, time: number) {
   const tuck = ramp(t, 1.07, 1.49);
   const drop = ramp(t, 1.46, 1.68);
   const release = ramp(t, 1.55, 1.82);
-  const reach = ramp(t, -0.08, 0.19) - release;
+  const reach = ramp(t, -0.08, 0.19) - release + action.reach;
   const finalSit = ramp(time, home - 0.08, home + 0.38);
-  const sit = finalSit + 0.72 * (ramp(t, 0.21, 0.64) - ramp(t, 1.52, 1.87));
+  const sit =
+    finalSit -
+    0.24 * action.lean +
+    0.72 * (ramp(t, 0.21, 0.64) - ramp(t, 1.52, 1.87));
   const bounce = Math.sin(phase) ** 2 * (1 - sit);
   const pocketX = -6 - 3 * sit + 1.4 * Math.sin(phase - 0.25) * bounce;
   const pocketY = 29 + 3 * sit - 2.5 * bounce;
@@ -61,25 +124,23 @@ export function journey(width: number, time: number) {
     mix(53 - 23 * lift - 2 * look, pocketY - 6, tuck) +
     13 * drop +
     5 * arc(tuck);
-  const pawX = stoneX - 1.5 + 6 * tuck;
-  const pawY = stoneY + 5.4 + 1.4 * lift - 10 * drop;
+  const hand = handPose(action, pocketX, pocketY, shift);
+  const pawX = time >= home ? hand.x : stoneX - 1.5 + 6 * tuck;
+  const pawY = time >= home ? hand.y : stoneY + 5.4 + 1.4 * lift - 10 * drop;
   const nod =
     6 * lean +
     2 * look +
-    3 * tuck * (1 - release) -
-    ramp(time, home + 0.35, home + 0.62) * 2 +
-    ramp(time, home + 1.35, home + 1.76) * 2;
+    3 * tuck * (1 - release) +
+    2 * (action.dip - action.pull) +
+    4 * (action.carry - action.letGo) +
+    3 * action.press;
   const blink =
-    (t > 1.47 && t < 1.58) || (time > home + 1.9 && time < home + 2.05);
-  const unpack = arrival.map((_, i) =>
-    clamp((time - home - 0.44 - i * 0.32) / 0.92),
-  );
+    (t > 1.47 && t < 1.58) || (time > sweepAt + 1.16 && time < sweepAt + 1.31);
   const packed = arrival.map(
-    (at, i) => ramp(time - at, 1.51, 1.67) * (1 - ramp(unpack[i], 0, 0.18)),
+    (at, i) =>
+      ramp(time - at, 1.51, 1.67) * (1 - ramp(time - unpackAt[i], 0.26, 0.43)),
   );
-  const pulse =
-    arc(clamp((t - 1.5) / 0.3)) +
-    unpack.reduce((n, u) => n + arc(clamp(u * 4)), 0);
+  const pulse = arc(clamp((t - 1.5) / 0.3)) + arc(action.pull) * 0.5;
   const bagScale = 1 + packed.reduce((a, b) => a + b, 0) * 0.045 + 0.1 * pulse;
   return {
     time,
@@ -104,9 +165,10 @@ export function journey(width: number, time: number) {
     pocketY,
     packed,
     bagScale,
-    unpack,
-    pivot: endX + 42,
-    finish: ramp(time, home + 1.87, home + 2.32),
+    action,
+    held: hand.stone,
+    pivot: endX + pin,
+    finish: ramp(time, sweepAt + 0.84, sweepAt + 1.3),
   };
 }
 
@@ -123,22 +185,33 @@ export function stonePose(scene: Journey, index: number) {
     tuck,
     drop,
     lift,
-    unpack,
+    action,
+    held,
     pivot,
-    pocketX,
-    pocketY,
   } = scene;
-  const flight = unpack[index];
-  if (flight > 0) {
-    const unfold = ramp(flight, 0.65, 1);
+  if (time >= unpackAt[index]) {
+    if (index === action.index && held) {
+      // The stone remains hidden inside the satchel until the paw lifts it.
+      return {
+        x: catX + held.x,
+        y: held.y,
+        angle: mix(-14, 0, action.carry),
+        unfold: 0,
+        scale: 0.8,
+        glint: 0,
+        shadow: action.carry * 0.85,
+      };
+    }
+    // Slide the row together along the ground, then open the fan at its pin.
+    const { sweep, fan } = action;
     return {
-      x: mix(catX + pocketX, pivot, ease(flight)),
-      y: mix(pocketY, 53, flight) - 32 * arc(flight),
-      angle: mix(-18, [-9, 32, 73][index], unfold),
-      unfold,
-      scale: ramp(flight, 0, 0.15),
+      x: pivot + (slots[index] - pin) * (1 - sweep),
+      y: mix(ground, 53, fan),
+      angle: [-9, 32, 73][index] * fan,
+      unfold: fan,
+      scale: 0.8 + 0.2 * fan,
       glint: 0,
-      shadow: 0,
+      shadow: 0.85 * (1 - fan),
     };
   }
   if (index === active && time >= arrival[index]) {

@@ -42,7 +42,7 @@ function Stone({
   return (
     <>
       <ellipse
-        cx={scene.positions[index]}
+        cx={x}
         cy="60"
         rx="11"
         ry="1.7"
@@ -96,9 +96,6 @@ function Scene({
   const stones = colors.map((color, i) => (
     <Stone key={i} scene={scene} index={i} color={color} />
   ));
-  // The stones rise behind the ears after clearing the bag opening.
-  const behind = (i: number) =>
-    scene.unpack[i] > 0.22 && scene.unpack[i] < 0.66;
   const start = 48,
     end = width - 87;
   const stepCount = Math.ceil((end - start) / 39);
@@ -133,12 +130,21 @@ function Scene({
         fill="#233D5A"
         opacity=".12"
       />
-      {stones.filter((_, i) => behind(i))}
       <g transform={translate(catX, 60)}>
         <Kitten scene={scene} />
       </g>
       <Satchel scene={scene} colors={colors} />
-      {stones.filter((_, i) => !behind(i))}
+      {stones}
+      {scene.action.index >= 0 && scene.action.reach === 1 && (
+        <path
+          d="M-3 -2H2V-1H4V2H2V3H-3V2H-4V-1H-3Z"
+          fill="#FFF6E9"
+          stroke="#886E63"
+          strokeWidth="1.1"
+          shapeRendering="crispEdges"
+          transform={translate(catX + scene.pawX, scene.pawY)}
+        />
+      )}
       <Satchel scene={scene} colors={colors} front />
       <circle
         cx={pivot}
