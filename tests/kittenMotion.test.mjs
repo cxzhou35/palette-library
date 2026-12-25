@@ -68,6 +68,6 @@ test("The satchel empties only after all pickups, and the colors fan out on one 
   );
   assert.deepEqual(
     fan.map((c) => c.angle),
-    [-9, 32, 73],
+    [15, 45, 75],
   );
 });

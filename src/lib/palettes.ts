@@ -140,22 +140,26 @@ const featherKeys = new Map([
   ["Catppuccin", ["accent", "display", "pink"]],
   ["Everforest", ["bg5", "display", "accent"]],
   ["Nord", ["nord10", "display", "accent"]],
-  ["Tokyo Night", ["display", "accent", "cyan"]],
+  ["Tokyo Night", ["bg-visual", "display", "cyan"]],
 ]);
 
 export function logoColors(p: Palette) {
   const colors = p.colors.concat(p.extras);
-  const pin = p.colors.reduce((a, b) => (lum(a) <= lum(b) ? a : b));
   const keys = featherKeys.get(p.name) ?? ["strong", "accent", "display"];
-  const [back, middle, front] = keys.map(
-    (key, i) =>
-      (colors.find((c) => c.key === key) ?? colors[i % colors.length]).value,
+  const wings = keys.map(
+    (key, i) => colors.find((c) => c.key === key) ?? colors[i % colors.length],
+  );
+  const [back, middle, front] = wings.map(rgb);
+  const pin = back.map((channel, i) =>
+    Math.round((channel + middle[i] + front[i]) / 3)
+      .toString(16)
+      .padStart(2, "0"),
   );
   return {
-    "--back": back,
-    "--middle": middle,
-    "--front": front,
-    "--pin": pin.value,
+    "--back": wings[0].value,
+    "--middle": wings[1].value,
+    "--front": wings[2].value,
+    "--pin": "#" + pin.join("").toUpperCase(),
   };
 }
 

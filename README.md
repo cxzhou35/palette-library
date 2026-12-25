@@ -906,7 +906,7 @@ The 拾色 wordmark uses two glyphs from [Zhi Mang Xing](https://github.com/goog
 | --- | --- | --- |
 | Interface | React 19 and TypeScript | Browse palettes, import palettes, copy colors and preview color combinations. |
 | Styles and icons | Tailwind CSS 4, CSS and Lucide React | Keep the layout responsive and controls accessible by keyboard. |
-| Animation | [Motion for React](https://motion.dev/docs/react) (formerly Framer Motion) | Animate the cat collecting colors, palette changes, swatch presses and copy feedback. Respect reduced motion settings. |
+| Animation | [Motion for React](https://motion.dev/docs/react) (formerly Framer Motion) | Animate the cat collecting colors, palette changes and copy feedback. Respect reduced motion settings. |
 | Build | Vite 8 and vite-plugin-singlefile | Bundle scripts, styles and both fonts for offline use. |
 | Data | JSON and Python 3 | Validate palettes and generate HTML, CSS variables, SVG swatches and this README. |
 | Hosting | Vercel and GitHub Pages | Publish the same static files from `docs/` on `main`. |

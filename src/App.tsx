@@ -19,26 +19,6 @@ import logo from "./favicon.svg?raw";
 const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]')!;
 const mark = { __html: logo };
 
-function PaletteLogo({ palette }: { palette: Palette }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  useEffect(() => {
-    const svg = logo.replace(
-      "<svg ",
-      '<svg style="' + ref.current!.style.cssText + '" ',
-    );
-    icon.href = "data:image/svg+xml," + encodeURIComponent(svg);
-  }, [palette]);
-  return (
-    <span
-      className="logo"
-      ref={ref}
-      aria-hidden="true"
-      style={logoColors(palette) as CSSProperties}
-      dangerouslySetInnerHTML={mark}
-    />
-  );
-}
-
 export function App({ initial }: { initial: Palette[] }) {
   const [library, setLibrary] = useState(initial);
   const groups = useMemo(() => groupPalettes(library), [library]);
@@ -48,6 +28,14 @@ export function App({ initial }: { initial: Palette[] }) {
   const [modal, setModal] = useState<Modal | null>(null);
   const [message, notify] = useState<{ text: string } | null>(null);
   const input = useRef<HTMLInputElement>(null);
+  const header = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const svg = logo.replace(
+      "<svg ",
+      '<svg style="' + header.current!.style.cssText + '" ',
+    );
+    icon.href = "data:image/svg+xml," + encodeURIComponent(svg);
+  }, [current]);
   const reduced = useReducedMotion();
   useEffect(() => {
     if (!message) return;
@@ -104,13 +92,17 @@ export function App({ initial }: { initial: Palette[] }) {
   }
   return (
     <>
-      <header>
+      <header ref={header} style={logoColors(current) as CSSProperties}>
         <div className="brand" lang="zh-Hans">
-          <PaletteLogo palette={current} />
+          <span
+            className="logo"
+            aria-hidden="true"
+            dangerouslySetInnerHTML={mark}
+          />
           拾色
         </div>
         <div className="header-actions">
-          <PaletteRun palette={current} />
+          <PaletteRun key={current.id} />
           <div className="tools">
             <button
               className="btn"

@@ -108,15 +108,13 @@ export function PaletteView({ palette: p, variants, select, copy }: Props) {
           style={{ "--num": columns } as CSSProperties}
         >
           {p.colors.map((c, i) => (
-            <m.button
+            <button
               key={c.key}
               className="swatch"
               style={{
                 background: value(c),
                 color: lum(c) > 0.185 ? "#101b27" : "#fff",
               }}
-              whileTap={reduced ? undefined : { scale: 0.97 }}
-              transition={{ duration: 0.12 }}
               draggable
               onDragStartCapture={(e) => startDrag(e, c)}
               onClick={() => copy(value(c))}
@@ -128,7 +126,7 @@ export function PaletteView({ palette: p, variants, select, copy }: Props) {
                 {c.value}
                 {c.alpha != null && " · " + Math.round(c.alpha * 100) + "%"}
               </code>
-            </m.button>
+            </button>
           ))}
         </div>
       </section>

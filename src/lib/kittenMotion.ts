@@ -207,7 +207,7 @@ export function stonePose(scene: Journey, index: number) {
     return {
       x: pivot + (slots[index] - pin) * (1 - sweep),
       y: mix(ground, 53, fan),
-      angle: [-9, 32, 73][index] * fan,
+      angle: (15 + 30 * index) * fan,
       unfold: fan,
       scale: 0.8 + 0.2 * fan,
       glint: 0,

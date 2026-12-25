@@ -1,6 +1,5 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { animate, useReducedMotion } from "motion/react";
-import { type Palette } from "../lib/palettes";
 import { Kitten } from "./Kitten";
 import "./palette-run.css";
 
@@ -13,6 +12,8 @@ import {
   stonePose,
   type Journey,
 } from "../lib/kittenMotion";
+const colors = ["var(--back)", "var(--middle)", "var(--front)"];
+const fanSize = 1.25;
 const fade = 0.2;
 const translate = (x: number, y: number) => "translate(" + x + " " + y + ")";
 
@@ -38,7 +39,6 @@ function Stone({
   const pose = stonePose(scene, index);
   if (!pose) return null;
   const { x, y, angle, scale, glint, unfold, shadow } = pose;
-  const height = 13 + 26 * unfold;
   return (
     <>
       <ellipse
@@ -50,47 +50,50 @@ function Stone({
         opacity={0.12 * shadow}
       />
       <g transform={`${translate(x, y)} rotate(${angle}) scale(${scale})`}>
-        <rect
-          x="-8"
-          y={6.5 - height}
-          height={height}
-          width="16"
-          rx={6 - 2 * unfold}
-          fill={color}
-          stroke="#1C344F"
-          strokeOpacity=".21"
-          strokeWidth="1.2"
-        />
-        <path
-          d="M-4 -2 Q-3 -4 1 -4"
-          stroke="white"
-          strokeWidth="1.9"
-          opacity={0.78 * (1 - unfold)}
-          fill="none"
-          strokeLinecap="round"
-        />
-        <path
-          d="M-5 4 Q1 6 6 2"
-          stroke="#16314E"
-          opacity={0.18 * (1 - unfold)}
-          strokeWidth="2"
-          fill="none"
-        />
+        {unfold > 0 && (
+          <use
+            href="#feather"
+            fill={color}
+            transform={`scale(${unfold * fanSize})`}
+          />
+        )}
+        {unfold < 1 && (
+          <g transform={`scale(${1 - unfold})`}>
+            <rect
+              x="-8"
+              y="-6.5"
+              height="13"
+              width="16"
+              rx="6"
+              fill={color}
+              stroke="#1C344F"
+              strokeOpacity=".21"
+              strokeWidth="1.2"
+            />
+            <path
+              d="M-4 -2 Q-3 -4 1 -4"
+              stroke="white"
+              strokeWidth="1.9"
+              opacity={0.78 * (1 - unfold)}
+              fill="none"
+              strokeLinecap="round"
+            />
+            <path
+              d="M-5 4 Q1 6 6 2"
+              stroke="#16314E"
+              opacity={0.18 * (1 - unfold)}
+              strokeWidth="2"
+              fill="none"
+            />
+          </g>
+        )}
       </g>
       <Spark x={x + 10} y={y - 9} size={5 * glint} />
     </>
   );
 }
 
-function Scene({
-  width,
-  time,
-  colors,
-}: {
-  width: number;
-  time: number;
-  colors: string[];
-}) {
+function Scene({ width, time }: { width: number; time: number }) {
   const scene = journey(width, time);
   const { catX, bounce, pivot, finish } = scene;
   const stones = colors.map((color, i) => (
@@ -146,14 +149,12 @@ function Scene({
         />
       )}
       <Satchel scene={scene} colors={colors} front />
-      <circle
-        cx={pivot}
-        cy="53"
-        r={3.3 * clamp(finish * 2)}
-        fill="white"
-        stroke="#213B5A"
-        strokeOpacity=".15"
-      />
+      {scene.action.fan > 0 && (
+        <use
+          href="#feather-pin"
+          transform={`${translate(pivot, 53)} scale(${scene.action.fan * fanSize})`}
+        />
+      )}
       <Spark
         x={pivot + 28}
         y={22 - 5 * finish}
@@ -164,7 +165,7 @@ function Scene({
   );
 }
 
-export function PaletteRun({ palette }: { palette: Palette }) {
+export function PaletteRun() {
   const ref = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const [width, setWidth] = useState(0);
@@ -180,7 +181,6 @@ export function PaletteRun({ palette }: { palette: Palette }) {
     return () => observer.disconnect();
   }, []);
   useLayoutEffect(() => {
-    setTime(0);
     // Keep the finished palette on screen before fading back to the first frame.
     const controls = animate(0, cycle, {
       duration: reduced ? cycle * 1.5 : cycle,
@@ -208,17 +208,10 @@ export function PaletteRun({ palette }: { palette: Palette }) {
       observer.disconnect();
       controls.stop();
     };
-  }, [palette.id, reduced]);
-  const colors = ["strong", "accent", "display"].map(
-    (key, i) =>
-      (
-        palette.colors.find((c) => c.key === key) ??
-        palette.colors[Math.round((palette.colors.length - 1) * (1 - i / 2))]
-      ).value,
-  );
+  }, [reduced]);
   return (
     <div className="palette-run" ref={ref} aria-hidden="true">
-      {width > 0 && <Scene colors={colors} width={width} time={time} />}
+      {width > 0 && <Scene width={width} time={time} />}
     </div>
   );
 }

@@ -9,6 +9,6 @@
     <use href="#feather" fill="var(--back, #2B5383)" transform="rotate(15)"/>
     <use href="#feather" fill="var(--middle, #5082B6)" transform="rotate(45)"/>
     <use href="#feather" fill="var(--front, #A9C6E3)" transform="rotate(75)"/>
-    <circle r="3" fill="var(--pin, #2B5383)"/>
+    <circle id="feather-pin" r="3" fill="var(--pin, #6189B4)"/>
   </g>
 </svg>

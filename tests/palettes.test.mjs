@@ -89,7 +89,7 @@ test("luminance distinguishes black and white and CSS includes transparent suppo
   assert.ok(css(palette).includes("--ink-veil: rgba(171, 205, 239, 0.5);"));
 });
 
-test("the mark follows palette roles and also works with unlabelled imports", () => {
+test("the pin blends the three feathers equally, including for single-color imports", () => {
   const palette = normalize({
     name: "Sample",
     colors: [
@@ -103,7 +103,7 @@ test("the mark follows palette roles and also works with unlabelled imports", ()
     "--back": "#EEEEDD",
     "--middle": "#224488",
     "--front": "#88CCAA",
-    "--pin": "#101020",
+    "--pin": "#88AAB0",
   });
   const single = normalize({ name: "Ink", colors: ["#121234"] });
   assert.ok(Object.values(logoColors(single)).every((c) => c === "#121234"));
