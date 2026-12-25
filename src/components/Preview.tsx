@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ArrowLeftRight } from "lucide-react";
-import { lum, ratio, type Palette } from "../lib/palettes";
-import { Peaks } from "./Peaks";
+import { lum, type Palette } from "../lib/palettes";
+import { Pattern } from "./Pattern";
 
 export function Preview({ palette }: { palette: Palette }) {
   const solid = palette.colors
@@ -22,23 +22,19 @@ export function Preview({ palette }: { palette: Palette }) {
   }
   const [fg, setFg] = useState(() => pick("strong", -1));
   const [bg, setBg] = useState(() => pick("selected", 1));
-  const contrast = ratio(solid[fg], solid[bg]);
   const options = solid.map((c, i) => (
     <option key={i} value={i}>
       {c.name} {c.value}
     </option>
   ));
   return (
-    <section>
-      <h2>Preview</h2>
+    <section className="preview" aria-label="Palette preview">
       <div
         className="example"
         id="demo"
         style={{ backgroundColor: solid[bg].value, color: solid[fg].value }}
       >
-        <strong>First Snow</strong>
-        <p>The peaks fade into the mist.</p>
-        <Peaks />
+        <Pattern palette={palette} background={solid[bg].value} />
       </div>
       <div className="selectors">
         <label>
@@ -63,14 +59,6 @@ export function Preview({ palette }: { palette: Palette }) {
             {options}
           </select>
         </label>
-      </div>
-      <div id="ratio" className="pair" aria-live="polite">
-        Contrast {contrast.toFixed(2)}:1 ·{" "}
-        {contrast >= 4.5
-          ? "Passes WCAG AA for body text"
-          : contrast >= 3
-            ? "AA for large text only"
-            : "Low contrast. Try another pair."}
       </div>
     </section>
   );

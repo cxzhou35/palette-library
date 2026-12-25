@@ -87,7 +87,7 @@ def generate():
     data = json.dumps(cards, ensure_ascii=False).replace("<", r"\u003c")
     icon = (ROOT / "src/favicon.svg").read_bytes()
     page = template.replace("__FAVICON__", b64encode(icon).decode("ascii"))
-    notices = [ROOT / "LICENSE", ROOT / "src/octicons-license.txt", ROOT / "src/fonts/OFL.txt"]
+    notices = [ROOT / "LICENSE", ROOT / "src/octicons-license.txt", ROOT / "src/fonts/OFL.txt", ROOT / "src/fonts/nunito-OFL.txt"]
     for package in ("react", "react-dom", "scheduler", "lucide-react", "tailwindcss",
                     "motion", "framer-motion", "motion-dom", "motion-utils", "tslib"):
         notices.append(next((ROOT / "node_modules" / package).glob("LICENSE*")))
@@ -151,25 +151,26 @@ def generate():
         "## Explore the library", "",
         "Open [Palette Library on GitHub Pages](https://cxzhou35.github.io/palette-library/) "
         "or download [index.html](index.html) and open it in a browser. "
-        "The offline view supports search, color copying, contrast checks, and JSON export. "
+        "The offline view supports search, color copying, color previews, and JSON export. "
         "Saving in the browser downloads a copy. To update GitHub, commit the palette data and generated files.", "",
-        "GitHub Pages serves `main` → `/docs`. The page includes the palette values, usage notes, and sources. "
+        "GitHub Pages serves `main` → `/docs`. The page includes the palette values, previews and sources. "
         "Only place material intended for public viewing in the published page.", "",
         "The 拾色 wordmark uses two glyphs from [LXGW WenKai Medium 1.530](https://github.com/lxgw/LxgwWenKai/releases/tag/v1.530) "
-        "under the [SIL Open Font License](src/fonts/OFL.txt).", "",
+        "under the [SIL Open Font License](src/fonts/OFL.txt). The English interface uses "
+        "[Nunito](https://github.com/google/fonts/tree/main/ofl/nunito) under the [SIL Open Font License](src/fonts/nunito-OFL.txt).", "",
         "## Tech stack", "",
         "| Layer | Tools | Purpose |",
         "| --- | --- | --- |",
-        "| Interface | React 19 and TypeScript | Browse palettes, import palettes, copy colors and preview contrast. |",
+        "| Interface | React 19 and TypeScript | Browse palettes, import palettes, copy colors and preview color combinations. |",
         "| Styles and icons | Tailwind CSS 4, CSS and Lucide React | Keep the layout responsive and controls accessible by keyboard. |",
         "| Animation | [Motion for React](https://motion.dev/docs/react) (formerly Framer Motion) | Animate the cat collecting colors, palette changes, swatch presses and copy feedback. Respect reduced motion settings. |",
-        "| Build | Vite 8 and vite-plugin-singlefile | Bundle scripts, styles and the wordmark font for offline use. |",
+        "| Build | Vite 8 and vite-plugin-singlefile | Bundle scripts, styles and both fonts for offline use. |",
         "| Data | JSON and Python 3 | Validate palettes and generate HTML, CSS variables, SVG swatches and this README. |",
         "| Hosting | Vercel and GitHub Pages | Publish the same static files from `docs/` on `main`. |", "",
         "### Development", "",
         "Use Node.js 22.13 or newer and Python 3. Run `npm ci` after cloning.", "",
         "- `npm run dev` starts the Vite development server. The offline download uses the last production build.",
-        "- `npm test` checks grouping, imports, contrast and CSS export.",
+        "- `npm test` checks grouping, imports, luminance and CSS export.",
         "- `npm run build` type-checks the app and regenerates the library with `build.py`.",
         "- `npm run check` checks types and compares generated files with the working tree.",
         "- `npm run preview` serves the built site locally.", "",

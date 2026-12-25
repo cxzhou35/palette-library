@@ -5,7 +5,7 @@ import {
   normalize,
   merge,
   matches,
-  ratio,
+  lum,
   css,
   groupPalettes,
 } from "../src/lib/palettes.ts";
@@ -76,15 +76,14 @@ test("old family exports merge into named palettes without duplicating variants"
   assert.ok(matches(other, "purple"));
   assert.equal(groupPalettes([latte, other]).size, 2);
 });
-test("contrast is symmetric and CSS includes transparent supporting colors", () => {
+test("luminance distinguishes black and white and CSS includes transparent supporting colors", () => {
   const palette = normalize({
     name: "Ink",
     colors: ["#000000", "#ffffff"],
     extras: [{ key: "veil", value: "#abcdef", alpha: 0.5 }],
   });
   const [black, white] = palette.colors;
-  assert.equal(ratio(black, white), 21);
-  assert.equal(ratio(white, black), 21);
-  assert.equal(ratio(black, black), 1);
+  assert.equal(lum(black), 0);
+  assert.equal(lum(white), 1);
   assert.ok(css(palette).includes("--ink-veil: rgba(171, 205, 239, 0.5);"));
 });

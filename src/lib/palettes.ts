@@ -203,8 +203,3 @@ export function css(p: Palette) {
     "\n}"
   );
 }
-export function ratio(a: Color, b: Color) {
-  const x = lum(a),
-    y = lum(b);
-  return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
-}

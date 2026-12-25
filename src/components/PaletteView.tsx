@@ -54,7 +54,8 @@ export function PaletteView({ palette: p, variants, select, copy }: Props) {
             {p.source ? (
               <a href={p.source} rel="noopener noreferrer" target="_blank">
                 {p.origin &&
-                p.origin !== [p.name, p.subtitle].filter(Boolean).join(" ")
+                p.origin !== p.name &&
+                p.origin !== p.name + " " + p.subtitle
                   ? "From " + p.origin
                   : "Source"}
                 <ArrowUpRight className="ic" />
@@ -85,58 +86,59 @@ export function PaletteView({ palette: p, variants, select, copy }: Props) {
           </button>
         </div>
       </div>
-      <div
-        id="swatches"
-        className="swatches"
-        style={{ "--num": columns } as CSSProperties}
-      >
-        {p.colors.map((c, i) => {
-          const title = c.role || c.name;
-          const show = () => setHint(title + " · Click to copy");
-          const reset = () => setHint("");
-          return (
-            <m.button
-              key={c.key}
-              className="swatch"
-              title={title}
-              style={{
-                background: value(c),
-                color: lum(c) > 0.185 ? "#101b27" : "#fff",
-              }}
-              whileTap={reduced ? undefined : { scale: 0.97 }}
-              transition={{ duration: 0.12 }}
-              onClick={() => copy(value(c))}
-              onMouseEnter={show}
-              onFocus={show}
-              onBlur={reset}
-              onMouseLeave={reset}
-            >
-              <span className="mono">{number(i + 1)}</span>
-              <Copy className="ic" />
-              <b>{c.name}</b>
-              <code>
-                {c.value}
-                {c.alpha != null && " · " + Math.round(c.alpha * 100) + "%"}
-              </code>
-            </m.button>
-          );
-        })}
-      </div>
-      <div className="row spread caption">
-        <span id="help">{hint || "Click a swatch to copy its value"}</span>
-        <span id="ncolors">
-          {n} core
-          {p.extras.length ? " · " + p.extras.length + " supporting" : ""}
-        </span>
-      </div>
-      <div className="details">
-        <Preview palette={p} />
-        <section>
+      <Preview palette={p} />
+      <section className="colors">
+        <div className="row spread">
+          <h2>
+            Core colors <small>{number(n)}</small>
+          </h2>
+          <span id="help">{hint || "Click a color to copy"}</span>
+        </div>
+        <div
+          id="swatches"
+          className="swatches"
+          style={{ "--num": columns } as CSSProperties}
+        >
+          {p.colors.map((c, i) => {
+            const title = c.role || c.name;
+            const show = () => setHint(title + " · Click to copy");
+            const reset = () => setHint("");
+            return (
+              <m.button
+                key={c.key}
+                className="swatch"
+                title={title}
+                style={{
+                  background: value(c),
+                  color: lum(c) > 0.185 ? "#101b27" : "#fff",
+                }}
+                whileTap={reduced ? undefined : { scale: 0.97 }}
+                transition={{ duration: 0.12 }}
+                onClick={() => copy(value(c))}
+                onMouseEnter={show}
+                onFocus={show}
+                onBlur={reset}
+                onMouseLeave={reset}
+              >
+                <span className="mono">{number(i + 1)}</span>
+                <Copy className="ic" />
+                <b>{c.name}</b>
+                <code>
+                  {c.value}
+                  {c.alpha != null && " · " + Math.round(c.alpha * 100) + "%"}
+                </code>
+              </m.button>
+            );
+          })}
+        </div>
+      </section>
+      {p.extras.length > 0 && (
+        <section className="colors">
           <h2 id="extraTitle">
-            {p.extras.length ? "Supporting colors" : "Color details"}
+            Supporting colors <small>{number(p.extras.length)}</small>
           </h2>
           <div id="extras">
-            {(p.extras.length ? p.extras : p.colors).map((c) => (
+            {p.extras.map((c) => (
               <button
                 key={c.key}
                 className="extra"
@@ -156,11 +158,7 @@ export function PaletteView({ palette: p, variants, select, copy }: Props) {
             ))}
           </div>
         </section>
-      </div>
-      <details open id="notes" hidden={!p.note}>
-        <summary>Usage notes</summary>
-        <p id="note">{p.note}</p>
-      </details>
+      )}
     </m.main>
   );
 }
