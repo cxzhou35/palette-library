@@ -73,7 +73,10 @@ def generate():
     if template.count("__PALETTES__") != 1:
         raise ValueError("Template is missing its unique data placeholder")
     data = json.dumps(cards, ensure_ascii=False).replace("<", r"\u003c")
-    yield "index.html", template.replace("__PALETTES__", data)
+    page = template.replace("__PALETTES__", data)
+    yield "index.html", page
+    yield "docs/index.html", page
+    yield "docs/.nojekyll", ""
     readme = ["# Palette Library", "", "Browse by color family and theme. Each theme can include variants from several sources.", ""]
     previous_family = previous_theme = None
     for card in cards:
@@ -102,9 +105,12 @@ def generate():
         readme += ["", "</details>", ""]
     readme += [
         "## Explore the library", "",
-        "Browse swatches here or download [index.html](index.html) and open it in a browser. "
+        "Open [Palette Library on GitHub Pages](https://cxzhou35.github.io/palette-library/) "
+        "or download [index.html](index.html) and open it in a browser. "
         "The offline view supports search, color copying, contrast checks, and JSON export. "
         "Saving in the browser downloads a copy. To update GitHub, commit the palette data and generated files.", "",
+        "GitHub Pages serves `main` → `/docs`. The page includes the palette values, usage notes, and sources. "
+        "Only place material intended for public viewing in the published page.", "",
         "## Add a palette", "",
         "1. Use [Ice Blue](palettes/blue/ice-blue/ice-blue.json) as a template. Write labels, tags, and usage notes in English.",
         "2. Store the file under `palettes/<family>/<theme>/<id>.json`. Use lowercase names with hyphens for paths. "

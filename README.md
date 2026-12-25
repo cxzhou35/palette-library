@@ -36,7 +36,9 @@ Use Mist for selected rows and Lake for links. Set body text in blue-gray and he
 
 ## Explore the library
 
-Browse swatches here or download [index.html](index.html) and open it in a browser. The offline view supports search, color copying, contrast checks, and JSON export. Saving in the browser downloads a copy. To update GitHub, commit the palette data and generated files.
+Open [Palette Library on GitHub Pages](https://cxzhou35.github.io/palette-library/) or download [index.html](index.html) and open it in a browser. The offline view supports search, color copying, contrast checks, and JSON export. Saving in the browser downloads a copy. To update GitHub, commit the palette data and generated files.
+
+GitHub Pages serves `main` → `/docs`. The page includes the palette values, usage notes, and sources. Only place material intended for public viewing in the published page.
 
 ## Add a palette
 
