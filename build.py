@@ -1,5 +1,6 @@
-"""Build the offline palette library and GitHub preview with Python 3."""
+"""Build the React app, offline library, palette assets and README."""
 import argparse
+import subprocess
 from base64 import b64encode
 import json
 import re
@@ -71,18 +72,24 @@ def generate():
         raise ValueError("No palette found")
     if len({p["id"] for p in cards}) != len(cards):
         raise ValueError("Use a distinct id for each palette")
-    template = (ROOT / "src/template.html").read_text(encoding="utf-8")
+    subprocess.run(["npm", "run", "bundle"], cwd=ROOT, check=True)
+    template = (ROOT / ".browser-build/index.html").read_text(encoding="utf-8")
     if template.count("__PALETTES__") != 1:
         raise ValueError("Template is missing its unique data placeholder")
     data = json.dumps(cards, ensure_ascii=False).replace("<", r"\u003c")
     icon = (ROOT / "src/favicon.svg").read_bytes()
     page = template.replace("__FAVICON__", b64encode(icon).decode("ascii"))
-    fonts = ROOT / "src/fonts"
-    font = b64encode((fonts / "lxgw-wenkai-medium.woff").read_bytes()).decode("ascii")
-    license_text = (fonts / "OFL.txt").read_text(encoding="utf-8")
-    page = page.replace("__WORDMARK_FONT__", font).replace("__FONT_LICENSE__", license_text)
-    project_license = (ROOT / "LICENSE").read_text(encoding="utf-8").strip()
-    page = page.replace("__PROJECT_LICENSE__", project_license)
+    notices = [ROOT / "LICENSE", ROOT / "src/octicons-license.txt", ROOT / "src/fonts/OFL.txt"]
+    for package in ("react", "react-dom", "scheduler", "lucide-react", "tailwindcss",
+                    "motion", "framer-motion", "motion-dom", "motion-utils", "tslib"):
+        notices.append(next((ROOT / "node_modules" / package).glob("LICENSE*")))
+    licenses = "\n\n".join(f"{path.relative_to(ROOT).as_posix()}\n{path.read_text(encoding='utf-8').strip()}"
+                            for path in notices)
+    policy = """<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">"""
+    page = page.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + policy, 1)
+    if policy not in page:
+        raise ValueError("Could not set content security policy")
+    page = page.replace("</body>", f'<script type="text/plain" id="licenses">{licenses}</script>\n</body>')
     page = page.replace("__PALETTES__", data)
     yield "docs/favicon.svg", icon.decode("utf-8")
     yield "index.html", page
@@ -90,7 +97,8 @@ def generate():
     yield "docs/.nojekyll", ""
     readme = ["# Palette Library", "", "Color palettes I’ve picked up along the way 🎨", ""]
     readme += [
-        "[Open the live library](https://cxzhou35.github.io/palette-library/) · "
+        "[Open the live library](https://zicx.top/palette-library) · "
+        "[GitHub Pages mirror](https://cxzhou35.github.io/palette-library/) · "
         "[Collection skill](.agents/skills/collect-palette/SKILL.md)", "",
         "I keep this collection to learn how colors work together and to share what I find.", "",
         "## Collect with Codex", "",
@@ -99,7 +107,7 @@ def generate():
         "To invoke it explicitly, try the following.", "",
         "> $collect-palette Add the colors from this image to my library.", "",
         "The skill checks the reference, groups colors by family and theme, skips exact duplicates, and builds the site. "
-        "With write access it pushes the changes to `main` and checks the live Pages site. "
+        "With write access it pushes the changes to `main` and verifies both published sites. "
         "An analysis-only request keeps the repository unchanged.", "",
         "For use outside this checkout, install the [skill folder](.agents/skills/collect-palette/) "
         "under `~/.agents/skills/collect-palette/` and start a new Codex session. "
@@ -142,12 +150,35 @@ def generate():
         "Only place material intended for public viewing in the published page.", "",
         "The 拾色 wordmark uses two glyphs from [LXGW WenKai Medium 1.530](https://github.com/lxgw/LxgwWenKai/releases/tag/v1.530) "
         "under the [SIL Open Font License](src/fonts/OFL.txt).", "",
+        "## Tech stack", "",
+        "| Layer | Tools | Purpose |",
+        "| --- | --- | --- |",
+        "| Interface | React 19 and TypeScript | Browse themes, import palettes, copy colors and preview contrast. |",
+        "| Styles and icons | Tailwind CSS 4, CSS and Lucide React | Keep the layout responsive and controls accessible by keyboard. |",
+        "| Animation | [Motion for React](https://motion.dev/docs/react) (formerly Framer Motion) | Animate palette changes, swatch presses and copy feedback. Respect reduced motion settings. |",
+        "| Build | Vite 8 and vite-plugin-singlefile | Bundle scripts, styles and the wordmark font for offline use. |",
+        "| Data | JSON and Python 3 | Validate palettes and generate HTML, CSS variables, SVG swatches and this README. |",
+        "| Hosting | Vercel and GitHub Pages | Publish the same static files from `docs/` on `main`. |", "",
+        "### Development", "",
+        "Use Node.js 22.13 or newer and Python 3. Run `npm ci` after cloning.", "",
+        "- `npm run dev` starts the Vite development server. The offline download uses the last production build.",
+        "- `npm test` checks grouping, imports, contrast and CSS export.",
+        "- `npm run build` type-checks the app and regenerates the library with `build.py`.",
+        "- `npm run check` checks types and compares generated files with the working tree.",
+        "- `npm run preview` serves the built site locally.", "",
+        "Edit the components in `src/`, the palettes in `palettes/` and the README text in `build.py`. "
+        "Commit the generated files with each change. The root `index.html` and `docs/index.html` are identical.", "",
+        "### Deployment", "",
+        "The standalone Vercel project `palette-library` publishes `docs/` from GitHub. "
+        "A project route on the homepage rewrites `/palette-library` and `/palette-library/` on `zicx.top` "
+        "to [the Vercel production alias](https://palette-library-eta.vercel.app/). "
+        "The homepage and the library deploy independently.", "",
         "## Add a palette manually", "",
         "1. Use [Ice Blue](palettes/blue/ice-blue/ice-blue.json) as a template. Write labels, tags, and usage notes in English.",
         "2. Store the file under `palettes/<family>/<theme>/<id>.json`. Use lowercase names with hyphens for paths. "
         "Choose a unique ID and match the filename to it.",
         "3. Keep variants together under the same family and theme. Record the project in `origin` and its URL in `source`.",
-        "4. Run `python3 build.py`, then `python3 build.py --check`. Commit the JSON together with the updated README, CSS, SVG, and HTML.", "",
+        "4. Run `npm run build`, then `npm run check`. Commit the JSON together with the updated README, CSS, SVG, and HTML.", "",
     ]
     readme += [
         "## License and attribution", "",
