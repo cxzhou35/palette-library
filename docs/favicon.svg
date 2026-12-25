@@ -4,16 +4,11 @@
     <path id="feather" transform="scale(.8 1)" d="M0 0 Q-6 -12 -7.6 -19 L-4.4 -17.4 L-8 -21.6
       Q-8.3 -25.3 -6 -26.7 L-4 -24.3 L-4.5 -27.8 Q-2 -29.2 1 -29.8
       C9 -28 9 -20 6 -14 Q3 -7 0 0Z"/>
-    <clipPath id="wings">
-      <path d="M-10 -32H32V10H0V4.4A4.4 4.4 0 1 0 -4.4 0H-10Z"/>
-    </clipPath>
   </defs>
   <g transform="translate(5.5 30.5)">
-    <g clip-path="url(#wings)">
-      <use href="#feather" fill="#2B5383" transform="rotate(15)"/>
-      <use href="#feather" fill="#5082B6" transform="rotate(45)"/>
-      <use href="#feather" fill="#A9C6E3" transform="rotate(75)"/>
-    </g>
+    <use href="#feather" fill="#2B5383" transform="rotate(15)"/>
+    <use href="#feather" fill="#5082B6" transform="rotate(45)"/>
+    <use href="#feather" fill="#A9C6E3" transform="rotate(75)"/>
     <circle r="3" fill="#2B5383"/>
   </g>
 </svg>
