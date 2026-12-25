@@ -3,6 +3,7 @@ import { Download, Save, Plus } from "lucide-react";
 import { m, useReducedMotion } from "motion/react";
 import { GitHubMark } from "./components/GitHubMark";
 import { Sidebar } from "./components/Sidebar";
+import { PaletteRun } from "./components/PaletteRun";
 import { PaletteView } from "./components/PaletteView";
 import { Dialog, type Modal } from "./components/Dialog";
 import { groupThemes, merge, type Palette } from "./lib/palettes";
@@ -80,6 +81,7 @@ export function App({ initial }: { initial: Palette[] }) {
           拾色
         </div>
         <div className="header-actions">
+          <PaletteRun palette={current} />
           <div className="tools">
             <button
               className="btn"
