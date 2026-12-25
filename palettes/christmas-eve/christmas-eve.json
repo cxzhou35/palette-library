@@ -1,0 +1,99 @@
+{
+  "name": "Christmas Eve",
+  "origin": "Palette Library",
+  "tags": [
+    "Dark",
+    "Festive",
+    "Original"
+  ],
+  "note": "Pair Vanilla Snow with Mulled Wine for a Christmas card. Use Balsam Fir for branches, Holly Berry for ribbons and Candlelight for tiny points of light.",
+  "colors": [
+    {
+      "key": "selected",
+      "name": "Mulled Wine",
+      "value": "#741E32",
+      "role": "Card background"
+    },
+    {
+      "key": "display",
+      "name": "Holly Berry",
+      "value": "#E74540",
+      "role": "Ribbons and ornaments"
+    },
+    {
+      "key": "ginger",
+      "name": "Gingerbread",
+      "value": "#C37946",
+      "role": "Warm shadows"
+    },
+    {
+      "key": "yellow",
+      "name": "Candlelight",
+      "value": "#FFCA64",
+      "role": "Stars and fairy lights"
+    },
+    {
+      "key": "strong",
+      "name": "Vanilla Snow",
+      "value": "#FFF3D9",
+      "role": "Body text on dark backgrounds"
+    },
+    {
+      "key": "mistletoe",
+      "name": "Mistletoe",
+      "value": "#A4C7A4",
+      "role": "Frosted leaves and quiet accents"
+    },
+    {
+      "key": "spruce",
+      "name": "Blue Spruce",
+      "value": "#34866F",
+      "role": "Sunlit needles"
+    },
+    {
+      "key": "accent",
+      "name": "Balsam Fir",
+      "value": "#105446",
+      "role": "Evergreen branches and headings on cream"
+    }
+  ],
+  "extras": [
+    {
+      "key": "velvet",
+      "name": "Velvet",
+      "value": "#49162B",
+      "role": "Deep shadows"
+    },
+    {
+      "key": "cranberry",
+      "name": "Cranberry",
+      "value": "#AD2E42",
+      "role": "Buttons on cream"
+    },
+    {
+      "key": "peppermint",
+      "name": "Peppermint",
+      "value": "#F9AAA0",
+      "role": "Candy stripes and highlights"
+    },
+    {
+      "key": "champagne",
+      "name": "Champagne",
+      "value": "#FFE2A3",
+      "role": "Soft reflections"
+    },
+    {
+      "key": "frost",
+      "name": "Frost",
+      "value": "#E0EBDA",
+      "role": "Light panels"
+    },
+    {
+      "key": "midnight",
+      "name": "Midnight Pine",
+      "value": "#0C352F",
+      "role": "Text on pale greens"
+    }
+  ],
+  "id": "christmas-eve"
+}

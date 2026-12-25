@@ -2,6 +2,7 @@ import { useId } from "react";
 import { value, type Palette } from "../lib/palettes";
 
 type Paint = {
+  palette: Palette;
   cover: boolean;
   ink: string;
   paper: string;
@@ -923,6 +924,257 @@ function Polaris({ ink, paper, accent, detail, cover }: Paint) {
   );
 }
 
+function SnowGlobe({
+  ink,
+  paper,
+  accent,
+  detail,
+  light,
+  cover,
+  palette,
+}: Paint) {
+  const shades = new Map(
+    [...palette.colors, ...palette.extras].map((c) => [c.key, value(c)]),
+  );
+  const wood = shades.get("ginger") ?? light,
+    velvet = shades.get("velvet") ?? paper,
+    night = shades.get("midnight") ?? accent;
+  const id = useId();
+  return (
+    <>
+      <defs>
+        <radialGradient id={id} cx=".42" cy=".35" r=".67">
+          <stop stopColor={ink} stopOpacity=".86" />
+          <stop offset=".7" stopColor={ink} stopOpacity=".56" />
+          <stop offset="1" stopColor={light} stopOpacity=".16" />
+        </radialGradient>
+      </defs>
+      <Haze color={detail} opacity={0.43} />
+      <g transform={cover ? undefined : "translate(68 0) scale(.87 1)"}>
+        <g transform="translate(351 20)">
+          <rect x="-5" y="-5" width="110" height="122" rx="3" fill={wood} />
+          <rect width="100" height="112" fill={night} />
+          <path fill={accent} d="M0 55Q38 28 100 43V112H0Z" />
+          <path fill={ink} opacity=".8" d="M0 88Q67 72 100 80V112H0Z" />
+          <Firs
+            color={night}
+            trees={[
+              [10, 98, 54],
+              [25, 95, 32],
+              [63, 99, 45],
+              [80, 101, 66],
+              [94, 101, 45],
+            ]}
+          />
+          <path fill={ink} d="M0 88Q24 87 54 97T100 96V112H0Z" />
+          <path
+            d="M0 11h0M5 39h0M13 22h0M28 9h0M33 35h0M21 51h0M32 65h0M9 73h0M40 79h0M46 43h0M57 29h0M61 66h0M72 53h0M84 14h0M95 29h0M92 65h0M78 85h0M37 20h0M67 7h0M47 26h0M98 47h0M89 75h0"
+            fill="none"
+            stroke={ink}
+            strokeWidth="2.6"
+            strokeLinecap="round"
+          />
+          <path fill={light} d="M64 12a12 12 0 1 0 15 16Q63 30 64 12" />
+          <path fill={wood} d="M48 0h4v112h-4ZM0 47h100v4H0Z" />
+          <rect x="-11" y="115" width="122" height="7" rx="2" fill={wood} />
+          <path stroke={light} strokeWidth="2" d="M-11 115H111" />
+        </g>
+        <g transform="translate(83 0)">
+          <rect x="-58" y="66" width="116" height="93" fill={wood} />
+          <path
+            stroke={paper}
+            strokeWidth="2"
+            opacity=".52"
+            d="M-58 87H58M-58 104H58M-58 121H58M-58 138H58M-49 87v17m0 17v17M49 87v17m0 17v17"
+          />
+          <path fill={velvet} d="M-42 154V113A42 29 0 0 1 42 113V154Z" />
+          <path
+            fill={detail}
+            d="M-29 151Q-39 141-27 118Q-24 130-17 127C-22 110-4 110-7 95Q16 111 9 128Q18 125 21 112Q40 138 26 151Z"
+          />
+          <path
+            fill={light}
+            d="M-20 150Q-26 143-20 132Q-17 139-12 136Q-16 128-1 113C0 127 12 125 10 140Q17 137 19 128Q28 142 20 150Z"
+          />
+          <path fill={ink} d="M-10 150Q-12 144 0 131Q2 141 10 150Z" />
+          <path
+            stroke={wood}
+            strokeWidth="6"
+            strokeLinecap="round"
+            d="M-26 143L23 152M26 143L-23 152"
+          />
+          <rect x="-66" y="60" width="132" height="11" rx="3" fill={velvet} />
+          <rect x="-66" y="59" width="132" height="4" rx="2" fill={light} />
+          <path
+            fill="none"
+            stroke={accent}
+            strokeWidth="7"
+            d="M-59 64Q-24 85 0 65Q25 85 59 64"
+          />
+          {[-44, 44].map((x) => (
+            <g
+              key={x}
+              transform={`translate(${x} 74) scale(${Math.sign(x)} 1)`}
+            >
+              <path
+                d="M-7 0H7V19H13A6 6 0 0 1 13 31H1Q-7 31-7 23Z"
+                fill={detail}
+              />
+              <rect x="-9" y="-2" width="18" height="7" rx="2" fill={ink} />
+              <path
+                fill={ink}
+                d="M14 19a6 6 0 0 1 0 12ZM-7 22q9 0 8 9-8 0-8-9"
+              />
+              <rect x="-8" y="-33" width="6" height="18" fill={ink} />
+              <path d="M-5-44Q2-33-5-33Q-12-33-5-44" fill={light} />
+            </g>
+          ))}
+          <circle cy="32" r="18" fill="none" stroke={accent} strokeWidth="11" />
+          <circle
+            cy="32"
+            r="18"
+            fill="none"
+            stroke={light}
+            strokeWidth="3.5"
+            strokeDasharray="1 13"
+            strokeLinecap="round"
+          />
+          <path
+            fill={detail}
+            d="M0 48Q-23 35-13 54L-3 51L-8 61L0 56L9 61L4 51L13 54Q23 35 0 48"
+          />
+        </g>
+        <path
+          fill="none"
+          stroke={light}
+          d="M118-3Q156 33 192-3M289-3Q326 33 362-3"
+        />
+        {[130, 151, 173, 303, 325, 346].map((x, i) => (
+          <Glow
+            key={x}
+            x={x}
+            y={[7, 14, 11, 9, 14, 9][i]}
+            r={2.5}
+            fill={light}
+          />
+        ))}
+      </g>
+      <rect y="155" width="480" height="45" fill={wood} />
+      <path fill={velvet} opacity=".47" d="M0 159H480V200H0Z" />
+      <path
+        fill={light}
+        opacity=".32"
+        d="M6 174l133-2 19 2ZM348 183l58-2 69 2ZM32 190l67-1 79 1ZM326 166l71-2 73 2Z"
+      />
+      <g transform={cover ? "translate(240 88)" : "translate(277 88)"}>
+        <ellipse cy="94" rx="107" ry="7" fill={velvet} opacity=".56" />
+        <circle r="77" fill={`url(#${id})`} stroke={ink} strokeWidth="1.5" />
+        <g fill={ink}>
+          <path d="M-70 30Q-54 19-15 33T71 27Q64 49 42 63H-42Q-64 49-70 30" />
+          <path d="M-61-26Q-47-57-17-65Q-43-62-57-45T-61-26" />
+          <path
+            stroke={ink}
+            strokeWidth="2"
+            strokeLinecap="round"
+            fill="none"
+            d="M46-51Q67-32 68-7M68 2l-1 6M-68-14l-1 7"
+          />
+          <Stars x={-44} y={-20} size={0.52} />
+          <Stars x={36} y={-41} size={0.46} />
+          <Stars x={50} y={7} size={0.62} />
+          <path
+            stroke={ink}
+            strokeWidth="3"
+            strokeLinecap="round"
+            d="M-28-40h0M-24-26h0M-56 3h0M-42 19h0M-50-9h0M21-32h0M47-22h0M55-7h0M34-14h0M61 16h0M-18-52h0M17-54h0"
+          />
+        </g>
+        <ellipse cy="49" rx="46" ry="5" fill={paper} opacity=".2" />
+        <rect x="-6" y="20" width="12" height="28" fill={paper} />
+        {[
+          [36, 1],
+          [14, 0.78],
+          [-6, 0.57],
+          [-23, 0.39],
+        ].map(([y, k]) => (
+          <g key={y} transform={`translate(0 ${y}) scale(${k})`}>
+            <path
+              fill={accent}
+              d="M0-63Q-16-21-47-4Q-39 1-27-2Q-18 7-8 1Q0 10 10 1Q19 6 28-2Q39 1 47-4Q16-21 0-63"
+            />
+            <path
+              fill={ink}
+              opacity=".2"
+              d="M0-62Q-17-23-45-5L-29-10L-31-6Q-10-15 0-62"
+            />
+            <path
+              fill="none"
+              stroke={light}
+              strokeWidth="2"
+              d="M-34-14Q-14 1 0-14Q14 1 34-14"
+            />
+            {[-26, 0, 26].map((x) => (
+              <g key={x}>
+                <circle
+                  cx={x}
+                  cy={x ? -8 : -14}
+                  r="4.8"
+                  fill={x ? detail : light}
+                />
+                <circle cx={x - 1} cy={x ? -10 : -16} r="1.5" fill={ink} />
+              </g>
+            ))}
+            <circle cx="-14" cy="-26" r="3.5" fill={light} />
+            <circle cx="14" cy="-26" r="3.5" fill={detail} />
+          </g>
+        ))}
+        <Glow x={0} y={-48} r={7} fill={light} />
+        <path
+          d="M0-62L4-53L14-52L6-45L9-35L0-41L-9-35L-6-45L-14-52L-4-53Z"
+          fill={light}
+          stroke={ink}
+          strokeWidth="1.3"
+        />
+        {[-41, 33].map((x, i) => (
+          <g key={x} transform={`translate(${x} 47) scale(${i ? 1 : 0.78})`}>
+            <rect x="-13" y="-18" width="26" height="20" rx="1" fill={detail} />
+            <path d="M-14-19H14V-14H-14Z" fill={paper} />
+            <path d="M0 2V-18" stroke={light} strokeWidth="5" />
+            <path
+              fill="none"
+              stroke={light}
+              strokeWidth="2"
+              d="M0-18C-19-18-9-34 0-18C10-34 19-18 0-18"
+            />
+          </g>
+        ))}
+        <path
+          d="M-49 60H49L58 89H-58Z"
+          fill={accent}
+          stroke={light}
+          strokeWidth="1.5"
+        />
+        <path
+          d="M-50 61H50M-58 88H58"
+          stroke={light}
+          strokeWidth="5"
+          strokeLinecap="round"
+        />
+        <g fill={light}>
+          {[-35, -18, 0, 18, 35].map((x) => (
+            <Stars key={x} x={x} y={74} size={x ? 0.36 : 0.82} />
+          ))}
+        </g>
+        <g fill={light}>
+          <Stars x={-89} y={-23} size={0.96} />
+          <Stars x={89} y={-46} size={0.66} />
+          <Stars x={100} y={2} size={0.45} />
+        </g>
+      </g>
+    </>
+  );
+}
+
 const scenes = new Map<
   string,
   [string, string, (paint: Paint) => React.ReactNode]
@@ -930,6 +1182,10 @@ const scenes = new Map<
   [
     "Rosé Pine",
     ["Wild Rose", "A rose blooms among the pine needles.", WildRose],
+  ],
+  [
+    "Christmas Eve",
+    ["Snow Globe", "Soft snow settles on the gifts.", SnowGlobe],
   ],
   ["Nord", ["North Star", "Auroras drift over the ice.", Polaris]],
   ["Everforest", ["Pine Trails", "A quiet path through the firs.", Pines]],
@@ -973,6 +1229,7 @@ export function Pattern({
       >
         <Art
           cover={cover}
+          palette={palette}
           ink="currentColor"
           paper={background}
           accent={color("accent", 2)}

@@ -2,7 +2,7 @@
 
 [Back to the README](README.md) · [Open the live library](https://zicx.top/palette-library)
 
-[Catppuccin](#catppuccin) · [Everforest](#everforest) · [Kanagawa](#kanagawa) · [Nord](#nord) · [Rosé Pine](#rosé-pine) · [SpatialPaw](#spatialpaw) · [Tokyo Night](#tokyo-night)
+[Catppuccin](#catppuccin) · [Christmas Eve](#christmas-eve) · [Everforest](#everforest) · [Kanagawa](#kanagawa) · [Nord](#nord) · [Rosé Pine](#rosé-pine) · [SpatialPaw](#spatialpaw) · [Tokyo Night](#tokyo-night)
 
 ## Catppuccin
 
@@ -171,6 +171,36 @@ Frame the dark Base with Crust. Use Rosewater for the cursor and Blue for functi
 | Surface 0 | `#313244` | Cards |
 | Mantle | `#181825` | Sidebars |
 | Crust | `#11111B` | Outer frame |
+
+</details>
+
+## Christmas Eve
+
+![Christmas Eve](swatches/christmas-eve.svg)
+
+Pair Vanilla Snow with Mulled Wine for a Christmas card. Use Balsam Fir for branches, Holly Berry for ribbons and Candlelight for tiny points of light.
+
+[JSON](palettes/christmas-eve/christmas-eve.json) · [CSS](css/christmas-eve.css) · [SVG](swatches/christmas-eve.svg) · From Palette Library
+
+<details>
+<summary>Color values and uses</summary>
+
+| Color | Value | Use |
+| --- | --- | --- |
+| Mulled Wine | `#741E32` | Card background |
+| Holly Berry | `#E74540` | Ribbons and ornaments |
+| Gingerbread | `#C37946` | Warm shadows |
+| Candlelight | `#FFCA64` | Stars and fairy lights |
+| Vanilla Snow | `#FFF3D9` | Body text on dark backgrounds |
+| Mistletoe | `#A4C7A4` | Frosted leaves and quiet accents |
+| Blue Spruce | `#34866F` | Sunlit needles |
+| Balsam Fir | `#105446` | Evergreen branches and headings on cream |
+| Velvet | `#49162B` | Deep shadows |
+| Cranberry | `#AD2E42` | Buttons on cream |
+| Peppermint | `#F9AAA0` | Candy stripes and highlights |
+| Champagne | `#FFE2A3` | Soft reflections |
+| Frost | `#E0EBDA` | Light panels |
+| Midnight Pine | `#0C352F` | Text on pale greens |
 
 </details>
 
