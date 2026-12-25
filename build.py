@@ -86,7 +86,7 @@ def generate():
     yield "index.html", page
     yield "docs/index.html", page
     yield "docs/.nojekyll", ""
-    readme = ["# Palette Library", "", "Browse by color family and theme. Each theme can include variants from several sources.", ""]
+    readme = ["# Palette Library", "", "Color palettes I’ve picked up along the way 🎨", ""]
     readme += [
         "[Open the live library](https://cxzhou35.github.io/palette-library/) · "
         "[Collection skill](.agents/skills/collect-palette/SKILL.md)", "",

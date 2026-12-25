@@ -1,6 +1,6 @@
 # Palette Library
 
-Browse by color family and theme. Each theme can include variants from several sources.
+Color palettes I’ve picked up along the way 🎨
 
 [Open the live library](https://cxzhou35.github.io/palette-library/) · [Collection skill](.agents/skills/collect-palette/SKILL.md)
 
