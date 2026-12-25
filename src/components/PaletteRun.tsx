@@ -44,7 +44,7 @@ function Stone({ index, color, time, catX, position, pivot }: StoneProps) {
     hit < 0
       ? position
       : mix(catX + 21, trailX, smooth(clamp((caught - 0.23) / 0.77))) +
-        12 * arc(caught);
+        25 * arc(caught);
   const x = mix(liftX, pivot, smooth(flight));
   const y =
     mix(mix(52, trailY, caught) - 36 * arc(caught), 53, flight) -
@@ -94,7 +94,7 @@ function Stone({ index, color, time, catX, position, pivot }: StoneProps) {
         />
       </g>
       <Spark
-        x={catX + 40}
+        x={catX + 52}
         y={39 - 10 * caught}
         size={6 * arc(clamp(hit / 0.4))}
       />
@@ -112,7 +112,7 @@ function Scene({
   colors: string[];
 }) {
   const progress = clamp((time - runStart) / runLength);
-  const start = 44,
+  const start = 48,
     end = width - 87;
   const catX = mix(start, end, progress);
   const positions = stops.map((stop) => mix(start, end, stop) + 21);
@@ -164,8 +164,13 @@ function Scene({
           pivot={pivot}
         />
       ))}
-      <g transform={translate(catX, 43 - 3 * bounce)}>
-        <Kitten phase={phase} sit={sit} reach={reach} happy={time > 4.17} />
+      <g transform={translate(Math.round(catX), 60)}>
+        <Kitten
+          phase={phase}
+          sit={sit}
+          reach={reach}
+          blink={time > 4.26 && time < 4.42}
+        />
       </g>
       <circle
         cx={pivot}
