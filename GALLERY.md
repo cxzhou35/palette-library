@@ -2,7 +2,7 @@
 
 [Back to the README](README.md) · [Open the live library](https://zicx.top/palette-library)
 
-[Catppuccin](#catppuccin) · [Everforest](#everforest) · [Kanagawa](#kanagawa) · [Nord](#nord) · [SpatialPaw](#spatialpaw) · [Tokyo Night](#tokyo-night)
+[Catppuccin](#catppuccin) · [Everforest](#everforest) · [Kanagawa](#kanagawa) · [Nord](#nord) · [Rosé Pine](#rosé-pine) · [SpatialPaw](#spatialpaw) · [Tokyo Night](#tokyo-night)
 
 ## Catppuccin
 
@@ -626,6 +626,101 @@ Set Nord 4 on Nord 0 and use Nord 8 for links. Save the warmer Aurora accents fo
 | Nord 13 | `#EBCB8B` | Aurora · Warnings |
 | Nord 14 | `#A3BE8C` | Aurora · Success states |
 | Nord 15 | `#B48EAD` | Aurora · Numbers |
+
+</details>
+
+## Rosé Pine
+
+### Dawn
+
+![Dawn](swatches/rose-pine-dawn.svg)
+
+Pair Text with the warm Base. Use Pine for keywords and Rose for function calls.
+
+[JSON](palettes/rose-pine/dawn.json) · [CSS](css/rose-pine-dawn.css) · [SVG](swatches/rose-pine-dawn.svg) · From [Rosé Pine Dawn](https://rosepinetheme.com/palette/)
+
+<details>
+<summary>Color values and uses</summary>
+
+| Color | Value | Use |
+| --- | --- | --- |
+| Base | `#FAF4ED` | Editor background |
+| Text | `#464261` | Body text and identifiers |
+| Rose | `#D7827E` | Function calls |
+| Pine | `#286983` | Keywords and control flow |
+| Foam | `#56949F` | Type names and information |
+| Iris | `#907AA9` | Hints and escape sequences |
+| Gold | `#EA9D34` | Strings and warnings |
+| Love | `#B4637A` | Errors and deletions |
+| Surface | `#FFFAF3` | Floating panels |
+| Overlay | `#F2E9E1` | Active tabs and menu items |
+| Muted | `#9893A5` | Comments and line numbers |
+| Subtle | `#797593` | Labels and secondary text |
+| Highlight Low | `#F4EDE8` | Current line |
+| Highlight Med | `#DFDAD9` | Text selection |
+| Highlight High | `#CECACD` | Borders and dividers |
+
+</details>
+
+### Main
+
+![Main](swatches/rose-pine-main.svg)
+
+Set Text on Base and use Rose for function calls. Keep Gold for strings and warnings.
+
+[JSON](palettes/rose-pine/main.json) · [CSS](css/rose-pine-main.css) · [SVG](swatches/rose-pine-main.svg) · From [Rosé Pine](https://rosepinetheme.com/palette/)
+
+<details>
+<summary>Color values and uses</summary>
+
+| Color | Value | Use |
+| --- | --- | --- |
+| Base | `#191724` | Editor background |
+| Text | `#E0DEF4` | Body text and identifiers |
+| Rose | `#EBBCBA` | Function calls |
+| Pine | `#31748F` | Keywords and control flow |
+| Foam | `#9CCFD8` | Type names and information |
+| Iris | `#C4A7E7` | Hints and escape sequences |
+| Gold | `#F6C177` | Strings and warnings |
+| Love | `#EB6F92` | Errors and deletions |
+| Surface | `#1F1D2E` | Floating panels |
+| Overlay | `#26233A` | Active tabs and menu items |
+| Muted | `#6E6A86` | Comments and line numbers |
+| Subtle | `#908CAA` | Labels and secondary text |
+| Highlight Low | `#21202E` | Current line |
+| Highlight Med | `#403D52` | Text selection |
+| Highlight High | `#524F67` | Borders and dividers |
+
+</details>
+
+### Moon
+
+![Moon](swatches/rose-pine-moon.svg)
+
+Layer Surface over Base for floating panels. Use Foam for types and Iris for hints.
+
+[JSON](palettes/rose-pine/moon.json) · [CSS](css/rose-pine-moon.css) · [SVG](swatches/rose-pine-moon.svg) · From [Rosé Pine Moon](https://rosepinetheme.com/palette/)
+
+<details>
+<summary>Color values and uses</summary>
+
+| Color | Value | Use |
+| --- | --- | --- |
+| Base | `#232136` | Editor background |
+| Text | `#E0DEF4` | Body text and identifiers |
+| Rose | `#EA9A97` | Function calls |
+| Pine | `#3E8FB0` | Keywords and control flow |
+| Foam | `#9CCFD8` | Type names and information |
+| Iris | `#C4A7E7` | Hints and escape sequences |
+| Gold | `#F6C177` | Strings and warnings |
+| Love | `#EB6F92` | Errors and deletions |
+| Surface | `#2A273F` | Floating panels |
+| Overlay | `#393552` | Active tabs and menu items |
+| Muted | `#6E6A86` | Comments and line numbers |
+| Subtle | `#908CAA` | Labels and secondary text |
+| Highlight Low | `#2A283E` | Current line |
+| Highlight Med | `#44415A` | Text selection |
+| Highlight High | `#56526E` | Borders and dividers |
 
 </details>
 

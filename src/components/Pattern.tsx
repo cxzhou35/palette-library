@@ -295,6 +295,71 @@ function Orbit({ accent, detail, ink, paper }: Paint) {
   );
 }
 
+function WildRose({ ink, paper, accent, detail, light }: Paint) {
+  return (
+    <>
+      <circle cx="343" cy="114" r="103" fill={accent} opacity=".08" />
+      <path d="M230 32a31 31 0 1 0 34 40 33 33 0 0 1-34-40Z" fill={light} />
+      <g fill={ink}>
+        <Stars x={268} y={31} size={0.7} />
+        <Stars x={397} y={45} />
+        <Stars x={156} y={111} size={0.6} />
+      </g>
+      <g fill={detail}>
+        <path d="M465 210Q410 130 324 103Q401 138 449 210Z" />
+        {[
+          "translate(386 151) rotate(-101) scale(1.12)",
+          "translate(394 152) rotate(27)",
+          "translate(442 190) rotate(-76) scale(.82)",
+        ].map((transform) => (
+          <g key={transform} transform={transform}>
+            <path d="M-3 0 0-113 3 0Z" />
+            {Array.from({ length: 7 }, (_, i) => (
+              <path
+                key={i}
+                transform={`translate(0 ${-i * 13}) scale(${1 - i * 0.095})`}
+                d="M0 1Q-22 -9 -38 -41Q-14 -22 0 -7Q13 -26 33 -47Q23 -16 0 1Z"
+              />
+            ))}
+          </g>
+        ))}
+      </g>
+      <g transform="translate(333 95) rotate(-12)">
+        {[0, 72, 144, 216, 288].map((angle) => (
+          <g key={angle} transform={`rotate(${angle})`}>
+            <path
+              d="M0 3C-18 -10 -50 -49 -25 -61Q-11 -68 0 -57Q14 -68 26 -59C46 -43 16 -10 0 3Z"
+              fill={accent}
+              stroke={paper}
+              strokeWidth="2"
+            />
+            <path
+              d="M0 0Q-23 -21 -15 -37Q-7 -35 0 -24Q7 -36 17 -39Q18 -17 0 0Z"
+              fill={paper}
+              opacity=".19"
+            />
+          </g>
+        ))}
+        <circle r="18" fill={paper} />
+        {Array.from({ length: 10 }, (_, i) => (
+          <circle
+            key={i}
+            transform={`rotate(${i * 36})`}
+            cy="-13"
+            r="2.3"
+            fill={light}
+          />
+        ))}
+        <circle r="7" fill={light} />
+      </g>
+      <g fill={accent}>
+        <path d="M216 125Q193 134 188 114Q209 106 216 125M254 164Q246 183 222 179Q227 161 254 164" />
+        <circle cx="435" cy="53" r="4" />
+      </g>
+    </>
+  );
+}
+
 function Snow({ accent, ink, detail }: Paint) {
   return (
     <>
@@ -334,6 +399,10 @@ const scenes = new Map<
   string,
   [string, string, (paint: Paint) => React.ReactNode]
 >([
+  [
+    "Rosé Pine",
+    ["Wild Rose", "A rose blooms among the pine needles.", WildRose],
+  ],
   ["Nord", ["First Snow", "The peaks fade into the mist.", Snow]],
   ["Everforest", ["Pine Trails", "A quiet path through the firs.", Pines]],
   ["Catppuccin", ["Café Paws", "A kitten in a cup of foam.", Coffee]],

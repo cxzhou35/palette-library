@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 160" width="1120" height="160">
+<rect width="100%" height="100%" fill="white"/>
+<rect x="0.0" y="0" width="140.0" height="110" fill="#232136" fill-opacity="1"/>
+<text x="70.0" y="140" text-anchor="middle" fill="#1D2733" font-family="monospace" font-size="19">#232136</text>
+<rect x="140.0" y="0" width="140.0" height="110" fill="#E0DEF4" fill-opacity="1"/>
+<text x="210.0" y="140" text-anchor="middle" fill="#1D2733" font-family="monospace" font-size="19">#E0DEF4</text>
+<rect x="280.0" y="0" width="140.0" height="110" fill="#EA9A97" fill-opacity="1"/>
+<text x="350.0" y="140" text-anchor="middle" fill="#1D2733" font-family="monospace" font-size="19">#EA9A97</text>
+<rect x="420.0" y="0" width="140.0" height="110" fill="#3E8FB0" fill-opacity="1"/>
+<text x="490.0" y="140" text-anchor="middle" fill="#1D2733" font-family="monospace" font-size="19">#3E8FB0</text>
+<rect x="560.0" y="0" width="140.0" height="110" fill="#9CCFD8" fill-opacity="1"/>
+<text x="630.0" y="140" text-anchor="middle" fill="#1D2733" font-family="monospace" font-size="19">#9CCFD8</text>
+<rect x="700.0" y="0" width="140.0" height="110" fill="#C4A7E7" fill-opacity="1"/>
+<text x="770.0" y="140" text-anchor="middle" fill="#1D2733" font-family="monospace" font-size="19">#C4A7E7</text>
+<rect x="840.0" y="0" width="140.0" height="110" fill="#F6C177" fill-opacity="1"/>
+<text x="910.0" y="140" text-anchor="middle" fill="#1D2733" font-family="monospace" font-size="19">#F6C177</text>
+<rect x="980.0" y="0" width="140.0" height="110" fill="#EB6F92" fill-opacity="1"/>
+<text x="1050.0" y="140" text-anchor="middle" fill="#1D2733" font-family="monospace" font-size="19">#EB6F92</text>
+</svg>

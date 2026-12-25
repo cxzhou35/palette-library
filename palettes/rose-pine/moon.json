@@ -1,0 +1,107 @@
+{
+  "name": "Rosé Pine",
+  "subtitle": "Moon",
+  "origin": "Rosé Pine Moon",
+  "source": "https://rosepinetheme.com/palette/",
+  "tags": [
+    "Dark",
+    "Pastel",
+    "Editor Theme"
+  ],
+  "note": "Layer Surface over Base for floating panels. Use Foam for types and Iris for hints.",
+  "colors": [
+    {
+      "key": "selected",
+      "name": "Base",
+      "value": "#232136",
+      "role": "Editor background"
+    },
+    {
+      "key": "strong",
+      "name": "Text",
+      "value": "#E0DEF4",
+      "role": "Body text and identifiers"
+    },
+    {
+      "key": "accent",
+      "name": "Rose",
+      "value": "#EA9A97",
+      "role": "Function calls"
+    },
+    {
+      "key": "display",
+      "name": "Pine",
+      "value": "#3E8FB0",
+      "role": "Keywords and control flow"
+    },
+    {
+      "key": "foam",
+      "name": "Foam",
+      "value": "#9CCFD8",
+      "role": "Type names and information"
+    },
+    {
+      "key": "iris",
+      "name": "Iris",
+      "value": "#C4A7E7",
+      "role": "Hints and escape sequences"
+    },
+    {
+      "key": "gold",
+      "name": "Gold",
+      "value": "#F6C177",
+      "role": "Strings and warnings"
+    },
+    {
+      "key": "love",
+      "name": "Love",
+      "value": "#EB6F92",
+      "role": "Errors and deletions"
+    }
+  ],
+  "extras": [
+    {
+      "key": "surface",
+      "name": "Surface",
+      "value": "#2A273F",
+      "role": "Floating panels"
+    },
+    {
+      "key": "overlay",
+      "name": "Overlay",
+      "value": "#393552",
+      "role": "Active tabs and menu items"
+    },
+    {
+      "key": "muted",
+      "name": "Muted",
+      "value": "#6E6A86",
+      "role": "Comments and line numbers"
+    },
+    {
+      "key": "subtle",
+      "name": "Subtle",
+      "value": "#908CAA",
+      "role": "Labels and secondary text"
+    },
+    {
+      "key": "highlight-low",
+      "name": "Highlight Low",
+      "value": "#2A283E",
+      "role": "Current line"
+    },
+    {
+      "key": "highlight-med",
+      "name": "Highlight Med",
+      "value": "#44415A",
+      "role": "Text selection"
+    },
+    {
+      "key": "highlight-high",
+      "name": "Highlight High",
+      "value": "#56526E",
+      "role": "Borders and dividers"
+    }
+  ],
+  "id": "rose-pine-moon"
+}
