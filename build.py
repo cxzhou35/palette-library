@@ -1,4 +1,4 @@
-"""Build the React app, offline library, palette assets and README."""
+"""Build the React app, offline library, palette assets, README and gallery."""
 import argparse
 import subprocess
 import unicodedata
@@ -103,9 +103,44 @@ def generate():
     yield "index.html", page
     yield "docs/index.html", page
     yield "docs/.nojekyll", ""
+    names = dict.fromkeys(card["name"] for card in cards)
+    gallery = [
+        "# Palette gallery", "",
+        "[Back to the README](README.md) · [Open the live library](https://zicx.top/palette-library)", "",
+        " · ".join(f"[{name}](#{name.lower().replace(' ', '-')})" for name in names), "",
+    ]
+    previous_name = None
+    for card in cards:
+        slug = card["id"]
+        name = card["name"]
+        if name != previous_name:
+            gallery += [f"## {name}", ""]
+            previous_name = name
+        title = card.get("subtitle") or name
+        if card.get("subtitle"):
+            gallery += [f"### {title}", ""]
+        colors = card["colors"] + card.get("extras", [])
+        declarations = [f'  --{slug}-{c["key"]}: {css_value(c)};' for c in colors]
+        yield f"css/{slug}.css", "\n".join([":root {", *declarations, "}", ""])
+        yield f"swatches/{slug}.svg", preview(card["colors"])
+        links = [f"[JSON]({card_path(card).relative_to(ROOT).as_posix()})", f"[CSS](css/{slug}.css)", f"[SVG](swatches/{slug}.svg)"]
+        if card.get("source"):
+            origin = card.get("origin") or "Reference"
+            links.append(f'From [{origin}]({card["source"]})')
+        elif card.get("origin"):
+            links.append(f'From {card["origin"]}')
+        gallery += [f"![{title}](swatches/{slug}.svg)", "",
+                   card.get("note", ""), "", " · ".join(links), ""]
+        gallery += ["<details>", "<summary>Color values and uses</summary>", "", "| Color | Value | Use |", "| --- | --- | --- |"]
+        for c in colors:
+            gallery.append(f'| {c["name"]} | `{css_value(c)}` | {c.get("role", "")} |')
+        gallery += ["", "</details>", ""]
+    yield "GALLERY.md", "\n".join(gallery)
+
     readme = ["# Palette Library", "", "Color palettes I’ve picked up along the way 🎨", ""]
     readme += [
         "[Open the live library](https://zicx.top/palette-library) · "
+        "[Palette gallery](GALLERY.md) · "
         "[GitHub Pages mirror](https://cxzhou35.github.io/palette-library/) · "
         "[Collection skill](.agents/skills/collect-palette/SKILL.md)", "",
         "I keep this collection to learn how colors work together and to share what I find.", "",
@@ -121,34 +156,6 @@ def generate():
         "For use outside this checkout, install the [skill folder](.agents/skills/collect-palette/) "
         "under `~/.agents/skills/collect-palette/` and start a new Codex session. "
         "The optional image sampler uses Pillow. Keep private source material out of the public library.", "",
-    ]
-    previous_name = None
-    for card in cards:
-        slug = card["id"]
-        name = card["name"]
-        if name != previous_name:
-            readme += [f"## {name}", ""]
-            previous_name = name
-        title = card.get("subtitle") or name
-        if card.get("subtitle"):
-            readme += [f"### {title}", ""]
-        colors = card["colors"] + card.get("extras", [])
-        declarations = [f'  --{slug}-{c["key"]}: {css_value(c)};' for c in colors]
-        yield f"css/{slug}.css", "\n".join([":root {", *declarations, "}", ""])
-        yield f"swatches/{slug}.svg", preview(card["colors"])
-        links = [f"[JSON]({card_path(card).relative_to(ROOT).as_posix()})", f"[CSS](css/{slug}.css)", f"[SVG](swatches/{slug}.svg)"]
-        if card.get("source"):
-            origin = card.get("origin") or "Reference"
-            links.append(f'From [{origin}]({card["source"]})')
-        elif card.get("origin"):
-            links.append(f'From {card["origin"]}')
-        readme += [f"![{title}](swatches/{slug}.svg)", "",
-                   card.get("note", ""), "", " · ".join(links), ""]
-        readme += ["<details>", "<summary>Color values and uses</summary>", "", "| Color | Value | Use |", "| --- | --- | --- |"]
-        for c in colors:
-            readme.append(f'| {c["name"]} | `{css_value(c)}` | {c.get("role", "")} |')
-        readme += ["", "</details>", ""]
-    readme += [
         "## Explore the library", "",
         "Open [Palette Library on GitHub Pages](https://cxzhou35.github.io/palette-library/) "
         "or download [index.html](index.html) and open it in a browser. "
@@ -166,7 +173,7 @@ def generate():
         "| Styles and icons | Tailwind CSS 4, CSS and Lucide React | Keep the layout responsive and controls accessible by keyboard. |",
         "| Animation | [Motion for React](https://motion.dev/docs/react) (formerly Framer Motion) | Animate the cat collecting colors, palette changes and copy feedback. Respect reduced motion settings. |",
         "| Build | Vite 8 and vite-plugin-singlefile | Bundle scripts, styles and both fonts for offline use. |",
-        "| Data | JSON and Python 3 | Validate palettes and generate HTML, CSS variables, SVG swatches and this README. |",
+        "| Data | JSON and Python 3 | Validate palettes and generate HTML, CSS variables, SVG swatches, the gallery and this README. |",
         "| Hosting | Vercel and GitHub Pages | Publish the same static files from `docs/` on `main`. |", "",
         "### Development", "",
         "Use Node.js 22.13 or newer and Python 3. Run `npm ci` after cloning.", "",
@@ -175,7 +182,7 @@ def generate():
         "- `npm run build` type-checks the app and regenerates the library with `build.py`.",
         "- `npm run check` checks types and compares generated files with the working tree.",
         "- `npm run preview` serves the built site locally.", "",
-        "Edit the components in `src/`, the palettes in `palettes/` and the README text in `build.py`. "
+        "Edit the components in `src/`, the palettes in `palettes/` and the README and gallery templates in `build.py`. "
         "Commit the generated files with each change. The root `index.html` and `docs/index.html` are identical.", "",
         "### Deployment", "",
         "The standalone Vercel project `palette-library` publishes `docs/` from GitHub. "
@@ -189,7 +196,7 @@ def generate():
         "and use `palettes/<name>/<variant>.json`. Use lowercase ASCII paths with hyphens.",
         "3. Keep each `id` unique and stable for CSS variables and exports. Include attribution in `origin`, "
         "a public URL in `source` and searchable tags for style, lightness and source type.",
-        "4. Run `npm run build`, then `npm run check`. Commit the JSON together with the updated README, CSS, SVG, and HTML.", "",
+        "4. Run `npm run build`, then `npm run check`. Commit the JSON together with the updated `GALLERY.md`, CSS, SVG and HTML files.", "",
     ]
     readme += [
         "## License and attribution", "",
