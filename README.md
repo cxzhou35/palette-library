@@ -12,7 +12,7 @@ Open this repository in Codex and send a public URL, screenshot, or image with a
 
 > $collect-palette Add the colors from this image to my library.
 
-The skill checks the reference, organizes palettes by name and variant, skips exact duplicates, and builds the site. With write access it pushes the changes to `main` and verifies both published sites. An analysis-only request keeps the repository unchanged.
+The skill checks the reference, skips exact duplicates and designs a matching SVG illustration for each new palette. Variants share the illustration and render it in their own colors. With write access it pushes the changes to `main` and verifies both published sites. An analysis-only request keeps the repository unchanged.
 
 For use outside this checkout, install the [skill folder](.agents/skills/collect-palette/) under `~/.agents/skills/collect-palette/` and start a new Codex session. The optional image sampler uses Pillow. Keep private source material out of the public library.
 

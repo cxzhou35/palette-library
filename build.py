@@ -114,7 +114,8 @@ def generate():
         "Codex can select [`collect-palette`](.agents/skills/collect-palette/) automatically. "
         "To invoke it explicitly, try the following.", "",
         "> $collect-palette Add the colors from this image to my library.", "",
-        "The skill checks the reference, organizes palettes by name and variant, skips exact duplicates, and builds the site. "
+        "The skill checks the reference, skips exact duplicates and designs a matching SVG illustration for each new palette. "
+        "Variants share the illustration and render it in their own colors. "
         "With write access it pushes the changes to `main` and verifies both published sites. "
         "An analysis-only request keeps the repository unchanged.", "",
         "For use outside this checkout, install the [skill folder](.agents/skills/collect-palette/) "
