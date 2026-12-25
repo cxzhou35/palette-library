@@ -117,6 +117,14 @@ main {
   height: 38px;
   flex: none;
 }
+.logo svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.logo :is(use, circle) {
+  transition: fill 0.22s ease;
+}
 .btn {
   display: inline-flex;
   justify-content: center;
@@ -410,32 +418,24 @@ h1 span {
   margin-top: 7px;
 }
 .selectors {
-  display: grid;
+  display: flex;
   align-items: center;
-  grid-template-columns: minmax(0, 1fr) 42px minmax(0, 1fr);
+  justify-content: center;
   gap: 6px;
   margin-top: 12px;
 }
 .color-field {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   border: 1px solid #d1dee9;
   border-radius: 11px;
-  padding: 8px 12px 8px 8px;
+  padding: 8px 12px 8px 9px;
   font-size: 14px;
   font-weight: 700;
 }
 .color-field > * {
   pointer-events: none;
-}
-.color-field span {
-  margin-left: auto;
-  color: var(--dim);
-  font-weight: 500;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 .color-field i,
 .color-panel button {
@@ -443,8 +443,8 @@ h1 span {
   box-shadow: inset 0 0 0 1px #17283d1a;
 }
 .color-field i {
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
   flex: none;
 }
 .color-field[aria-expanded="true"] .ic {
@@ -460,14 +460,19 @@ h1 span {
 .color-field.over {
   box-shadow: 0 0 0 2px var(--blue);
 }
-#swap,
+.selectors button:not(.color-field),
 .color-panel button {
   display: grid;
   place-items: center;
   height: 42px;
 }
-#swap:hover {
+.selectors button:not(.color-field) {
+  width: 42px;
   border-radius: 50%;
+  color: var(--dim);
+}
+.selectors button:not(.color-field):hover {
+  color: var(--blue);
   background: #f1f6fb;
 }
 .color-panel {
@@ -477,7 +482,8 @@ h1 span {
   grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
   gap: 8px;
   padding: 12px;
-  margin-top: 8px;
+  max-width: 576px;
+  margin: 8px auto 0;
   border: 1px solid var(--line);
   border-radius: 12px;
 }
@@ -526,11 +532,6 @@ select {
 .extra code {
   margin-left: auto;
   font-size: 13px;
-}
-.extra small {
-  font-weight: 450;
-  display: block;
-  margin-top: 2px;
 }
 dialog {
   width: min(470px, 94vw);
@@ -809,16 +810,8 @@ dialog .tools {
     padding: 9px 6px;
     font-size: 13px;
   }
-  .color-field span {
-    display: none;
-  }
   .color-field .ic {
-    margin-left: auto;
     width: 14px;
-  }
-  .color-field i {
-    width: 24px;
-    height: 24px;
   }
 }
 @media (max-width: 600px) {
@@ -829,9 +822,6 @@ dialog .tools {
   }
   .swatch b {
     font-size: 13px;
-  }
-  .extra small {
-    font-size: 12px;
   }
   .meta {
     row-gap: 5px;

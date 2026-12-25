@@ -1,4 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  type CSSProperties,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { Download, Save, Plus } from "lucide-react";
 import { m, useReducedMotion } from "motion/react";
 import { GitHubMark } from "./components/GitHubMark";
@@ -6,10 +12,33 @@ import { Sidebar } from "./components/Sidebar";
 import { PaletteRun } from "./components/PaletteRun";
 import { PaletteView } from "./components/PaletteView";
 import { Dialog, type Modal } from "./components/Dialog";
-import { groupPalettes, merge, type Palette } from "./lib/palettes";
+import { groupPalettes, logoColors, merge, type Palette } from "./lib/palettes";
 import { copyText, readFiles, save } from "./lib/files";
+import logo from "./favicon.svg?raw";
 
-const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]')!.href;
+const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]')!;
+const mark = { __html: logo };
+
+function PaletteLogo({ palette }: { palette: Palette }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const svg = logo.replace(
+      "<svg ",
+      '<svg style="' + ref.current!.style.cssText + '" ',
+    );
+    icon.href = "data:image/svg+xml," + encodeURIComponent(svg);
+  }, [palette]);
+  return (
+    <span
+      className="logo"
+      ref={ref}
+      aria-hidden="true"
+      style={logoColors(palette) as CSSProperties}
+      dangerouslySetInnerHTML={mark}
+    />
+  );
+}
+
 export function App({ initial }: { initial: Palette[] }) {
   const [library, setLibrary] = useState(initial);
   const groups = useMemo(() => groupPalettes(library), [library]);
@@ -77,7 +106,7 @@ export function App({ initial }: { initial: Palette[] }) {
     <>
       <header>
         <div className="brand" lang="zh-Hans">
-          <img className="logo" src={icon} alt="" width="38" height="38" />
+          <PaletteLogo palette={current} />
           拾色
         </div>
         <div className="header-actions">

@@ -6,9 +6,9 @@
       C9 -28 9 -20 6 -14 Q3 -7 0 0Z"/>
   </defs>
   <g transform="translate(5.5 30.5)">
-    <use href="#feather" fill="#2B5383" transform="rotate(15)"/>
-    <use href="#feather" fill="#5082B6" transform="rotate(45)"/>
-    <use href="#feather" fill="#A9C6E3" transform="rotate(75)"/>
-    <circle r="3" fill="#2B5383"/>
+    <use href="#feather" fill="var(--back, #2B5383)" transform="rotate(15)"/>
+    <use href="#feather" fill="var(--middle, #5082B6)" transform="rotate(45)"/>
+    <use href="#feather" fill="var(--front, #A9C6E3)" transform="rotate(75)"/>
+    <circle r="3" fill="var(--pin, #2B5383)"/>
   </g>
 </svg>

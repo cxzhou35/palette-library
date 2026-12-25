@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeftRight, Check, ChevronDown } from "lucide-react";
+import { ArrowLeftRight, Check, ChevronDown, RotateCcw } from "lucide-react";
 import { lum, value, type Palette, type Color } from "../lib/palettes";
 import { Pattern } from "./Pattern";
 
@@ -28,8 +28,10 @@ export function Preview({
       solid.reduce((best, c) => (dir * lum(c) > dir * lum(best) ? c : best))
     );
   }
-  const [fg, setFg] = useState(() => pick("strong", -1));
-  const [bg, setBg] = useState(() => pick("selected", 1));
+  function defaults() {
+    return { fg: pick("strong", -1), bg: pick("selected", 1) };
+  }
+  const [{ fg, bg }, setPair] = useState(defaults);
   const [open, setOpen] = useState<Target | null>(null);
   const [over, setOver] = useState<Target | null>(null);
   const preview = useRef<HTMLElement>(null);
@@ -55,7 +57,7 @@ export function Preview({
     setOpen(null);
   }
   function choose(target: Target, color: Color) {
-    (target === "fg" ? setFg : setBg)(color);
+    setPair({ fg, bg, [target]: color });
     close();
     document.getElementById("demo")?.scrollIntoView({ block: "nearest" });
   }
@@ -85,7 +87,6 @@ export function Preview({
       >
         <i style={{ background: value(color) }} />
         {label}
-        <span>{color.name === label ? value(color) : color.name}</span>
         <ChevronDown className="ic" />
       </button>
     );
@@ -108,16 +109,27 @@ export function Preview({
           {field("fg", fg)}
           <button
             id="swap"
+            title="Swap colors"
             aria-label="Swap text and background colors"
             onClick={() => {
               setOpen(null);
-              setFg(bg);
-              setBg(fg);
+              setPair({ fg: bg, bg: fg });
             }}
           >
             <ArrowLeftRight className="ic" />
           </button>
           {field("bg", bg)}
+          <button
+            id="reset"
+            title="Reset colors"
+            aria-label="Reset text and background colors"
+            onClick={() => {
+              setOpen(null);
+              setPair(defaults());
+            }}
+          >
+            <RotateCcw className="ic" />
+          </button>
         </div>
         {open && (
           <div

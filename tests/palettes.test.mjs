@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
   normalize,
+  logoColors,
   merge,
   matches,
   lum,
@@ -86,4 +87,24 @@ test("luminance distinguishes black and white and CSS includes transparent suppo
   assert.equal(lum(black), 0);
   assert.equal(lum(white), 1);
   assert.ok(css(palette).includes("--ink-veil: rgba(171, 205, 239, 0.5);"));
+});
+
+test("the mark follows palette roles and also works with unlabelled imports", () => {
+  const palette = normalize({
+    name: "Sample",
+    colors: [
+      { key: "accent", value: "#224488" },
+      { key: "strong", value: "#EEEEDD" },
+      { key: "display", value: "#88CCAA" },
+      { key: "selected", value: "#101020" },
+    ],
+  });
+  assert.deepEqual(logoColors(palette), {
+    "--back": "#EEEEDD",
+    "--middle": "#224488",
+    "--front": "#88CCAA",
+    "--pin": "#101020",
+  });
+  const single = normalize({ name: "Ink", colors: ["#121234"] });
+  assert.ok(Object.values(logoColors(single)).every((c) => c === "#121234"));
 });

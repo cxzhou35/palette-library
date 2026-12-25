@@ -136,6 +136,29 @@ export function lum(c: Color) {
     .map((x) => (x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4));
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
+const featherKeys = new Map([
+  ["Catppuccin", ["accent", "display", "pink"]],
+  ["Everforest", ["bg5", "display", "accent"]],
+  ["Nord", ["nord10", "display", "accent"]],
+  ["Tokyo Night", ["display", "accent", "cyan"]],
+]);
+
+export function logoColors(p: Palette) {
+  const colors = p.colors.concat(p.extras);
+  const pin = p.colors.reduce((a, b) => (lum(a) <= lum(b) ? a : b));
+  const keys = featherKeys.get(p.name) ?? ["strong", "accent", "display"];
+  const [back, middle, front] = keys.map(
+    (key, i) =>
+      (colors.find((c) => c.key === key) ?? colors[i % colors.length]).value,
+  );
+  return {
+    "--back": back,
+    "--middle": middle,
+    "--front": front,
+    "--pin": pin.value,
+  };
+}
+
 export function merge(library: Palette[], raw: unknown[]) {
   const batch = raw.map(normalize);
   if (!batch.length) throw Error("No palettes found in this file.");

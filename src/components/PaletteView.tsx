@@ -160,10 +160,7 @@ export function PaletteView({ palette: p, variants, select, copy }: Props) {
                 onClick={() => copy(value(c))}
               >
                 <i style={{ background: value(c) }} />
-                <span>
-                  {c.name}
-                  {c.role && <small>{c.role}</small>}
-                </span>
+                <span>{c.name}</span>
                 <code>
                   {c.value}
                   {c.alpha != null && " / " + Math.round(c.alpha * 100) + "%"}
