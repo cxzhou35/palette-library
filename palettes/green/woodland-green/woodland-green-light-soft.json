@@ -1,0 +1,173 @@
+{
+  "id": "woodland-green-light-soft",
+  "family": "Green",
+  "name": "Woodland Green",
+  "origin": "Everforest Light Soft",
+  "source": "https://github.com/sainnhe/everforest/blob/master/autoload/everforest.vim",
+  "tags": [
+    "Light",
+    "Soft",
+    "Earthy"
+  ],
+  "note": "Separate the active line from the softer canvas with BG1. Use Yellow for types and Purple for numbers.",
+  "colors": [
+    {
+      "key": "selected",
+      "name": "Background",
+      "value": "#F3EAD3",
+      "role": "Editor background"
+    },
+    {
+      "key": "strong",
+      "name": "Foreground",
+      "value": "#5C6A72",
+      "role": "Body text"
+    },
+    {
+      "key": "accent",
+      "name": "Green",
+      "value": "#8DA101",
+      "role": "Functions"
+    },
+    {
+      "key": "display",
+      "name": "Aqua",
+      "value": "#35A77C",
+      "role": "Strings"
+    },
+    {
+      "key": "blue",
+      "name": "Blue",
+      "value": "#3A94C5",
+      "role": "Links"
+    },
+    {
+      "key": "purple",
+      "name": "Purple",
+      "value": "#DF69BA",
+      "role": "Numbers"
+    },
+    {
+      "key": "orange",
+      "name": "Orange",
+      "value": "#F57D26",
+      "role": "Operators"
+    },
+    {
+      "key": "red",
+      "name": "Red",
+      "value": "#F85552",
+      "role": "Errors"
+    }
+  ],
+  "extras": [
+    {
+      "key": "bg-dim",
+      "name": "BG Dim",
+      "value": "#E5DFC5",
+      "role": "Dimmed panels / Selected menu item"
+    },
+    {
+      "key": "bg1",
+      "name": "BG1",
+      "value": "#EAE4CA",
+      "role": "Active line"
+    },
+    {
+      "key": "bg3",
+      "name": "BG3",
+      "value": "#DDD8BE",
+      "role": "Raised controls"
+    },
+    {
+      "key": "bg4",
+      "name": "BG4",
+      "value": "#D8D3BA",
+      "role": "Dividers"
+    },
+    {
+      "key": "bg5",
+      "name": "BG5",
+      "value": "#B9C0AB",
+      "role": "Inactive boundaries"
+    },
+    {
+      "key": "bg-visual",
+      "name": "BG Visual",
+      "value": "#E1E4BD",
+      "role": "Visual selection"
+    },
+    {
+      "key": "bg-red",
+      "name": "BG Red",
+      "value": "#FADBD0",
+      "role": "Error background"
+    },
+    {
+      "key": "bg-yellow",
+      "name": "BG Yellow",
+      "value": "#F1E4C5",
+      "role": "Warning background"
+    },
+    {
+      "key": "bg-green",
+      "name": "BG Green",
+      "value": "#E5E6C5",
+      "role": "Added lines"
+    },
+    {
+      "key": "bg-blue",
+      "name": "BG Blue",
+      "value": "#E1E7DD",
+      "role": "Information background"
+    },
+    {
+      "key": "bg-purple",
+      "name": "BG Purple",
+      "value": "#F1DDD4",
+      "role": "Hint background"
+    },
+    {
+      "key": "yellow",
+      "name": "Yellow",
+      "value": "#DFA000",
+      "role": "Types"
+    },
+    {
+      "key": "grey0",
+      "name": "Grey0",
+      "value": "#A6B0A0",
+      "role": "Line numbers"
+    },
+    {
+      "key": "grey1",
+      "name": "Grey1",
+      "value": "#939F91",
+      "role": "Comments"
+    },
+    {
+      "key": "grey2",
+      "name": "Grey2",
+      "value": "#829181",
+      "role": "Secondary labels"
+    },
+    {
+      "key": "statusline1",
+      "name": "Status 1",
+      "value": "#93B259",
+      "role": "Normal status"
+    },
+    {
+      "key": "statusline2",
+      "name": "Status 2",
+      "value": "#708089",
+      "role": "Neutral status"
+    },
+    {
+      "key": "statusline3",
+      "name": "Status 3",
+      "value": "#E66868",
+      "role": "Alert status"
+    }
+  ]
+}

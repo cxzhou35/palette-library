@@ -1,0 +1,161 @@
+{
+  "id": "woodland-green-dark-hard",
+  "family": "Green",
+  "name": "Woodland Green",
+  "origin": "Everforest Dark Hard",
+  "source": "https://github.com/sainnhe/everforest/blob/master/autoload/everforest.vim",
+  "tags": [
+    "Dark",
+    "Hard",
+    "Earthy"
+  ],
+  "note": "Use the high-contrast canvas for dense code. Mark functions in Green and strings in Aqua.",
+  "colors": [
+    {
+      "key": "selected",
+      "name": "Background",
+      "value": "#272E33",
+      "role": "Editor background"
+    },
+    {
+      "key": "strong",
+      "name": "Foreground",
+      "value": "#D3C6AA",
+      "role": "Body text / Neutral status"
+    },
+    {
+      "key": "accent",
+      "name": "Green",
+      "value": "#A7C080",
+      "role": "Functions / Normal status"
+    },
+    {
+      "key": "display",
+      "name": "Aqua",
+      "value": "#83C092",
+      "role": "Strings"
+    },
+    {
+      "key": "blue",
+      "name": "Blue",
+      "value": "#7FBBB3",
+      "role": "Links"
+    },
+    {
+      "key": "purple",
+      "name": "Purple",
+      "value": "#D699B6",
+      "role": "Numbers"
+    },
+    {
+      "key": "orange",
+      "name": "Orange",
+      "value": "#E69875",
+      "role": "Operators"
+    },
+    {
+      "key": "red",
+      "name": "Red",
+      "value": "#E67E80",
+      "role": "Errors / Alert status"
+    }
+  ],
+  "extras": [
+    {
+      "key": "bg-dim",
+      "name": "BG Dim",
+      "value": "#1E2326",
+      "role": "Dimmed panels"
+    },
+    {
+      "key": "bg1",
+      "name": "BG1",
+      "value": "#2E383C",
+      "role": "Active line"
+    },
+    {
+      "key": "bg2",
+      "name": "BG2",
+      "value": "#374145",
+      "role": "Selected menu item"
+    },
+    {
+      "key": "bg3",
+      "name": "BG3",
+      "value": "#414B50",
+      "role": "Raised controls"
+    },
+    {
+      "key": "bg4",
+      "name": "BG4",
+      "value": "#495156",
+      "role": "Dividers"
+    },
+    {
+      "key": "bg5",
+      "name": "BG5",
+      "value": "#4F5B58",
+      "role": "Inactive boundaries"
+    },
+    {
+      "key": "bg-visual",
+      "name": "BG Visual",
+      "value": "#4C3743",
+      "role": "Visual selection"
+    },
+    {
+      "key": "bg-red",
+      "name": "BG Red",
+      "value": "#493B40",
+      "role": "Error background"
+    },
+    {
+      "key": "bg-yellow",
+      "name": "BG Yellow",
+      "value": "#45443C",
+      "role": "Warning background"
+    },
+    {
+      "key": "bg-green",
+      "name": "BG Green",
+      "value": "#3C4841",
+      "role": "Added lines"
+    },
+    {
+      "key": "bg-blue",
+      "name": "BG Blue",
+      "value": "#384B55",
+      "role": "Information background"
+    },
+    {
+      "key": "bg-purple",
+      "name": "BG Purple",
+      "value": "#463F48",
+      "role": "Hint background"
+    },
+    {
+      "key": "yellow",
+      "name": "Yellow",
+      "value": "#DBBC7F",
+      "role": "Types"
+    },
+    {
+      "key": "grey0",
+      "name": "Grey0",
+      "value": "#7A8478",
+      "role": "Line numbers"
+    },
+    {
+      "key": "grey1",
+      "name": "Grey1",
+      "value": "#859289",
+      "role": "Comments"
+    },
+    {
+      "key": "grey2",
+      "name": "Grey2",
+      "value": "#9DA9A0",
+      "role": "Secondary labels"
+    }
+  ]
+}

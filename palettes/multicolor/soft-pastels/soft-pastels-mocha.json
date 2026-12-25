@@ -1,0 +1,173 @@
+{
+  "id": "soft-pastels-mocha",
+  "family": "Multicolor",
+  "name": "Soft Pastels",
+  "origin": "Catppuccin Mocha",
+  "source": "https://catppuccin.com/palette/",
+  "tags": [
+    "Dark",
+    "Mocha",
+    "Pastel"
+  ],
+  "note": "Frame the dark Base with Crust. Use Rosewater for the cursor and Blue for functions.",
+  "colors": [
+    {
+      "key": "selected",
+      "name": "Base",
+      "value": "#1E1E2E",
+      "role": "Editor background"
+    },
+    {
+      "key": "strong",
+      "name": "Text",
+      "value": "#CDD6F4",
+      "role": "Body text"
+    },
+    {
+      "key": "display",
+      "name": "Mauve",
+      "value": "#CBA6F7",
+      "role": "Keywords"
+    },
+    {
+      "key": "accent",
+      "name": "Blue",
+      "value": "#89B4FA",
+      "role": "Links and functions"
+    },
+    {
+      "key": "teal",
+      "name": "Teal",
+      "value": "#94E2D5",
+      "role": "Hints"
+    },
+    {
+      "key": "green",
+      "name": "Green",
+      "value": "#A6E3A1",
+      "role": "Strings and success states"
+    },
+    {
+      "key": "peach",
+      "name": "Peach",
+      "value": "#FAB387",
+      "role": "Numbers"
+    },
+    {
+      "key": "pink",
+      "name": "Pink",
+      "value": "#F5C2E7",
+      "role": "Decorative details"
+    }
+  ],
+  "extras": [
+    {
+      "key": "rosewater",
+      "name": "Rosewater",
+      "value": "#F5E0DC",
+      "role": "Cursor"
+    },
+    {
+      "key": "flamingo",
+      "name": "Flamingo",
+      "value": "#F2CDCD",
+      "role": "Secondary highlights"
+    },
+    {
+      "key": "red",
+      "name": "Red",
+      "value": "#F38BA8",
+      "role": "Errors"
+    },
+    {
+      "key": "maroon",
+      "name": "Maroon",
+      "value": "#EBA0AC",
+      "role": "Deleted text"
+    },
+    {
+      "key": "yellow",
+      "name": "Yellow",
+      "value": "#F9E2AF",
+      "role": "Warnings"
+    },
+    {
+      "key": "sky",
+      "name": "Sky",
+      "value": "#89DCEB",
+      "role": "Informational badges"
+    },
+    {
+      "key": "sapphire",
+      "name": "Sapphire",
+      "value": "#74C7EC",
+      "role": "Operators"
+    },
+    {
+      "key": "lavender",
+      "name": "Lavender",
+      "value": "#B4BEFE",
+      "role": "Active borders"
+    },
+    {
+      "key": "subtext1",
+      "name": "Subtext 1",
+      "value": "#BAC2DE",
+      "role": "Secondary text"
+    },
+    {
+      "key": "subtext0",
+      "name": "Subtext 0",
+      "value": "#A6ADC8",
+      "role": "Captions"
+    },
+    {
+      "key": "overlay2",
+      "name": "Overlay 2",
+      "value": "#9399B2",
+      "role": "Inactive labels"
+    },
+    {
+      "key": "overlay1",
+      "name": "Overlay 1",
+      "value": "#7F849C",
+      "role": "Comments"
+    },
+    {
+      "key": "overlay0",
+      "name": "Overlay 0",
+      "value": "#6C7086",
+      "role": "Disabled controls"
+    },
+    {
+      "key": "surface2",
+      "name": "Surface 2",
+      "value": "#585B70",
+      "role": "Selection"
+    },
+    {
+      "key": "surface1",
+      "name": "Surface 1",
+      "value": "#45475A",
+      "role": "Raised controls"
+    },
+    {
+      "key": "surface0",
+      "name": "Surface 0",
+      "value": "#313244",
+      "role": "Cards"
+    },
+    {
+      "key": "mantle",
+      "name": "Mantle",
+      "value": "#181825",
+      "role": "Sidebars"
+    },
+    {
+      "key": "crust",
+      "name": "Crust",
+      "value": "#11111B",
+      "role": "Outer frame"
+    }
+  ]
+}

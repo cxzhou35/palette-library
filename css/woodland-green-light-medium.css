@@ -1,0 +1,28 @@
+:root {
+  --woodland-green-light-medium-selected: #FDF6E3;
+  --woodland-green-light-medium-strong: #5C6A72;
+  --woodland-green-light-medium-accent: #8DA101;
+  --woodland-green-light-medium-display: #35A77C;
+  --woodland-green-light-medium-blue: #3A94C5;
+  --woodland-green-light-medium-purple: #DF69BA;
+  --woodland-green-light-medium-orange: #F57D26;
+  --woodland-green-light-medium-red: #F85552;
+  --woodland-green-light-medium-bg-dim: #EFEBD4;
+  --woodland-green-light-medium-bg1: #F4F0D9;
+  --woodland-green-light-medium-bg3: #E6E2CC;
+  --woodland-green-light-medium-bg4: #E0DCC7;
+  --woodland-green-light-medium-bg5: #BDC3AF;
+  --woodland-green-light-medium-bg-visual: #EAEDC8;
+  --woodland-green-light-medium-bg-red: #FDE3DA;
+  --woodland-green-light-medium-bg-yellow: #FAEDCD;
+  --woodland-green-light-medium-bg-green: #F0F1D2;
+  --woodland-green-light-medium-bg-blue: #E9F0E9;
+  --woodland-green-light-medium-bg-purple: #FAE8E2;
+  --woodland-green-light-medium-yellow: #DFA000;
+  --woodland-green-light-medium-grey0: #A6B0A0;
+  --woodland-green-light-medium-grey1: #939F91;
+  --woodland-green-light-medium-grey2: #829181;
+  --woodland-green-light-medium-statusline1: #93B259;
+  --woodland-green-light-medium-statusline2: #708089;
+  --woodland-green-light-medium-statusline3: #E66868;
+}

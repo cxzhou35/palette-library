@@ -1,0 +1,173 @@
+{
+  "id": "soft-pastels-latte",
+  "family": "Multicolor",
+  "name": "Soft Pastels",
+  "origin": "Catppuccin Latte",
+  "source": "https://catppuccin.com/palette/",
+  "tags": [
+    "Light",
+    "Latte",
+    "Pastel"
+  ],
+  "note": "Set Text on Base for a light canvas. Use Blue for links and Mauve for keywords.",
+  "colors": [
+    {
+      "key": "selected",
+      "name": "Base",
+      "value": "#EFF1F5",
+      "role": "Editor background"
+    },
+    {
+      "key": "strong",
+      "name": "Text",
+      "value": "#4C4F69",
+      "role": "Body text"
+    },
+    {
+      "key": "display",
+      "name": "Mauve",
+      "value": "#8839EF",
+      "role": "Keywords"
+    },
+    {
+      "key": "accent",
+      "name": "Blue",
+      "value": "#1E66F5",
+      "role": "Links and functions"
+    },
+    {
+      "key": "teal",
+      "name": "Teal",
+      "value": "#179299",
+      "role": "Hints"
+    },
+    {
+      "key": "green",
+      "name": "Green",
+      "value": "#40A02B",
+      "role": "Strings and success states"
+    },
+    {
+      "key": "peach",
+      "name": "Peach",
+      "value": "#FE640B",
+      "role": "Numbers"
+    },
+    {
+      "key": "pink",
+      "name": "Pink",
+      "value": "#EA76CB",
+      "role": "Decorative details"
+    }
+  ],
+  "extras": [
+    {
+      "key": "rosewater",
+      "name": "Rosewater",
+      "value": "#DC8A78",
+      "role": "Cursor"
+    },
+    {
+      "key": "flamingo",
+      "name": "Flamingo",
+      "value": "#DD7878",
+      "role": "Secondary highlights"
+    },
+    {
+      "key": "red",
+      "name": "Red",
+      "value": "#D20F39",
+      "role": "Errors"
+    },
+    {
+      "key": "maroon",
+      "name": "Maroon",
+      "value": "#E64553",
+      "role": "Deleted text"
+    },
+    {
+      "key": "yellow",
+      "name": "Yellow",
+      "value": "#DF8E1D",
+      "role": "Warnings"
+    },
+    {
+      "key": "sky",
+      "name": "Sky",
+      "value": "#04A5E5",
+      "role": "Informational badges"
+    },
+    {
+      "key": "sapphire",
+      "name": "Sapphire",
+      "value": "#209FB5",
+      "role": "Operators"
+    },
+    {
+      "key": "lavender",
+      "name": "Lavender",
+      "value": "#7287FD",
+      "role": "Active borders"
+    },
+    {
+      "key": "subtext1",
+      "name": "Subtext 1",
+      "value": "#5C5F77",
+      "role": "Secondary text"
+    },
+    {
+      "key": "subtext0",
+      "name": "Subtext 0",
+      "value": "#6C6F85",
+      "role": "Captions"
+    },
+    {
+      "key": "overlay2",
+      "name": "Overlay 2",
+      "value": "#7C7F93",
+      "role": "Inactive labels"
+    },
+    {
+      "key": "overlay1",
+      "name": "Overlay 1",
+      "value": "#8C8FA1",
+      "role": "Comments"
+    },
+    {
+      "key": "overlay0",
+      "name": "Overlay 0",
+      "value": "#9CA0B0",
+      "role": "Disabled controls"
+    },
+    {
+      "key": "surface2",
+      "name": "Surface 2",
+      "value": "#ACB0BE",
+      "role": "Selection"
+    },
+    {
+      "key": "surface1",
+      "name": "Surface 1",
+      "value": "#BCC0CC",
+      "role": "Raised controls"
+    },
+    {
+      "key": "surface0",
+      "name": "Surface 0",
+      "value": "#CCD0DA",
+      "role": "Cards"
+    },
+    {
+      "key": "mantle",
+      "name": "Mantle",
+      "value": "#E6E9EF",
+      "role": "Sidebars"
+    },
+    {
+      "key": "crust",
+      "name": "Crust",
+      "value": "#DCE0E8",
+      "role": "Outer frame"
+    }
+  ]
+}

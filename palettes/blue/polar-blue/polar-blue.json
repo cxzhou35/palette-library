@@ -1,0 +1,113 @@
+{
+  "id": "polar-blue",
+  "family": "Blue",
+  "name": "Polar Blue",
+  "origin": "Nord",
+  "source": "https://www.nordtheme.com/docs/colors-and-palettes",
+  "tags": [
+    "Cool",
+    "Dark",
+    "Arctic"
+  ],
+  "note": "Set Nord 4 on Nord 0 and use Nord 8 for links. Save the warmer Aurora accents for feedback and warnings.",
+  "colors": [
+    {
+      "key": "selected",
+      "name": "Nord 0",
+      "value": "#2E3440",
+      "role": "Polar Night · Editor background"
+    },
+    {
+      "key": "nord1",
+      "name": "Nord 1",
+      "value": "#3B4252",
+      "role": "Polar Night · Raised panels"
+    },
+    {
+      "key": "nord3",
+      "name": "Nord 3",
+      "value": "#4C566A",
+      "role": "Polar Night · Dividers"
+    },
+    {
+      "key": "strong",
+      "name": "Nord 4",
+      "value": "#D8DEE9",
+      "role": "Snow Storm · Body text"
+    },
+    {
+      "key": "nord7",
+      "name": "Nord 7",
+      "value": "#8FBCBB",
+      "role": "Frost · Secondary accents"
+    },
+    {
+      "key": "accent",
+      "name": "Nord 8",
+      "value": "#88C0D0",
+      "role": "Frost · Links and focus"
+    },
+    {
+      "key": "display",
+      "name": "Nord 9",
+      "value": "#81A1C1",
+      "role": "Frost · Keywords"
+    },
+    {
+      "key": "nord10",
+      "name": "Nord 10",
+      "value": "#5E81AC",
+      "role": "Frost · Functions"
+    }
+  ],
+  "extras": [
+    {
+      "key": "nord2",
+      "name": "Nord 2",
+      "value": "#434C5E",
+      "role": "Polar Night · Selection"
+    },
+    {
+      "key": "nord5",
+      "name": "Nord 5",
+      "value": "#E5E9F0",
+      "role": "Snow Storm · Secondary headings"
+    },
+    {
+      "key": "nord6",
+      "name": "Nord 6",
+      "value": "#ECEFF4",
+      "role": "Snow Storm · Headings"
+    },
+    {
+      "key": "nord11",
+      "name": "Nord 11",
+      "value": "#BF616A",
+      "role": "Aurora · Errors"
+    },
+    {
+      "key": "nord12",
+      "name": "Nord 12",
+      "value": "#D08770",
+      "role": "Aurora · Advanced warnings"
+    },
+    {
+      "key": "nord13",
+      "name": "Nord 13",
+      "value": "#EBCB8B",
+      "role": "Aurora · Warnings"
+    },
+    {
+      "key": "nord14",
+      "name": "Nord 14",
+      "value": "#A3BE8C",
+      "role": "Aurora · Success states"
+    },
+    {
+      "key": "nord15",
+      "name": "Nord 15",
+      "value": "#B48EAD",
+      "role": "Aurora · Numbers"
+    }
+  ]
+}
