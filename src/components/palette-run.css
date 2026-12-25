@@ -2,33 +2,11 @@ header {
   position: relative;
 }
 .palette-run {
-  position: relative;
+  pointer-events: none;
   flex: 1 1 0;
   min-width: 0;
   height: 72px;
   margin-right: clamp(16px, 3vw, 52px);
-  border-radius: 12px;
-}
-.cat-play {
-  position: absolute;
-  top: 50%;
-  right: 164px;
-  transform: translateY(-50%);
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  color: var(--blue);
-  background: #f5f8fb;
-  border: 1px solid #d5e0eb;
-  border-radius: 50%;
-}
-.cat-play svg {
-  margin-left: 2px;
-}
-.palette-run:is(:hover, :focus-visible) .cat-play {
-  background: #e2edf8;
-  border-color: #8ebade;
 }
 .palette-run > svg {
   display: block;
@@ -36,9 +14,6 @@ header {
   height: 100%;
 }
 @media (max-width: 760px) {
-  .cat-play {
-    right: 130px;
-  }
   header .header-actions {
     flex: 1;
     margin-left: 18px;

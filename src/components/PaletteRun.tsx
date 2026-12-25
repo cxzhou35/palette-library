@@ -1,11 +1,12 @@
 import { useLayoutEffect, useRef, useState } from "react";
-import { Play } from "lucide-react";
 import { animate, useReducedMotion } from "motion/react";
 import { type Palette } from "../lib/palettes";
 import { Kitten } from "./Kitten";
 import "./palette-run.css";
 
 const duration = 4.85;
+const cycle = duration + 1.55;
+const fade = 0.2;
 const runStart = 0.24;
 const runLength = 3.07;
 const stops = [0.16, 0.47, 0.78];
@@ -128,7 +129,11 @@ function Scene({
   const finish = clamp((time - 4.22) / 0.46);
   const stepCount = Math.ceil((end - start) / 39);
   return (
-    <svg viewBox={"0 0 " + width + " 72"} aria-hidden="true">
+    <svg
+      viewBox={"0 0 " + width + " 72"}
+      aria-hidden="true"
+      opacity={clamp(Math.min(time, cycle - time) / fade)}
+    >
       {Array.from({ length: stepCount }, (_, i) => {
         const x = start + ((i + 0.5) * (end - start)) / stepCount;
         const age = catX - x;
@@ -192,43 +197,32 @@ function Scene({
 }
 
 export function PaletteRun({ palette }: { palette: Palette }) {
-  const ref = useRef<HTMLButtonElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const [width, setWidth] = useState(0);
-  const [time, setTime] = useState(reduced ? duration : 0);
-  const [replay, setReplay] = useState(0);
-  const requested = useRef(false);
-  const finished = time >= duration;
+  const [time, setTime] = useState(0);
   useLayoutEffect(() => {
-    const button = ref.current!;
+    const track = ref.current!;
     function measure() {
-      setWidth(Math.round((button.clientWidth * 72) / button.clientHeight));
+      setWidth(Math.round((track.clientWidth * 72) / track.clientHeight));
     }
     measure();
     const observer = new ResizeObserver(measure);
-    observer.observe(button);
+    observer.observe(track);
     return () => observer.disconnect();
   }, []);
   useLayoutEffect(() => {
-    // A deliberate click opts into this run only, even with reduced motion.
-    const manual = requested.current;
-    requested.current = false;
-    if (reduced && !manual) {
-      setTime(duration);
-      return;
-    }
     setTime(0);
-    const controls = animate(0, duration, {
-      duration,
+    // Keep the finished palette on screen before fading back to the first frame.
+    const controls = animate(0, cycle, {
+      duration: reduced ? cycle * 1.5 : cycle,
+      repeat: Infinity,
       ease: "linear",
       autoplay: false,
       onUpdate: setTime,
-      onComplete: () => setTime(duration),
     });
-    // A background tab or an offscreen header must not use up the single run.
     let inView = false;
     function updatePlayback() {
-      if (controls.state === "finished") return;
       if (inView && !document.hidden) controls.play();
       else controls.pause();
     }
@@ -246,7 +240,7 @@ export function PaletteRun({ palette }: { palette: Palette }) {
       observer.disconnect();
       controls.stop();
     };
-  }, [palette.id, replay, reduced]);
+  }, [palette.id, reduced]);
   const colors = ["strong", "accent", "display"].map(
     (key, i) =>
       (
@@ -255,23 +249,8 @@ export function PaletteRun({ palette }: { palette: Palette }) {
       ).value,
   );
   return (
-    <button
-      type="button"
-      className="palette-run"
-      ref={ref}
-      aria-label="Play the cat collecting colors"
-      title={finished ? "Play animation" : "Restart animation"}
-      onClick={() => {
-        requested.current = true;
-        setReplay((n) => n + 1);
-      }}
-    >
+    <div className="palette-run" ref={ref} aria-hidden="true">
       {width > 0 && <Scene colors={colors} width={width} time={time} />}
-      {finished && (
-        <span className="cat-play" aria-hidden="true">
-          <Play size={14} fill="currentColor" />
-        </span>
-      )}
-    </button>
+    </div>
   );
 }
