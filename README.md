@@ -4,6 +4,8 @@ Color palettes I’ve picked up along the way 🎨
 
 [Open the live library](https://cxzhou35.github.io/palette-library/) · [Collection skill](.agents/skills/collect-palette/SKILL.md)
 
+I keep this collection to learn how colors work together and to share what I find.
+
 ## Collect with Codex
 
 Open this repository in Codex and send a public URL, screenshot, or image with a request to collect its palette. Codex can select [`collect-palette`](.agents/skills/collect-palette/) automatically. To invoke it explicitly, try the following.
@@ -60,3 +62,11 @@ The 拾色 wordmark uses two glyphs from [LXGW WenKai Medium 1.530](https://gith
 2. Store the file under `palettes/<family>/<theme>/<id>.json`. Use lowercase names with hyphens for paths. Choose a unique ID and match the filename to it.
 3. Keep variants together under the same family and theme. Record the project in `origin` and its URL in `source`.
 4. Run `python3 build.py`, then `python3 build.py --check`. Commit the JSON together with the updated README, CSS, SVG, and HTML.
+
+## License and attribution
+
+The [MIT License](LICENSE) covers all original work in this repository. You may use, modify, and redistribute it, including commercially, under the terms of that license.
+
+Third-party materials retain their own licenses. The [LXGW WenKai font](src/fonts/OFL.txt) is licensed under the SIL Open Font License. The GitHub mark comes from [Octicons](https://github.com/primer/octicons) and its MIT notice is embedded in the HTML.
+
+If you have a concern about attribution or permission to use your work, please [open an issue](https://github.com/cxzhou35/palette-library/issues) with a link to the item and the original source so I can review it.
