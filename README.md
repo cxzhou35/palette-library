@@ -52,6 +52,8 @@ Open [Palette Library on GitHub Pages](https://cxzhou35.github.io/palette-librar
 
 GitHub Pages serves `main` → `/docs`. The page includes the palette values, usage notes, and sources. Only place material intended for public viewing in the published page.
 
+The 拾色 wordmark uses two glyphs from [LXGW WenKai Medium 1.530](https://github.com/lxgw/LxgwWenKai/releases/tag/v1.530) under the [SIL Open Font License](src/fonts/OFL.txt).
+
 ## Add a palette manually
 
 1. Use [Ice Blue](palettes/blue/ice-blue/ice-blue.json) as a template. Write labels, tags, and usage notes in English.

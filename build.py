@@ -77,6 +77,10 @@ def generate():
     data = json.dumps(cards, ensure_ascii=False).replace("<", r"\u003c")
     icon = (ROOT / "src/favicon.svg").read_bytes()
     page = template.replace("__FAVICON__", b64encode(icon).decode("ascii"))
+    fonts = ROOT / "src/fonts"
+    font = b64encode((fonts / "lxgw-wenkai-medium.woff").read_bytes()).decode("ascii")
+    license_text = (fonts / "OFL.txt").read_text(encoding="utf-8")
+    page = page.replace("__WORDMARK_FONT__", font).replace("__FONT_LICENSE__", license_text)
     page = page.replace("__PALETTES__", data)
     yield "docs/favicon.svg", icon.decode("utf-8")
     yield "index.html", page
@@ -133,6 +137,8 @@ def generate():
         "Saving in the browser downloads a copy. To update GitHub, commit the palette data and generated files.", "",
         "GitHub Pages serves `main` → `/docs`. The page includes the palette values, usage notes, and sources. "
         "Only place material intended for public viewing in the published page.", "",
+        "The 拾色 wordmark uses two glyphs from [LXGW WenKai Medium 1.530](https://github.com/lxgw/LxgwWenKai/releases/tag/v1.530) "
+        "under the [SIL Open Font License](src/fonts/OFL.txt).", "",
         "## Add a palette manually", "",
         "1. Use [Ice Blue](palettes/blue/ice-blue/ice-blue.json) as a template. Write labels, tags, and usage notes in English.",
         "2. Store the file under `palettes/<family>/<theme>/<id>.json`. Use lowercase names with hyphens for paths. "
