@@ -182,11 +182,21 @@ aside h2 {
   line-height: 1.35;
 }
 aside h2 a {
-  justify-content: center;
+  margin: -4px -6px;
+  padding: 4px 6px;
+  color: inherit;
+  border-radius: 7px;
+  transition: background-color 150ms ease;
+}
+aside h2 a:hover {
+  background: #eaf1f8;
+  text-decoration: none;
 }
 aside h2 .ic {
   width: 1em;
   height: 1em;
+  color: var(--dim);
+  stroke-width: 2;
 }
 small {
   color: var(--dim);

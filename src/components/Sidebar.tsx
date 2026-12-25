@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ChevronDown, Images, Search } from "lucide-react";
+import { ChevronDown, Library, Search } from "lucide-react";
 import { matches, value, variantLabel, type Palette } from "../lib/palettes";
 
 export function ColorStrip({ palette: p }: { palette: Palette }) {
@@ -84,7 +84,7 @@ export function Sidebar({ groups, current, select }: Props) {
     <aside>
       <h2>
         <a href="#gallery">
-          <Images className="ic" aria-hidden="true" />
+          <Library className="ic" aria-hidden="true" />
           Gallery
         </a>
       </h2>
