@@ -4,16 +4,16 @@ import { type Palette } from "../lib/palettes";
 import { Kitten } from "./Kitten";
 import "./palette-run.css";
 
-const duration = 4.85;
-const cycle = duration + 1.55;
+import { Satchel } from "./Satchel";
+import {
+  arc,
+  clamp,
+  cycle,
+  journey,
+  stonePose,
+  type Journey,
+} from "../lib/kittenMotion";
 const fade = 0.2;
-const runStart = 0.24;
-const runLength = 3.07;
-const stops = [0.16, 0.47, 0.78];
-const clamp = (t: number) => Math.max(0, Math.min(1, t));
-const mix = (a: number, b: number, t: number) => a + (b - a) * t;
-const arc = (t: number) => 4 * t * (1 - t);
-const smooth = (t: number) => t * t * (3 - 2 * t);
 const translate = (x: number, y: number) => "translate(" + x + " " + y + ")";
 
 function Spark({ x, y, size }: { x: number; y: number; size: number }) {
@@ -26,48 +26,30 @@ function Spark({ x, y, size }: { x: number; y: number; size: number }) {
   );
 }
 
-interface StoneProps {
+function Stone({
+  scene,
+  index,
+  color,
+}: {
+  scene: Journey;
   index: number;
   color: string;
-  time: number;
-  catX: number;
-  position: number;
-  pivot: number;
-}
-function Stone({ index, color, time, catX, position, pivot }: StoneProps) {
-  const hit = time - runStart - runLength * stops[index];
-  const caught = clamp(hit / 0.62);
-  const flight = clamp((time - 3.29 - index * 0.18) / 0.78);
-  const unfold = smooth(clamp((flight - 0.67) / 0.33));
-  // Each pebble vaults over the kitten, trails its tail, then fans out around one pin.
-  const trailX = Math.max(11, catX - 83) + index * 18;
-  const trailY = 39 + 2 * Math.sin(time * 9 - index * 1.4);
-  const liftX =
-    hit < 0
-      ? position
-      : mix(catX + 21, trailX, smooth(clamp((caught - 0.23) / 0.77))) +
-        25 * arc(caught);
-  const x = mix(liftX, pivot, smooth(flight));
-  const y =
-    mix(mix(52, trailY, caught) - 36 * arc(caught), 53, flight) -
-    35 * arc(flight);
-  const tilt = mix(
-    -15 + 20 * Math.sin(index + time * 4) * caught,
-    [-9, 32, 73][index],
-    unfold,
-  );
+}) {
+  const pose = stonePose(scene, index);
+  if (!pose) return null;
+  const { x, y, angle, scale, glint, unfold, shadow } = pose;
   const height = 13 + 26 * unfold;
   return (
     <>
       <ellipse
-        cx={position}
+        cx={scene.positions[index]}
         cy="60"
         rx="11"
         ry="1.7"
         fill="#233D5A"
-        opacity={0.12 * (1 - caught)}
+        opacity={0.12 * shadow}
       />
-      <g transform={translate(x, y) + " rotate(" + tilt + ")"}>
+      <g transform={`${translate(x, y)} rotate(${angle}) scale(${scale})`}>
         <rect
           x="-8"
           y={6.5 - height}
@@ -95,11 +77,7 @@ function Stone({ index, color, time, catX, position, pivot }: StoneProps) {
           fill="none"
         />
       </g>
-      <Spark
-        x={catX + 52}
-        y={39 - 10 * caught}
-        size={6 * arc(clamp(hit / 0.4))}
-      />
+      <Spark x={x + 10} y={y - 9} size={5 * glint} />
     </>
   );
 }
@@ -113,20 +91,16 @@ function Scene({
   time: number;
   colors: string[];
 }) {
-  const progress = clamp((time - runStart) / runLength);
+  const scene = journey(width, time);
+  const { catX, bounce, pivot, finish } = scene;
+  const stones = colors.map((color, i) => (
+    <Stone key={i} scene={scene} index={i} color={color} />
+  ));
+  // The stones rise behind the ears after clearing the bag opening.
+  const behind = (i: number) =>
+    scene.unpack[i] > 0.22 && scene.unpack[i] < 0.66;
   const start = 48,
     end = width - 87;
-  const catX = mix(start, end, progress);
-  const positions = stops.map((stop) => mix(start, end, stop) + 21);
-  const sit = smooth(clamp((time - 3.28) / 0.4));
-  const phase =
-    progress * Math.PI * 2 * Math.max(4, Math.round((end - start) / 76));
-  const bounce = Math.sin(phase) ** 2 * (1 - sit);
-  const reach = Math.max(
-    ...stops.map((stop) => arc(clamp((progress - stop + 0.045) / 0.085))),
-  );
-  const pivot = end + 42;
-  const finish = clamp((time - 4.22) / 0.46);
   const stepCount = Math.ceil((end - start) / 39);
   return (
     <svg
@@ -159,29 +133,17 @@ function Scene({
         fill="#233D5A"
         opacity=".12"
       />
-      {colors.map((color, i) => (
-        <Stone
-          key={i}
-          color={color}
-          index={i}
-          time={time}
-          catX={catX}
-          position={positions[i]}
-          pivot={pivot}
-        />
-      ))}
-      <g transform={translate(Math.round(catX), 60)}>
-        <Kitten
-          phase={phase}
-          sit={sit}
-          reach={reach}
-          blink={time > 4.26 && time < 4.42}
-        />
+      {stones.filter((_, i) => behind(i))}
+      <g transform={translate(catX, 60)}>
+        <Kitten scene={scene} />
       </g>
+      <Satchel scene={scene} colors={colors} />
+      {stones.filter((_, i) => !behind(i))}
+      <Satchel scene={scene} colors={colors} front />
       <circle
         cx={pivot}
         cy="53"
-        r={3.3 * smooth(clamp(finish * 2))}
+        r={3.3 * clamp(finish * 2)}
         fill="white"
         stroke="#213B5A"
         strokeOpacity=".15"

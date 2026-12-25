@@ -1,3 +1,4 @@
+import type { Journey } from "../lib/kittenMotion";
 // Coordinates are sprite pixels. The paws land on row 30, independently of the
 // shoulder bounce. Rasterize each pose once and reuse the resulting SVG paths.
 const colors = {
@@ -54,7 +55,16 @@ const face = [
   "fffmmmoooo",
 ];
 const mix = (x: number, y: number, t: number) => x + (y - x) * t;
-function drawPose(frame: number, sit: number, reach: number, blink = false) {
+function drawPose(
+  frame: number,
+  sit: number,
+  reach: number,
+  blink: boolean,
+  pawX: number,
+  pawY: number,
+  nod: number,
+  swish: number,
+) {
   const stride = (frame * Math.PI) / 4;
   const lift = Math.round((1 - sit) * Math.sin(stride) ** 2 * 2);
   const pixels = new Map<number, Ink>();
@@ -79,9 +89,12 @@ function drawPose(frame: number, sit: number, reach: number, blink = false) {
   }
   function leg(isFront: boolean, near: boolean) {
     const x = isFront ? mix(38, 35, sit) : mix(21, 25, sit);
-    const pose = (isFront ? front : rear)[
-      (frame + (near ? 0 : 4) + (isFront ? 2 : 4)) % 8
-    ];
+    const joints = isFront ? front : rear;
+    const position = frame + (near ? 0 : 4) + (isFront ? 2 : 4);
+    const n = Math.floor(position) % 8;
+    const pose = joints[n].map((v, i) =>
+      mix(v, joints[(n + 1) % 8][i], position % 1),
+    );
     const seated = isFront ? [0, 21, 0, 26, 0, 29] : [4, 24, 0, 28, 5, 29];
     const point = (i: number): Point => [
       x + mix(pose[i], seated[i] + (near ? 0 : 2), sit),
@@ -91,10 +104,16 @@ function drawPose(frame: number, sit: number, reach: number, blink = false) {
       ankle = point(2),
       toe = point(4);
     if (isFront && near) {
-      ankle[0] = mix(ankle[0], 42, reach);
-      ankle[1] = mix(ankle[1], 24, reach);
-      toe[0] = mix(toe[0], 45, reach);
-      toe[1] = mix(toe[1], 26, reach);
+      // Fold the wrist under the pebble and bend the elbow on the way back.
+      const targetX = 30 + pawX / 1.5;
+      const targetY = 31 + (pawY - 60) / 1.5;
+      const bend = Math.min(1, Math.max(0, (29 - targetY) / 10));
+      knee[0] = mix(knee[0], x + (targetX - x) * 0.38, reach);
+      knee[1] = mix(knee[1], Math.max(19, 21 - 2 * bend), reach);
+      ankle[0] = mix(ankle[0], mix(knee[0], targetX, 0.65), reach);
+      ankle[1] = mix(ankle[1], mix(knee[1], targetY, 0.7) + bend, reach);
+      toe[0] = mix(toe[0], targetX, reach);
+      toe[1] = mix(toe[1], targetY, reach);
     }
     const hip: Point = [x, 16 - lift + sit * (isFront ? 0 : 5)];
     const shade = near ? "f" : "s";
@@ -133,7 +152,12 @@ function drawPose(frame: number, sit: number, reach: number, blink = false) {
   ];
   const tail = tailUp.map(([x, y], i): Point => [
     mix(x, tailDown[i][0], sit),
-    mix(y - lift + Math.sin(stride + i * 0.22) * i * 0.22, tailDown[i][1], sit),
+    mix(
+      y - lift + Math.sin(stride + i * 0.22) * i * 0.22,
+      tailDown[i][1],
+      sit,
+    ) +
+      swish * (i / 8) ** 2,
   ]);
   brush(tail, 1.85, "m");
   brush(
@@ -156,8 +180,8 @@ function drawPose(frame: number, sit: number, reach: number, blink = false) {
     5,
     "w",
   );
-  const hx = Math.round(mix(42, 31, sit) + reach);
-  const hy = Math.round(mix(0 - lift + reach * 3, -3, sit));
+  const hx = Math.round(mix(42, 31, sit) + nod * 0.24);
+  const hy = Math.round(mix(-lift, -3, sit) + nod);
   const neck: Point[] = [back[3], [hx + 4, hy + 8]];
   brush(neck, 4.4, "f");
   brush(
@@ -184,7 +208,8 @@ function drawPose(frame: number, sit: number, reach: number, blink = false) {
       if (c === ".") return;
       if (blink && x >= 7 && x <= 9 && y >= 6 && y <= 8)
         c = y === 7 ? "e" : "w";
-      put(hx + x, hy + y, c as Ink);
+      const pitch = nod * 0.055;
+      put(hx + x, hy + y + Math.round((x - 6) * pitch), c as Ink);
     }),
   );
   // Trace a one-pixel outline around the combined silhouette.
@@ -219,19 +244,20 @@ function drawPose(frame: number, sit: number, reach: number, blink = false) {
 }
 
 const frames = new Map<string, ReturnType<typeof drawPose>>();
-interface Pose {
-  phase: number;
-  sit: number;
-  reach: number;
-  blink: boolean;
-}
-export function Kitten({ phase, sit, reach, blink }: Pose) {
-  const step = Math.round((phase * 4) / Math.PI) % 8;
-  const rest = Math.round(sit * 6);
-  const paw = Math.round(reach * 3);
-  const key = [step, rest, paw, blink].join("-");
-  if (!frames.has(key))
-    frames.set(key, drawPose(step, rest / 6, paw / 3, blink));
+export function Kitten({ scene }: { scene: Journey }) {
+  const { phase, sit, reach, blink, pawX, pawY, nod, time } = scene;
+  const step = (Math.round((phase * 8) / Math.PI) % 16) / 2;
+  const rest = Math.round(sit * 10) / 10;
+  const paw = Math.round(reach * 8) / 8;
+  const x = paw ? Math.round(pawX) : 0,
+    y = paw ? Math.round(pawY) : 0;
+  const pitch = Math.round(nod);
+  const swish = Math.round(Math.sin(time * 5.4) * 1.5);
+  const key = [step, rest, paw, blink, x, y, pitch, swish].join("-");
+  if (!frames.has(key)) {
+    if (frames.size >= 256) frames.delete(frames.keys().next().value!);
+    frames.set(key, drawPose(step, rest, paw, blink, x, y, pitch, swish));
+  }
   return (
     <g transform="scale(1.5) translate(-30 -31)" shapeRendering="crispEdges">
       {frames.get(key)}
