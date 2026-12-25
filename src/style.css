@@ -696,6 +696,7 @@ dialog .tools {
   min-width: 0;
 }
 .versions {
+  flex: none;
   width: auto;
   max-width: 240px;
 }
