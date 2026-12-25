@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ChevronDown, Search } from "lucide-react";
+import { ChevronDown, LayoutGrid, Search } from "lucide-react";
 import {
   matches,
   value,
@@ -8,14 +8,43 @@ import {
   type Palette,
 } from "../lib/palettes";
 
+export function ColorStrip({ palette: p }: { palette: Palette }) {
+  return (
+    <span className="strip flex overflow-hidden">
+      {p.colors.map((c) => (
+        <span className="flex-1" key={c.key} style={{ background: value(c) }} />
+      ))}
+    </span>
+  );
+}
+
+interface SearchProps {
+  query: string;
+  search: (text: string) => void;
+}
+export function PaletteSearch({ query, search }: SearchProps) {
+  return (
+    <label className="search">
+      <Search className="ic" />
+      <input
+        type="search"
+        placeholder="Search palettes"
+        aria-label="Search palettes"
+        id="query"
+        value={query}
+        onChange={(e) => search(e.target.value)}
+      />
+    </label>
+  );
+}
+
 interface Props {
   groups: Map<string, Palette[]>;
   current: Palette;
   select: (p: Palette) => void;
-  query: string;
-  search: (text: string) => void;
 }
-export function Sidebar({ groups, current, select, query, search }: Props) {
+export function Sidebar({ groups, current, select }: Props) {
+  const [query, search] = useState("");
   const [collapsed, setCollapsed] = useState(false);
   const entries = [...groups].flatMap(([name, variants]) => {
     const results = variants.filter((p) => matches(p, query));
@@ -35,15 +64,7 @@ export function Sidebar({ groups, current, select, query, search }: Props) {
             select(p);
           }}
         >
-          <span className="strip flex overflow-hidden">
-            {p.colors.map((c) => (
-              <span
-                className="flex-1"
-                key={c.key}
-                style={{ background: value(c) }}
-              />
-            ))}
-          </span>
+          <ColorStrip palette={p} />
           <span className="row spread">
             <b>{name}</b>
             {multiple && (
@@ -73,25 +94,23 @@ export function Sidebar({ groups, current, select, query, search }: Props) {
   return (
     <aside>
       <div className="row spread">
-        <h2>Palettes</h2>
+        <h2>
+          <a href="#gallery">
+            <LayoutGrid className="ic" />
+            Gallery
+          </a>
+        </h2>
         <span id="count" className="muted">
           {number(entries.length)}
         </span>
       </div>
-      <label className="search">
-        <Search className="ic" />
-        <input
-          type="search"
-          placeholder="Search palettes"
-          aria-label="Search palettes"
-          id="query"
-          value={query}
-          onChange={(e) => {
-            search(e.target.value);
-            setCollapsed(false);
-          }}
-        />
-      </label>
+      <PaletteSearch
+        query={query}
+        search={(next) => {
+          search(next);
+          setCollapsed(false);
+        }}
+      />
       <nav id="list" aria-label="Palette index">
         {entries.length ? (
           entries

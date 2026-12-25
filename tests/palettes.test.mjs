@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
   normalize,
+  previewColors,
   logoColors,
   merge,
   matches,
@@ -107,4 +108,20 @@ test("the pin blends the three feathers equally, including for single-color impo
   });
   const single = normalize({ name: "Ink", colors: ["#121234"] });
   assert.ok(Object.values(logoColors(single)).every((c) => c === "#121234"));
+});
+
+test("gallery search accepts unaccented names and uses the preview color pair", () => {
+  const rose = normalize(
+    JSON.parse(readFileSync("palettes/rose-pine/dawn.json", "utf8")),
+  );
+  assert.ok(matches(rose, "rose pine"));
+  assert.ok(matches(rose, "ROSÉ PINE"));
+  const { fg, bg } = previewColors(rose);
+  assert.equal(fg.key, "strong");
+  assert.equal(bg.key, "selected");
+  const plain = previewColors(
+    normalize({ name: "Plain", colors: ["#FFFFFF"] }),
+  );
+  assert.equal(plain.bg.value, "#FFFFFF");
+  assert.equal(plain.fg.value, "#000000");
 });

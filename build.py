@@ -159,6 +159,7 @@ def generate():
         "## Explore the library", "",
         "Open [Palette Library on GitHub Pages](https://cxzhou35.github.io/palette-library/) "
         "or download [index.html](index.html) and open it in a browser. "
+        "Browse the illustrated gallery or search by name, variant or color. Open a card to try its colors. "
         "Choose a swatch under Text or Background, or drag a color onto either control. Click a color in the library to copy it. The offline view also supports search and JSON export. "
         "Saving in the browser downloads a copy. To update GitHub, commit the palette data and generated files.", "",
         "GitHub Pages serves `main` → `/docs`. The page includes the palette values, previews and sources. "

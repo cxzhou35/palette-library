@@ -1,6 +1,7 @@
 import {
   type CSSProperties,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -8,6 +9,7 @@ import {
 import { Download, Save, Plus } from "lucide-react";
 import { m, useReducedMotion } from "motion/react";
 import { GitHubMark } from "./components/GitHubMark";
+import { Gallery } from "./components/Gallery";
 import { Sidebar } from "./components/Sidebar";
 import { PaletteRun } from "./components/PaletteRun";
 import { PaletteView } from "./components/PaletteView";
@@ -22,7 +24,36 @@ const mark = { __html: logo };
 export function App({ initial }: { initial: Palette[] }) {
   const [library, setLibrary] = useState(initial);
   const groups = useMemo(() => groupPalettes(library), [library]);
-  const [current, select] = useState(initial[0]);
+  const [route, navigate] = useState(location.hash);
+  const current = library.find((p) => route === "#palette/" + p.id);
+  const theme = current ?? initial[0];
+  const galleryScroll = useRef(0);
+  const inGallery = !current;
+  useEffect(() => {
+    const previous = history.scrollRestoration;
+    history.scrollRestoration = "manual";
+    const sync = () => {
+      if (inGallery) galleryScroll.current = window.scrollY;
+      navigate(location.hash);
+    };
+    window.addEventListener("hashchange", sync);
+    return () => {
+      window.removeEventListener("hashchange", sync);
+      history.scrollRestoration = previous;
+    };
+  }, [inGallery]);
+  useLayoutEffect(() => {
+    window.scrollTo(0, inGallery ? galleryScroll.current : 0);
+  }, [inGallery]);
+  function select(p: Palette) {
+    const hash = "#palette/" + p.id;
+    if (current) {
+      history.replaceState(null, "", hash);
+      navigate(hash);
+    } else {
+      location.hash = hash;
+    }
+  }
   const [query, search] = useState("");
   const [dirty, setDirty] = useState(false);
   const [modal, setModal] = useState<Modal | null>(null);
@@ -35,7 +66,7 @@ export function App({ initial }: { initial: Palette[] }) {
       '<svg style="' + header.current!.style.cssText + '" ',
     );
     icon.href = "data:image/svg+xml," + encodeURIComponent(svg);
-  }, [current]);
+  }, [theme]);
   const reduced = useReducedMotion();
   useEffect(() => {
     if (!message) return;
@@ -92,17 +123,22 @@ export function App({ initial }: { initial: Palette[] }) {
   }
   return (
     <>
-      <header ref={header} style={logoColors(current) as CSSProperties}>
-        <div className="brand" lang="zh-Hans">
+      <header ref={header} style={logoColors(theme) as CSSProperties}>
+        <a
+          href="#gallery"
+          className="brand"
+          lang="zh-Hans"
+          aria-label="拾色 · Palette gallery"
+        >
           <span
             className="logo"
             aria-hidden="true"
             dangerouslySetInnerHTML={mark}
           />
           拾色
-        </div>
+        </a>
         <div className="header-actions">
-          <PaletteRun key={current.id} />
+          <PaletteRun key={theme.id} />
           <div className="tools">
             <button
               className="btn"
@@ -144,22 +180,20 @@ export function App({ initial }: { initial: Palette[] }) {
           </a>
         </div>
       </header>
-      <div className="layout">
-        <Sidebar
-          groups={groups}
-          current={current}
-          query={query}
-          search={search}
-          select={select}
-        />
-        <PaletteView
-          key={current.id}
-          palette={current}
-          variants={groups.get(current.name)!}
-          select={select}
-          copy={copy}
-        />
-      </div>
+      {current ? (
+        <div className="layout">
+          <Sidebar groups={groups} current={current} select={select} />
+          <PaletteView
+            key={current.id}
+            palette={current}
+            variants={groups.get(current.name)!}
+            select={select}
+            copy={copy}
+          />
+        </div>
+      ) : (
+        <Gallery groups={groups} query={query} search={search} />
+      )}
       {modal && (
         <Dialog
           modal={modal}

@@ -136,6 +136,26 @@ export function lum(c: Color) {
     .map((x) => (x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4));
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
+
+const white = { name: "White", key: "white", value: "#FFFFFF", role: "" };
+const black = { name: "Black", key: "black", value: "#000000", role: "" };
+export function previewColors(palette: Palette) {
+  const colors = palette.colors.concat(palette.extras);
+  if (!colors.some((c) => value(c) === white.value)) colors.push(white);
+  const solid = colors.filter((c) => c.alpha == null);
+  if (solid.length < 2) {
+    colors.push(black);
+    solid.push(black);
+  }
+  function pick(key: string, dir: number) {
+    return (
+      solid.find((c) => c.key === key) ??
+      solid.reduce((best, c) => (dir * lum(c) > dir * lum(best) ? c : best))
+    );
+  }
+  return { colors, fg: pick("strong", -1), bg: pick("selected", 1) };
+}
+
 const featherKeys = new Map([
   ["Catppuccin", ["accent", "display", "pink"]],
   ["Everforest", ["bg5", "display", "accent"]],
@@ -206,19 +226,25 @@ export function variantLabel(p: Palette, index: number) {
     `Variant ${number(index + 1)}`
   );
 }
-export function matches(p: Palette, query: string) {
-  return [
-    p.name,
-    p.origin,
-    p.source,
-    p.subtitle,
-    p.id,
-    ...p.tags,
-    ...p.colors.concat(p.extras).flatMap((c) => [c.name, c.role, c.value]),
-  ]
-    .join(" ")
+function searchText(text: string) {
+  return text
     .toLowerCase()
-    .includes(query.trim().toLowerCase());
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+}
+export function matches(p: Palette, query: string) {
+  if (!query.trim()) return true;
+  return searchText(
+    [
+      p.name,
+      p.origin,
+      p.source,
+      p.subtitle,
+      p.id,
+      ...p.tags,
+      ...p.colors.concat(p.extras).flatMap((c) => [c.name, c.role, c.value]),
+    ].join(" "),
+  ).includes(searchText(query.trim()));
 }
 export function css(p: Palette) {
   return (

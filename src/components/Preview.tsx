@@ -1,10 +1,14 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowLeftRight, Check, ChevronDown, RotateCcw } from "lucide-react";
-import { lum, value, type Palette, type Color } from "../lib/palettes";
+import {
+  lum,
+  value,
+  previewColors,
+  type Palette,
+  type Color,
+} from "../lib/palettes";
 import { Pattern } from "./Pattern";
 
-const white = { name: "White", key: "white", value: "#FFFFFF", role: "" };
-const black = { name: "Black", key: "black", value: "#000000", role: "" };
 const labels = { fg: "Text", bg: "Background" };
 type Target = keyof typeof labels;
 
@@ -17,22 +21,7 @@ export function Preview({
   palette: Palette;
   dragging: Color | null;
 }) {
-  const colors = palette.colors.concat(palette.extras);
-  if (!colors.some((c) => value(c) === white.value)) colors.push(white);
-  const solid = colors.filter((c) => c.alpha == null);
-  if (solid.length < 2) {
-    colors.push(black);
-    solid.push(black);
-  }
-  function pick(key: string, dir: number) {
-    return (
-      solid.find((c) => c.key === key) ??
-      solid.reduce((best, c) => (dir * lum(c) > dir * lum(best) ? c : best))
-    );
-  }
-  function defaults() {
-    return { fg: pick("strong", -1), bg: pick("selected", 1) };
-  }
+  const { colors, ...defaults } = previewColors(palette);
   const [{ fg, bg }, setPair] = useState(defaults);
   const [open, setOpen] = useState<Target | null>(null);
   const [over, setOver] = useState<Target | null>(null);
@@ -124,7 +113,7 @@ export function Preview({
             aria-label="Reset text and background colors"
             onClick={() => {
               setOpen(null);
-              setPair(defaults());
+              setPair(defaults);
             }}
           >
             <RotateCcw className="ic" />
