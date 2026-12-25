@@ -1,12 +1,6 @@
 import { useState } from "react";
-import { ChevronDown, LayoutGrid, Search } from "lucide-react";
-import {
-  matches,
-  value,
-  number,
-  variantLabel,
-  type Palette,
-} from "../lib/palettes";
+import { ChevronDown, Images, Search } from "lucide-react";
+import { matches, value, variantLabel, type Palette } from "../lib/palettes";
 
 export function ColorStrip({ palette: p }: { palette: Palette }) {
   return (
@@ -67,12 +61,7 @@ export function Sidebar({ groups, current, select }: Props) {
           <ColorStrip palette={p} />
           <span className="row spread">
             <b>{name}</b>
-            {multiple && (
-              <small className="row">
-                {variants.length}
-                <ChevronDown className="ic" aria-hidden="true" />
-              </small>
-            )}
+            {multiple && <ChevronDown className="ic" aria-hidden="true" />}
           </span>
         </button>
         {expanded && (
@@ -93,17 +82,12 @@ export function Sidebar({ groups, current, select }: Props) {
   });
   return (
     <aside>
-      <div className="row spread">
-        <h2>
-          <a href="#gallery">
-            <LayoutGrid className="ic" />
-            Gallery
-          </a>
-        </h2>
-        <span id="count" className="muted">
-          {number(entries.length)}
-        </span>
-      </div>
+      <h2>
+        <a href="#gallery">
+          <Images className="ic" aria-hidden="true" />
+          Gallery
+        </a>
+      </h2>
       <PaletteSearch
         query={query}
         search={(next) => {
