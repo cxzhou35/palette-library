@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from "react";
+import { Play } from "lucide-react";
 import { animate, useReducedMotion } from "motion/react";
 import { type Palette } from "../lib/palettes";
 import { Kitten } from "./Kitten";
@@ -196,6 +197,8 @@ export function PaletteRun({ palette }: { palette: Palette }) {
   const [width, setWidth] = useState(0);
   const [time, setTime] = useState(reduced ? duration : 0);
   const [replay, setReplay] = useState(0);
+  const requested = useRef(false);
+  const finished = time >= duration;
   useLayoutEffect(() => {
     const button = ref.current!;
     function measure() {
@@ -207,7 +210,10 @@ export function PaletteRun({ palette }: { palette: Palette }) {
     return () => observer.disconnect();
   }, []);
   useLayoutEffect(() => {
-    if (reduced) {
+    // A deliberate click opts into this run only, even with reduced motion.
+    const manual = requested.current;
+    requested.current = false;
+    if (reduced && !manual) {
       setTime(duration);
       return;
     }
@@ -215,9 +221,31 @@ export function PaletteRun({ palette }: { palette: Palette }) {
     const controls = animate(0, duration, {
       duration,
       ease: "linear",
+      autoplay: false,
       onUpdate: setTime,
+      onComplete: () => setTime(duration),
     });
-    return () => controls.stop();
+    // A background tab or an offscreen header must not use up the single run.
+    let inView = false;
+    function updatePlayback() {
+      if (controls.state === "finished") return;
+      if (inView && !document.hidden) controls.play();
+      else controls.pause();
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.intersectionRatio >= 0.5;
+        updatePlayback();
+      },
+      { threshold: 0.5 },
+    );
+    observer.observe(ref.current!);
+    document.addEventListener("visibilitychange", updatePlayback);
+    return () => {
+      document.removeEventListener("visibilitychange", updatePlayback);
+      observer.disconnect();
+      controls.stop();
+    };
   }, [palette.id, replay, reduced]);
   const colors = ["strong", "accent", "display"].map(
     (key, i) =>
@@ -231,14 +259,19 @@ export function PaletteRun({ palette }: { palette: Palette }) {
       type="button"
       className="palette-run"
       ref={ref}
-      disabled={!!reduced}
-      aria-label={
-        reduced ? "Cat with a color fan" : "Replay the cat collecting colors"
-      }
-      title={reduced ? undefined : "Replay animation"}
-      onClick={() => setReplay((n) => n + 1)}
+      aria-label="Play the cat collecting colors"
+      title={finished ? "Play animation" : "Restart animation"}
+      onClick={() => {
+        requested.current = true;
+        setReplay((n) => n + 1);
+      }}
     >
       {width > 0 && <Scene colors={colors} width={width} time={time} />}
+      {finished && (
+        <span className="cat-play" aria-hidden="true">
+          <Play size={14} fill="currentColor" />
+        </span>
+      )}
     </button>
   );
 }
