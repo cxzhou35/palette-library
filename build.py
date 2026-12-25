@@ -1,5 +1,6 @@
 """Build the offline palette library and GitHub preview with Python 3."""
 import argparse
+from base64 import b64encode
 import json
 import re
 from html import escape
@@ -17,8 +18,9 @@ def folder_name(label):
     return label.lower().replace(" ", "-")
 
 
-def load_card(path):
-    card = json.loads(path.read_text(encoding="utf-8"))
+def load_card(path, card=None):
+    if card is None:
+        card = json.loads(path.read_text(encoding="utf-8"))
     if card["id"] != path.stem or not ID.fullmatch(card["id"]):
         raise ValueError(f"{path}: id must match the filename")
     if path.parent != ROOT / "palettes" / folder_name(card["family"]) / folder_name(card["name"]):
@@ -73,11 +75,29 @@ def generate():
     if template.count("__PALETTES__") != 1:
         raise ValueError("Template is missing its unique data placeholder")
     data = json.dumps(cards, ensure_ascii=False).replace("<", r"\u003c")
-    page = template.replace("__PALETTES__", data)
+    icon = (ROOT / "src/favicon.svg").read_bytes()
+    page = template.replace("__FAVICON__", b64encode(icon).decode("ascii"))
+    page = page.replace("__PALETTES__", data)
+    yield "docs/favicon.svg", icon.decode("utf-8")
     yield "index.html", page
     yield "docs/index.html", page
     yield "docs/.nojekyll", ""
     readme = ["# Palette Library", "", "Browse by color family and theme. Each theme can include variants from several sources.", ""]
+    readme += [
+        "[Open the live library](https://cxzhou35.github.io/palette-library/) · "
+        "[Collection skill](.agents/skills/collect-palette/SKILL.md)", "",
+        "## Collect with Codex", "",
+        "Open this repository in Codex and send a public URL, screenshot, or image with a request to collect its palette. "
+        "Codex can select [`collect-palette`](.agents/skills/collect-palette/) automatically. "
+        "To invoke it explicitly, try the following.", "",
+        "> $collect-palette Add the colors from this image to my library.", "",
+        "The skill checks the reference, groups colors by family and theme, skips exact duplicates, and builds the site. "
+        "With write access it pushes the changes to `main` and checks the live Pages site. "
+        "An analysis-only request keeps the repository unchanged.", "",
+        "For use outside this checkout, install the [skill folder](.agents/skills/collect-palette/) "
+        "under `~/.agents/skills/collect-palette/` and start a new Codex session. "
+        "The optional image sampler uses Pillow. Keep private source material out of the public library.", "",
+    ]
     previous_family = previous_theme = None
     for card in cards:
         slug = card["id"]
@@ -97,6 +117,8 @@ def generate():
         if card.get("source"):
             origin = card.get("origin") or "Reference"
             links.append(f'From [{origin}]({card["source"]})')
+        elif card.get("origin"):
+            links.append(f'From {card["origin"]}')
         readme += [f"![{name}](swatches/{slug}.svg)", "",
                    card.get("note", ""), "", " · ".join(links), ""]
         readme += ["<details>", "<summary>Color values and uses</summary>", "", "| Color | Value | Use |", "| --- | --- | --- |"]
@@ -111,7 +133,7 @@ def generate():
         "Saving in the browser downloads a copy. To update GitHub, commit the palette data and generated files.", "",
         "GitHub Pages serves `main` → `/docs`. The page includes the palette values, usage notes, and sources. "
         "Only place material intended for public viewing in the published page.", "",
-        "## Add a palette", "",
+        "## Add a palette manually", "",
         "1. Use [Ice Blue](palettes/blue/ice-blue/ice-blue.json) as a template. Write labels, tags, and usage notes in English.",
         "2. Store the file under `palettes/<family>/<theme>/<id>.json`. Use lowercase names with hyphens for paths. "
         "Choose a unique ID and match the filename to it.",

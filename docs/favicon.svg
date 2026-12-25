@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
+  <title>Palette Library</title>
+  <g transform="translate(-3 2)">
+    <rect x="6" y="1" width="14" height="30" rx="4" fill="#2B5383"/>
+    <rect x="6" y="1" width="14" height="30" rx="4" fill="#5082B6" transform="rotate(38 13 24)"/>
+    <rect x="6" y="1" width="14" height="30" rx="4" fill="#A9C6E3" transform="rotate(76 13 24)"/>
+    <circle cx="13" cy="24" r="2.6" fill="#FFF"/>
+  </g>
+</svg>
